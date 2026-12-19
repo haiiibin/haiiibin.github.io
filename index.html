@@ -89,7 +89,6 @@ document.documentElement.classList.add("js");
   }
   /* Fixes where light-theme hardcodes assume a dark-on-light chip */
   [data-theme="dark"] .tl-chip.on { color:#0e1116; }
-  [data-theme="dark"] .tl-chip.on small { color:rgba(14,17,22,0.7); }
   [data-theme="dark"] .career li.now::before { box-shadow: 0 0 0 3px rgba(74,138,217,0.32); }
   [data-theme="dark"] .pm-chip:hover { box-shadow:0 4px 12px rgba(0,0,0,0.45); }
   * { box-sizing:border-box; }
@@ -143,7 +142,6 @@ document.documentElement.classList.add("js");
   #panel .p-type { font-size:11px; letter-spacing:0.1em; text-transform:uppercase; font-weight:700; }
   #panel .p-name { font-size:20px; font-weight:700; margin:8px 0 4px; text-wrap:balance; }
   #panel .p-date { color:var(--ink2); font-size:13px; }
-  #panel .p-gist { color:var(--ink2); font-size:13.5px; line-height:1.5; margin:10px 0 0; }
   #panel .p-links li:focus-visible { outline:2px solid var(--exp); outline-offset:2px; border-radius:4px; }
 
   /* Selected work */
@@ -195,12 +193,9 @@ document.documentElement.classList.add("js");
   .transcript .c-mut { color:var(--ink2); }
 
   #panel h4 { font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin:20px 0 8px; }
-  #panel .p-doms { display:flex; flex-wrap:wrap; gap:6px; }
-  #panel .p-doms span { font-size:12px; background:var(--chip); color:var(--chip-ink);
-    border:1px solid var(--border); border-radius:999px; padding:4px 11px; }
   #panel .p-links { margin:0; padding:0; list-style:none; }
   #panel .p-links li { padding:6px 0; border-bottom:1px solid var(--hair); font-size:13px; display:flex; align-items:center; gap:8px; cursor:pointer; }
-  #panel .p-links li .d { width:8px; height:8px; border-radius:50%; flex:none; }
+  #panel .p-links li .d { background:var(--proj); width:8px; height:8px; border-radius:50%; flex:none; }
 
   html { scroll-behavior: smooth; }
   section[id] { scroll-margin-top: 76px; }
@@ -244,30 +239,38 @@ document.documentElement.classList.add("js");
   .tl-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 4px; }
   .tl-chip { font: inherit; font-size: 12px; cursor: pointer; background: var(--surface);
     color: var(--ink2); border: 1px solid var(--hair); border-radius: 999px; padding: 5px 13px; }
-  .tl-chip b { font-weight: 600; }
-  .tl-chip small { color: var(--muted); font-size: 10.5px; margin-left: 4px; }
   .tl-chip:hover { border-color: var(--axis); color: var(--ink); }
   .tl-chip:focus-visible { outline: 2px solid var(--exp); outline-offset: 2px; }
   .tl-chip.on { background: var(--exp-strong); border-color: var(--exp-strong); color: #fff; }
-  .tl-chip.on small { color: rgba(255,255,255,0.75); }
-  /* Project map: year-banded chip wall (no time axis, so chip width implies nothing) */
-  .pm-years { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
-  .pm-year { display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 12px; }
-  .pm-y { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em;
-    padding-top: 10px; font-variant-numeric: tabular-nums; }
-  .pm-items { min-width:0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .pm-chip { max-width:100%; flex-wrap:wrap; font: inherit; display: inline-flex; align-items: baseline; gap: 8px; cursor: pointer;
-    background: var(--proj-wash); border: none; border-left: 3px solid var(--proj);
-    border-radius: 8px; padding: 8px 12px; text-align: left;
-    transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
-  .pm-chip:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(27,175,122,0.25); }
-  .pm-chip b { overflow-wrap:anywhere; font-size: 12.5px; font-weight: 600; color: var(--ink); }
-  .pm-chip small { font-size: 11px; color: var(--muted); }
-  .pm-chip:hover, .pm-chip:focus-visible { background:#086748; }
-  .pm-chip:hover b, .pm-chip:focus-visible b { color: #fff; }
-  .pm-chip:hover small, .pm-chip:focus-visible small { color: rgba(255,255,255,0.8); }
-  .pm-chip:focus-visible { outline: 2px solid var(--proj); outline-offset: 2px; }
-  @media (max-width: 480px) { .pm-year { grid-template-columns: 1fr; gap: 6px; } .pm-y { padding-top: 0; } }
+  /* Project map */
+  #projects { display:block; scroll-margin-top:76px; }
+  .pm-years { display:grid; gap:14px; margin-top:18px; }
+  .pm-year { display:grid; grid-template-columns:48px minmax(0,1fr); gap:12px; }
+  .pm-year[hidden], .proj[hidden] { display:none; }
+  .pm-y { font-size:12px; font-weight:700; color:var(--muted); letter-spacing:.08em;
+    padding-top:15px; font-variant-numeric:tabular-nums; }
+  .pm-items { display:grid; gap:10px; }
+  .proj h3 { margin:0; font:inherit; }
+  .pm-chip { display:grid; grid-template-columns:minmax(0,1fr) auto 16px; align-items:center;
+    gap:16px; background:var(--proj-wash); color:var(--ink); width:100%; cursor:pointer;
+    font:inherit; border:0; border-left:3px solid var(--proj); border-radius:8px;
+    padding:13px 16px; text-align:left; transition:transform .18s ease, background .18s ease; }
+  .proj b { font-size:14px; font-weight:600; }
+  .proj small { font-size:12.5px; color:var(--ink2); font-variant-numeric:tabular-nums; }
+  .pm-chip::after { content:"→"; justify-self:end; color:var(--ink2); }
+  .pm-chip:hover, .pm-chip:focus-visible { background:#086748; color:white; transform:translateY(-2px); }
+  .pm-chip:is(:hover,:focus-visible) :is(b,small), .pm-chip:is(:hover,:focus-visible)::after { color:white; }
+  .pm-chip:focus-visible { outline:2px solid var(--proj); outline-offset:2px; }
+  .proj-body { font-size:14px; line-height:1.55; color:var(--ink2); }
+  .proj-body a { display:inline-block; margin:0 12px 6px 0; font-size:13px; }
+  .proj.enhanced .proj-body { display:none; }
+  @media (max-width:660px) {
+    .pm-year { grid-template-columns:1fr; gap:6px; }
+    .pm-y { padding-top:0; }
+    .pm-chip { grid-template-columns:minmax(0,1fr) 16px; gap:4px 10px; padding:12px; }
+    .pm-chip small { grid-column:1; }
+    .pm-chip::after { grid-area:1/2/3/3; }
+  }
   .site-footer { border-top: 1px solid var(--hair); padding-top: 20px; margin-top: 48px; }
   .site-footer .fineprint { color: var(--muted); font-size: 12px; margin-top: 12px; }
   .site-footer .fineprint a { color: var(--exp); text-decoration: none; }
@@ -275,32 +278,6 @@ document.documentElement.classList.add("js");
   @media (max-width: 640px) {
     .topbar .navlinks { gap: 10px; }
   }
-  /* Collapsed rows (progressive disclosure) */
-  .rows { display: flex; flex-direction: column; border-top: 1px solid var(--hair); }
-  details.proj { border-bottom: 1px solid var(--hair); }
-  summary { list-style: none; cursor: pointer; display: grid;
-    grid-template-columns: 14px auto minmax(0, 1fr) max-content;
-    align-items: baseline; gap: 4px 12px; padding: 16px 10px; margin: 0 -10px; border-radius: 8px; }
-  summary::-webkit-details-marker { display: none; }
-  summary:hover { background: var(--surface); }
-  summary:focus-visible { outline: 2px solid var(--exp); outline-offset: -2px; }
-  .sum-mark { color: var(--exp); width: 14px; display: inline-block;
-    transition: transform .15s ease; transform-origin: 45% 55%; }
-  details[open] .sum-mark { transform: rotate(45deg); }
-  @media (prefers-reduced-motion: reduce) { .sum-mark { transition: none; } }
-  .proj-title { font-weight: 600; font-size: 14.5px; }
-  .proj-tag { color: var(--muted); font-size: 12px; grid-column: 4; justify-self: end;
-    text-transform: uppercase; letter-spacing: .04em; }
-  @media (max-width: 720px) {
-    summary { grid-template-columns: 14px minmax(0,1fr) max-content; }
-    .proj-tag { grid-column: 3; }
-  }
-  .proj-body { padding: 2px 4px 18px 30px; max-width: 74ch; }
-  .p-case-link { color: var(--exp); font-size: 13px; text-decoration: none; }
-  .p-case-link:hover { text-decoration: underline; }
-  .proj-body p { font-size: 13px; line-height: 1.5; color: var(--ink2); margin: 6px 0 10px; }
-  .proj-body a { color: var(--exp); font-size: 13px; text-decoration: none; }
-  .proj-body a:hover { text-decoration: underline; }
   /* Skills: competency radar + toolset list */
   .skills-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 30px; align-items: start; margin-top: 16px; }
   @media (max-width: 840px) { .skills-grid { grid-template-columns: 1fr; gap: 22px; } }
@@ -322,21 +299,21 @@ document.documentElement.classList.add("js");
   .rdr-hit:hover, .rdr-hit:focus-visible { stroke:var(--exp-strong); stroke-width:1.5; }
   @keyframes radarIn { from { opacity:0; transform:scale(.65); } to { opacity:1; transform:none; } }
   #skills.in :is(.rdr-me-fill, .rdr-arch) { transform-origin:230px 165px; animation:radarIn .45s ease-out; }
-  html:not(.js) :is(.radar-col, #project-map, a[href="#project-map"]) { display:none; }
+  html:not(.js) :is(.radar-col, #pmChips) { display:none; }
   html:not(.js) .skills-grid { display:block; }
   @media(max-width:500px) {
-    .radar-chips { gap:5px; }
-    .radar-chips .tl-chip { padding:6px 8px; font-size:11.5px; }
+    .radar-chips, #pmChips { gap:5px; }
+    .radar-chips .tl-chip, #pmChips .tl-chip { padding:6px 8px; font-size:11.5px; }
     .rdr-axis-label { font-size:15px; }
   }
   .skill-list { margin: 0; }
   .skill-list dt { font-weight:650; }
 
   #top { scroll-margin-top:80px; padding-block:15px 0; }
-  .eyebrow, .section-title, .contact a, .proj-body a, .p-case-link, .site-footer .fineprint a { color:var(--exp-strong); }
+  .eyebrow, .section-title, .contact a, .proj-body a, .site-footer .fineprint a { color:var(--exp-strong); }
   .section-title { margin-bottom:16px; }
   .menu-btn { display:none; }
-  .os-card h3 a:focus-visible, .topbar a:focus-visible, summary:focus-visible { outline:2px solid var(--exp-strong); outline-offset:3px; }
+  .os-card h3 a:focus-visible, .topbar a:focus-visible { outline:2px solid var(--exp-strong); outline-offset:3px; }
   .navlinks a { white-space:nowrap; }
   .topbar .brand::after { display:none; }
   .js .menu-btn:focus-visible { outline:2px solid var(--exp-strong); }
@@ -378,12 +355,8 @@ document.documentElement.classList.add("js");
     .transcript pre { font-size:12px; line-height:1.6; padding:14px 12px; }
     .demo-copy h3 { margin-bottom:8px; }
     .os-grid { margin-top:18px; }
-    .proj-tag { grid-column:2; justify-self:start; font-size:10.5px; }
-    .proj > summary { grid-template-columns:14px minmax(0,1fr); }
-    .proj-title { line-height:1.45; }
     section { margin-top:32px; }
     .site-footer { margin-top:24px; }
-    .pm-chip { min-height:40px; align-items:center; }
     .tl-chip { min-height:36px; }
   }
   /* Scroll entrance: sections get .fx via JS (no-JS users never see hidden content) */
@@ -419,9 +392,8 @@ document.documentElement.classList.add("js");
     .title { background:none; -webkit-text-fill-color:initial; color:#000; }
     .wrap { max-width:100%; margin:0; padding:0; gap:0; }
     .skills-grid { display:block; }
-    .topbar, #tip, #panel, #sr, #project-map, .radar-col, .demo,
+    .topbar, #tip, #panel, #sr, .tl-chips, #pmChips, .radar-col, .demo,
     .transcript { display:none !important; }
-    .sum-mark { visibility:hidden; }  /* keep its grid column so the title does not fall into the marker track */
     section { margin-top:20px; }
     .section-title, .eyebrow { color:#000; }
     a { color:#000; text-decoration:underline; }
@@ -430,9 +402,9 @@ document.documentElement.classList.add("js");
     .career li { border-left:none; margin-left:0; padding:0 0 10px 0; page-break-inside:avoid; }
     .career li::before { display:none; }
     .c-date { color:#333; }
-    /* Force every project accordion open on paper */
-    .rows details.proj .proj-body { display:block !important; }
-    details.proj, .os-card, .pm-year { page-break-inside:avoid; }
+    .proj.enhanced .proj-body, .pm-year[hidden], .proj[hidden] { display:block !important; }
+    .pm-chip::after { display:none; }
+    .proj, .os-card, .pm-year { page-break-inside:avoid; }
     .os-grid { display:block; }
     .os-card { margin-bottom:10px; }
     /* Neutralize the green chip wash so it does not waste ink */
@@ -450,7 +422,6 @@ document.documentElement.classList.add("js");
     <div class="navlinks" id="navlinks">
       <a href="#open-source">Open source</a>
       <a href="#career">Experience</a>
-      <a href="#projects">Analytics</a>
       <a href="#project-map">Project map</a>
       <a href="#skills">Skills</a>
     </div>
@@ -573,72 +544,43 @@ document.documentElement.classList.add("js");
     </ol>
   </section>
 
-  <section id="projects">
-    <h2 class="section-title">Selected analytics projects</h2>
-    <div class="rows">
-
-      <details class="proj">
-        <summary><span class="sum-mark">+</span><span class="proj-title">Forecasting airport energy demand to 1.7% MAPE</span>
-          <span class="proj-tag">Time Series</span></summary>
-        <div class="proj-body">
-          <p>A seasonal ARIMA model trained on airport energy data achieved 1.7% mean absolute percentage error on held-out months. The project used 14 years of monthly observations to forecast the next three years.</p>
-          <a href="https://github.com/haiiibin/Vancouver-International-Airport-Energy-Consumption-Forecasting" target="_blank" rel="noopener">View on GitHub ↗</a>
-          <a href="https://haiiibin.github.io/Vancouver-International-Airport-Energy-Consumption-Forecasting/analysis/yvr_forecasting_analysis.html" target="_blank" rel="noopener" style="margin-left:14px">Live analysis ↗</a>
-        </div>
-      </details>
-
-      <details class="proj">
-        <summary><span class="sum-mark">+</span><span class="proj-title">Modeling a 30% reduction in lab tests at 95% sensitivity</span>
-          <span class="proj-tag">Machine Learning</span></summary>
-        <div class="proj-body">
-          <p>The screening model used logistic regression on non-invasive features (F1 0.777), followed by a random forest using blood panel results (F1 0.870).</p>
-          <a href="https://github.com/haiiibin/Machine-Learning-for-Diabetes-Risk-Screening" target="_blank" rel="noopener">View on GitHub ↗</a>
-        </div>
-      </details>
-
-      <details class="proj">
-        <summary><span class="sum-mark">+</span><span class="proj-title">Routing 2,000 students on 29 buses for $1.73M a year</span>
-          <span class="proj-tag">Optimization</span></summary>
-        <div class="proj-body">
-          <p>A mixed-integer program balanced school capacity, grade distribution and travel limits. Winter route constraints raised the modeled annual cost from $1,728,000 to $2,112,500.</p>
-          <a href="https://github.com/haiiibin/school-bus-route-optimization" target="_blank" rel="noopener">View on GitHub ↗</a>
-        </div>
-      </details>
-
-      <details class="proj">
-        <summary><span class="sum-mark">+</span><span class="proj-title">Do more positive TikTok reviews get more likes?</span>
-          <span class="proj-tag">NLP</span></summary>
-        <div class="proj-body">
-          <p>I started with 307,057 TikTok reviews and examined English reviews with at least two likes. After controlling for review characteristics, neither adjusted model found a statistically significant link between sentiment and the log of the like count.</p>
-          <a href="https://github.com/haiiibin/tiktok-reviews-sentiment-analysis" target="_blank" rel="noopener">View on GitHub ↗</a>
-        </div>
-      </details>
-
-      <details class="proj">
-        <summary><span class="sum-mark">+</span><span class="proj-title">Mapping competitors across 5,481 SEC 10-K filings</span>
-          <span class="proj-tag">NLP · Finance</span></summary>
-        <div class="proj-body">
-          <p>I compared the language in 27 years of healthcare filings using TF-IDF, Word2Vec and cosine similarity to identify potential competitors for HCA Healthcare.</p>
-          <a href="https://github.com/haiiibin/health-service-industry-analysis" target="_blank" rel="noopener">View on GitHub ↗</a>
-        </div>
-      </details>
-
-      <details class="proj">
-        <summary><span class="sum-mark">+</span><span class="proj-title">Comparing LASSO, VAR and LSTM on SPY closing prices</span>
-          <span class="proj-tag">ML · Finance</span></summary>
-        <div class="proj-body">
-          <p>On SPY data from 2017 to 2019, LASSO had the lowest mean squared error (5.87). It selected 12 features from more than 30 candidates.</p>
-          <a href="https://github.com/haiiibin/us-stock-price-prediction" target="_blank" rel="noopener">View on GitHub ↗</a>
-        </div>
-      </details>
-
-    </div>
-  </section>
-
   <section id="project-map" aria-labelledby="map-title">
-    <h2 class="section-title" id="map-title">Project map</h2>
+    <h2 class="section-title" id="map-title"><span id="projects">Project map</span></h2>
     <div class="tl-chips" id="pmChips" role="group" aria-label="Filter projects by topic"></div>
-    <div class="pm-years" id="pmYears"></div>
+    <div class="pm-years" id="pmYears">
+      <div class="pm-year">
+        <div class="pm-y">2025</div>
+        <div class="pm-items">
+          <article class="proj" id="yvr_energy" data-topic="forecasting" data-date="Jan to Feb 2025">
+            <h3><b>YVR energy forecasting</b><small>1.7% forecast error (MAPE)</small></h3>
+            <div class="proj-body">
+              <p>I used 14 years of monthly energy data from Vancouver International Airport to forecast demand three years ahead. A seasonal ARIMA model achieved a mean absolute percentage error of 1.7% on held-out months.</p>
+              <a href="https://github.com/haiiibin/Vancouver-International-Airport-Energy-Consumption-Forecasting" target="_blank" rel="noopener">View on GitHub ↗</a>
+              <a href="https://haiiibin.github.io/Vancouver-International-Airport-Energy-Consumption-Forecasting/analysis/yvr_forecasting_analysis.html" target="_blank" rel="noopener">Live analysis ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="pm-year">
+        <div class="pm-y">2024</div>
+        <div class="pm-items">
+          <article class="proj" id="school_bus_optimization" data-topic="optimization" data-date="Oct to Dec 2024">
+            <h3><b>School bus route optimization</b><small>2,000 students · 29 buses</small></h3>
+            <div class="proj-body">
+              <p>In a school closure scenario, a mixed-integer model reassigned 2,000 students while respecting school capacity, grade balance and travel limits. Winter route restrictions raised the estimated annual cost from $1,728,000 to $2,112,500.</p>
+              <a href="https://github.com/haiiibin/school-bus-route-optimization" target="_blank" rel="noopener">View on GitHub ↗</a>
+            </div>
+          </article>
+          <article class="proj" id="health_service_10k" data-topic="research" data-date="Sep to Oct 2024">
+            <h3><b>Healthcare competitor mapping</b><small>5,481 SEC 10-K filings · 358 firms</small></h3>
+            <div class="proj-body">
+              <p>I compared 27 years of U.S. healthcare filings to identify potential competitors for HCA Healthcare. I used TF-IDF, Word2Vec and cosine similarity to find companies describing similar services.</p>
+              <a href="https://github.com/haiiibin/health-service-industry-analysis" target="_blank" rel="noopener">View on GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="skills">
@@ -698,46 +640,13 @@ document.documentElement.classList.add("js");
   });
   nav.addEventListener("focusout", e => { if(!nav.contains(e.relatedTarget)) closeMenu(); });
 
-  const domainMeta = {
-    data:"Data Analytics", ml:"Machine Learning", finance:"Finance",
-    consulting:"Consulting", marketing:"Marketing", ops:"Operations", product:"Product", research:"Research"
+  const topics = {
+    forecasting: "Forecasting",
+    optimization: "Optimization",
+    research: "Market research"
   };
-  const projects = [
-    {id:"yvr_energy", label:"YVR Energy Forecasting", date:"Jan to Feb 2025", domains:["data","ml","ops"], gist:"Seasonal ARIMA forecast of 14 years of airport energy demand, to 1.7% MAPE."},
-    {id:"diabetes_ml", label:"Diabetes Risk Screening", date:"Jan to Feb 2025", domains:["ml","data"], gist:"Two-stage screening model that cuts unnecessary lab tests at 95% sensitivity."},
-    {id:"cross_sectional_returns", label:"Cross-Sectional Returns", date:"Feb to Apr 2025", domains:["finance","data","research"], gist:"Cross-sectional factor study of equity returns."},
-    {id:"climate_policy", label:"Climate Policy Analysis", date:"Apr 2025", domains:["research","data"], gist:"Quantitative analysis of climate-policy positioning across countries."},
-    {id:"school_bus_optimization", label:"School Bus Optimization", date:"Oct to Dec 2024", domains:["ops","consulting","data"], gist:"MILP reassigning 2,000 students across bus routes at minimum cost."},
-    {id:"pharmaceutical_marketing", label:"Pharma Marketing Analytics", date:"Oct to Dec 2024", domains:["marketing","data","consulting"], gist:"Marketing-mix and segmentation analysis for a pharmaceutical client."},
-    {id:"hospital_energy", label:"Hospital Energy Audit", date:"Dec 2024", domains:["ops","consulting","data"], gist:"Energy-use audit and efficiency analysis for a hospital facility."},
-    {id:"restaurant_analysis", label:"Restaurant Analytics", date:"Oct 2024", domains:["data","marketing"], gist:"Sales and customer analytics for a restaurant operation."},
-    {id:"nutrition_planning", label:"Nutrition Planning", date:"Sep to Oct 2024", domains:["ops","data"], gist:"Linear program building least-cost, nutrition-complete meal plans."},
-    {id:"health_service_10k", label:"Health-Service 10-K NLP", date:"Sep to Oct 2024", domains:["data","ml","finance","research"], gist:"NLP over 27 years of healthcare 10-K filings to map competitors."},
-    {id:"tiktok_sentiment", label:"TikTok Sentiment Analysis", date:"Sep to Dec 2023", domains:["ml","data","marketing"], gist:"Sentiment analysis of 307K app-store reviews with regression."},
-    {id:"stock_prediction", label:"US Stock Prediction", date:"May to Jun 2023", domains:["ml","finance","data"], gist:"Compared VAR, LASSO and LSTM on S&P 500 price prediction."},
-    {id:"gender_wage_gap", label:"Gender Wage Gap Study", date:"Jan to Apr 2023", domains:["research","data"], gist:"Regression study of the gender wage gap."},
-    {id:"miami_housing", label:"Miami Housing Analysis", date:"Jan to Apr 2023", domains:["research","data","finance"], gist:"Housing-price analysis of the Miami market."},
-    {id:"google_cloud_hackathon", label:"Google Cloud Hackathon", date:"Feb 2025", domains:["data","ml","marketing"], gist:"Team hackathon build on Google Cloud."},
-    {id:"rogers_hackathon", label:"Rogers API Hackathon", date:"Sep 2024", domains:["data","product","marketing"], gist:"API-driven prototype built at the Rogers hackathon."},
-    {id:"learning_analytics_hackathon", label:"Learning Analytics Hackathon", date:"Oct 2024", domains:["ml","data","product"], gist:"Learning-analytics prototype built at a hackathon."}
-  ];
-
-  const REPO_LINKS = {
-    yvr_energy: "https://github.com/haiiibin/Vancouver-International-Airport-Energy-Consumption-Forecasting",
-    diabetes_ml: "https://github.com/haiiibin/Machine-Learning-for-Diabetes-Risk-Screening",
-    school_bus_optimization: "https://github.com/haiiibin/school-bus-route-optimization",
-    stock_prediction: "https://github.com/haiiibin/us-stock-price-prediction",
-    health_service_10k: "https://github.com/haiiibin/health-service-industry-analysis",
-    tiktok_sentiment: "https://github.com/haiiibin/tiktok-reviews-sentiment-analysis",
-    nutrition_planning: "https://github.com/haiiibin/nutrition-planning-optimization"
-  };
-
-  // ---- Lookups ----
-  const nodeById = {};
-  projects.forEach(p => nodeById[p.id] = Object.assign({type:"project"}, p));
-  const domMembers = {};
-  Object.keys(domainMeta).forEach(d => domMembers[d] = []);
-  projects.forEach(it => it.domains.forEach(d => domMembers[d].push(it.id)));
+  const projects = [...document.querySelectorAll("#pmYears .proj")];
+  const projectName = project => project.querySelector("h3 b").textContent;
 
   // ---- Tooltip ----
   const tip = document.getElementById("tip");
@@ -761,27 +670,19 @@ document.documentElement.classList.add("js");
   function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
   function selectNode(id, trigger){
     if(!panel.classList.contains("open")) lastTrigger = trigger || document.activeElement;
-    const n = nodeById[id];
-    let body = '<button class="close" aria-label="Close">×</button>';
-    body += '<div class="p-type">PROJECT</div>';
-    body += '<div class="p-name">'+esc(n.label)+'</div>';
-    body += '<div class="p-date">'+esc(n.date)+'</div>';
-    if(n.gist){ body += '<p class="p-gist">'+esc(n.gist)+'</p>'; }
-    if(REPO_LINKS[n.id]){
-      body += '<p style="margin:10px 0 0"><a href="'+REPO_LINKS[n.id]+'" target="_blank" rel="noopener" class="p-case-link">View on GitHub ↗</a></p>';
-    }
-    body += '<h4>Domains</h4><div class="p-doms">';
-    n.domains.forEach(d => body += '<span>'+d.toUpperCase()+' '+domainMeta[d]+'</span>');
-    body += '</div>';
-    body += '<h4>Related work</h4><ul class="p-links">';
-    const sib = new Set();
-    n.domains.forEach(d => domMembers[d].forEach(x => { if(x !== id) sib.add(x); }));
-    [...sib].map(x => nodeById[x]).forEach(m => {
-      const c = "var(--proj)";
-      body += '<li tabindex="0" role="button" data-goto="'+m.id+'"><span class="d" style="background:'+c+'"></span>'+esc(m.label)+'</li>';
-    });
-    body += '</ul>';
-    panel.innerHTML = body;
+    const project = document.getElementById(id);
+    const related = projects.filter(p => p !== project);
+    panel.innerHTML =
+      '<button class="close" aria-label="Close">×</button>' +
+      '<div class="p-type">'+esc(topics[project.dataset.topic])+'</div>' +
+      '<div class="p-name" id="panelTitle">'+esc(projectName(project))+'</div>' +
+      '<div class="p-date">'+esc(project.dataset.date)+'</div>';
+    panel.append(project.querySelector(".proj-body").cloneNode(true));
+    const links = related.map(p =>
+      '<li tabindex="0" role="button" data-goto="'+p.id+'"><span class="d"></span>'+esc(projectName(p))+'</li>'
+    ).join("");
+    panel.insertAdjacentHTML("beforeend", '<h4>Other projects</h4><ul class="p-links">'+links+'</ul>');
+    panel.setAttribute("aria-labelledby","panelTitle");
     panel.classList.add("open"); panel.setAttribute("aria-hidden", "false");
     panel.querySelector(".close").onclick = closePanel;
     panel.querySelectorAll("[data-goto]").forEach(li => {
@@ -815,78 +716,46 @@ document.documentElement.classList.add("js");
     else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
   });
 
-  // Month ranges for the project map
-  const M = (y, m) => y*12 + (m-1);
-  const MONTHS = {
-    yvr_energy:[M(2025,1),M(2025,2)], diabetes_ml:[M(2025,1),M(2025,2)],
-    cross_sectional_returns:[M(2025,2),M(2025,4)], climate_policy:[M(2025,4),M(2025,4)],
-    school_bus_optimization:[M(2024,10),M(2024,12)], pharmaceutical_marketing:[M(2024,10),M(2024,12)],
-    hospital_energy:[M(2024,12),M(2024,12)], restaurant_analysis:[M(2024,10),M(2024,10)],
-    nutrition_planning:[M(2024,9),M(2024,10)], health_service_10k:[M(2024,9),M(2024,10)],
-    tiktok_sentiment:[M(2023,9),M(2023,12)], stock_prediction:[M(2023,5),M(2023,6)],
-    gender_wage_gap:[M(2023,1),M(2023,4)], miami_housing:[M(2023,1),M(2023,4)],
-    google_cloud_hackathon:[M(2025,2),M(2025,2)], rogers_hackathon:[M(2024,9),M(2024,9)],
-    learning_analytics_hackathon:[M(2024,10),M(2024,10)]
-  };
-  const projItems = projects.map(x => ({
-    id:x.id, label:x.label, domains:x.domains, dates:x.date, s:MONTHS[x.id][0], e:MONTHS[x.id][1]
-  }));
-
-  const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const monthRange = it => it.s === it.e ? MONTH_NAMES[it.s % 12]
-    : MONTH_NAMES[it.s % 12] + " to " + MONTH_NAMES[it.e % 12];
-  const pmYears = document.getElementById("pmYears");
-  let activeDom = null;
-
-  function renderMap(){
-    const list = projItems.filter(it => !activeDom || it.domains.includes(activeDom));
-    pmYears.innerHTML = "";
-    const byYear = {};
-    list.forEach(it => { const y = Math.floor(it.s / 12); (byYear[y] = byYear[y] || []).push(it); });
-    Object.keys(byYear).map(Number).sort((a,b) => b - a).forEach(y => {
-      const row = document.createElement("div"); row.className = "pm-year";
-      const lab = document.createElement("div"); lab.className = "pm-y"; lab.textContent = y;
-      const items = document.createElement("div"); items.className = "pm-items";
-      byYear[y].sort((a,b) => b.s - a.s || a.label.localeCompare(b.label)).forEach(it => {
-        const c = document.createElement("button");
-        c.className = "pm-chip"; c.type = "button";
-        c.setAttribute("aria-label", it.label + ", " + it.dates + ", open details");
-        c.innerHTML = "<b>" + it.label + "</b><small>" + monthRange(it) + "</small>";
-        c.addEventListener("pointerenter", e => tlTip(it.label, "Project · " + it.dates, "View project details", e));
-        c.addEventListener("pointermove", e => moveTip(e));
-        c.addEventListener("pointerleave", hideTip);
-        c.addEventListener("click", () => { hideTip(); selectNode(it.id, c); });
-        items.appendChild(c);
-      });
-      row.appendChild(lab); row.appendChild(items); pmYears.appendChild(row);
+  // Use the same project descriptions for the map, detail panel and printed page.
+  projects.forEach(project => {
+    const heading = project.querySelector("h3");
+    const button = document.createElement("button");
+    button.className = "pm-chip";
+    button.type = "button";
+    button.setAttribute("aria-haspopup","dialog");
+    button.setAttribute("aria-controls","panel");
+    button.append(...heading.childNodes);
+    heading.append(button);
+    button.addEventListener("pointerenter", e => {
+      if(e.pointerType === "mouse") tlTip(topics[project.dataset.topic], project.dataset.date, "View project details", e);
     });
-  }
-
-  const projDegree = {};
-  Object.keys(domainMeta).forEach(d => projDegree[d] = 0);
-  projItems.forEach(it => it.domains.forEach(d => projDegree[d]++));
+    button.addEventListener("pointermove", moveTip);
+    button.addEventListener("pointerleave", hideTip);
+    button.addEventListener("click", () => { hideTip(); selectNode(project.id, button); });
+    project.classList.add("enhanced");
+  });
 
   const chipWrap = document.getElementById("pmChips");
-  const chips = [];
-  function addChip(label, dom, count){
-    const c = document.createElement("button");
-    c.className = "tl-chip"; c.type = "button";
-    c.setAttribute("aria-pressed", String(dom === null));
-    c.innerHTML = "<b>" + label + "</b>" + (count != null ? "<small>" + count + "</small>" : "");
-    c.addEventListener("click", () => {
-      chips.forEach(x => { x.classList.remove("on"); x.setAttribute("aria-pressed","false"); });
-      c.setAttribute("aria-pressed","true");
-      c.classList.add("on");
-      activeDom = dom;
-      renderMap();
-      announce(label + ", " + count + (count === 1 ? " project" : " projects"));
+  for(const [topic,label] of Object.entries({all:"All", ...topics})){
+    const matches = projects.filter(p => topic === "all" || p.dataset.topic === topic);
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = topic === "all" ? "tl-chip on" : "tl-chip";
+    chip.setAttribute("aria-pressed",String(topic === "all"));
+    chip.textContent = topic === "research" ? "Research" : label;
+    chip.addEventListener("click", () => {
+      for(const item of chipWrap.children){
+        item.setAttribute("aria-pressed",String(item === chip));
+        item.classList.toggle("on",item === chip);
+      }
+      projects.forEach(p => { p.hidden = !matches.includes(p); });
+      document.querySelectorAll(".pm-year").forEach(row => {
+        row.hidden = !row.querySelector(".proj:not([hidden])");
+      });
+      announce(label + ", " + matches.length + (matches.length === 1 ? " project" : " projects"));
     });
-    chipWrap.appendChild(c); chips.push(c);
-    return c;
+    chipWrap.append(chip);
   }
-  addChip("All", null, projItems.length).classList.add("on");
-  Object.keys(domainMeta).forEach(d => { if(projDegree[d] && projDegree[d] < projItems.length) addChip(domainMeta[d], d, projDegree[d]); });
-  renderMap();
 
   // Skills radar and role comparisons
   (function buildRadar(){
@@ -1201,7 +1070,7 @@ document.documentElement.classList.add("js");
   //      no-JS visitors and reduced-motion users always see everything) ----
   (function fadeUp(){
     if(!("IntersectionObserver" in window)) return;
-    const els = ["open-source","career","projects","project-map","skills"]
+    const els = ["open-source","career","project-map","skills"]
       .map(id => document.getElementById(id)).filter(Boolean);
     const io = new IntersectionObserver(entries => entries.forEach(e => {
       if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
@@ -1211,19 +1080,6 @@ document.documentElement.classList.add("js");
       el.classList.add("fx");
       if(el.getBoundingClientRect().top < vh * 0.92) el.classList.add("in"); // in view at load: no entrance
       else io.observe(el);
-    });
-  })();
-
-  // ---- Expand project accordions for printing, then restore (CSS alone cannot
-  //      override the closed <details> content-visibility on current Chromium) ----
-  (function printExpand(){
-    let opened = [];
-    window.addEventListener("beforeprint", () => {
-      opened = [...document.querySelectorAll("details.proj:not([open])")];
-      opened.forEach(d => d.open = true);
-    });
-    window.addEventListener("afterprint", () => {
-      opened.forEach(d => d.open = false); opened = [];
     });
   })();
 
