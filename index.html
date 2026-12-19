@@ -4,14 +4,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Allen Yu, data and AI analyst in Vancouver. Filterable project map, skills profile, and open-source AI and data projects.">
-<meta property="og:title" content="Allen Yu | Data & AI Analyst">
-<meta property="og:description" content="Filterable project map, skills profile, and open-source AI and data projects.">
+<meta name="description" content="Allen Yu builds open-source tools for data quality and investment research. Explore his work in forecasting, optimization and business analytics.">
+<link rel="canonical" href="https://haiiibin.github.io/">
+<meta property="og:title" content="Allen Yu | Strategy, Analytics &amp; AI">
+<meta property="og:description" content="Allen Yu builds open-source tools for data quality and investment research. Explore his work in forecasting, optimization and business analytics.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://haiiibin.github.io/">
 <meta property="og:image" content="https://haiiibin.github.io/images/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Allen Yu, Strategy, Analytics &amp; AI in Vancouver, Canada">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://haiiibin.github.io/">
+<meta name="twitter:title" content="Allen Yu | Strategy, Analytics &amp; AI">
+<meta name="twitter:description" content="Allen Yu builds open-source tools for data quality and investment research. Explore his work in forecasting, optimization and business analytics.">
+<meta name="twitter:image" content="https://haiiibin.github.io/images/og-card.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -19,23 +25,36 @@
   "name": "Allen Yu",
   "alternateName": "Haibin Yu",
   "jobTitle": "Data & AI Analyst",
-  "address": {"@type": "PostalAddress", "addressLocality": "Vancouver", "addressCountry": "CA"},
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Vancouver",
+    "addressCountry": "CA",
+    "addressRegion": "BC"
+  },
   "url": "https://haiiibin.github.io/",
-  "sameAs": ["https://github.com/haiiibin", "https://www.linkedin.com/in/haiiibin"],
-  "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of British Columbia"},
-  "knowsAbout": ["Data Analytics", "Machine Learning", "Time Series Forecasting", "Optimization", "Model Context Protocol", "AI Agents"]
+  "sameAs": [
+    "https://github.com/haiiibin",
+    "https://www.linkedin.com/in/haiiibin"
+  ],
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "University of British Columbia"
+  },
+  "knowsAbout": [
+    "Business Strategy",
+    "Data Analytics",
+    "Financial Research",
+    "Time Series Forecasting",
+    "Optimization",
+    "Model Context Protocol",
+    "AI Agents"
+  ]
 }
 </script>
-<meta name="twitter:title" content="Allen Yu | Data & AI Analyst">
-<meta name="twitter:description" content="I build AI agent workflows and data products with Claude Code.">
-<meta name="twitter:image" content="https://haiiibin.github.io/images/og-card.png">
-<link rel="canonical" href="https://haiiibin.github.io/">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Allen Yu","alternateName":"Haibin Yu","jobTitle":"Data & AI Analyst","alumniOf":{"@type":"CollegeOrUniversity","name":"University of British Columbia"},"address":{"@type":"PostalAddress","addressLocality":"Vancouver","addressRegion":"BC","addressCountry":"CA"},"url":"https://haiiibin.github.io","sameAs":["https://github.com/haiiibin","https://www.linkedin.com/in/haiiibin"]}
-</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='17' height='6' rx='2' fill='%232a78d6'/%3E%3Crect x='9' y='16' width='20' height='6' rx='2' fill='%231baf7a'/%3E%3Crect x='5' y='25' width='12' height='5' rx='2' fill='%23eda100'/%3E%3C/svg%3E">
-<title>Allen Yu | Data & AI Analyst</title>
+<title>Allen Yu | Strategy, Analytics &amp; AI</title>
 <script>
+document.documentElement.classList.add("js");
 /* Paint the saved (or OS-preferred) theme before first render to avoid a flash */
 (function(){
   try {
@@ -79,6 +98,7 @@
   /* Particle constellation backdrop (canvas injected by JS; light-tuned) */
   #bg { position:fixed; inset:0; z-index:0; pointer-events:none; }
   .wrap { position:relative; z-index:1; }
+  .wrap > * { min-width:0; }
   .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
   .wrap {
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -90,14 +110,14 @@
   }
 
   /* Header */
-  .eyebrow { font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--exp); margin:0 0 10px; min-height:1.2em; }
+  .eyebrow { font-weight:600; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--exp); margin:0 0 10px; min-height:1.2em; }
   .title { font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
-    font-size: clamp(30px, 5vw, 44px); font-weight:600; letter-spacing:-0.015em; margin:0; text-wrap:balance; }
+    font-size: clamp(42px, 6vw, 68px); font-weight:600; letter-spacing:-0.015em; margin:0; text-wrap:balance; }
   @supports (-webkit-background-clip: text) {
     .title { width:fit-content; background:linear-gradient(105deg, var(--ink) 42%, var(--exp-strong) 78%, var(--proj) 104%);
       -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
   }
-  .subtitle { font-size: 15px; color:var(--ink2); margin:14px 0 0; max-width:58ch; line-height:1.65; }
+  .subtitle { font-size: 17px; color:var(--ink2); margin:14px 0 0; max-width:58ch; line-height:1.65; }
   /* Hero entrance: staggered rise on load */
   @keyframes rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
   header .title    { animation: rise .55s ease-out both .05s; }
@@ -107,12 +127,6 @@
   .type-cursor { display:inline-block; width:0.55em; height:1.05em; vertical-align:text-bottom;
     background:var(--exp); animation: blink 1.05s steps(1) infinite; }
   @keyframes blink { 0%,55% { opacity:1; } 56%,100% { opacity:0; } }
-  .status-pill { display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:600;
-    color:var(--ink2); background:var(--surface); border:1px solid var(--hair);
-    border-radius:999px; padding:5px 12px; margin:0 0 14px; }
-  .status-pill .dot { width:7px; height:7px; border-radius:50%; background:var(--proj);
-    box-shadow:0 0 0 3px rgba(27,175,122,0.18); }
-
   /* Tooltip */
   #tip { position:fixed; pointer-events:none; z-index:40; max-width:260px;
     background:var(--surface); color:var(--ink); border:1px solid var(--border);
@@ -132,20 +146,30 @@
   #panel .p-gist { color:var(--ink2); font-size:13.5px; line-height:1.5; margin:10px 0 0; }
   #panel .p-links li:focus-visible { outline:2px solid var(--exp); outline-offset:2px; border-radius:4px; }
 
-  /* Open Source & AI Systems cards */
-  .os-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:14px; }
-  @media (max-width:840px){ .os-grid { grid-template-columns:1fr; } }
-  .os-card { border:1px solid var(--hair); border-left:3px solid var(--exp);
-    border-radius:10px; padding:16px 18px; background:var(--surface);
-    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-  .os-card:hover { transform:translateY(-3px); box-shadow:var(--shadow); border-color:var(--exp); }
-  .os-card h3 { margin:0 0 6px; font-size:15px; }
+  /* Selected work */
+  .os-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:40px; margin-top:24px; }
+  .os-card { display:flex; flex-direction:column; border-top:1px solid var(--hair); padding:19px 0 20px; }
+  .os-card > p:first-of-type { flex:1; }
+  .os-card h3 { margin:0 0 7px; font-size:16px; letter-spacing:-.02em; }
   .os-card h3 a { color:var(--ink); text-decoration:none; }
-  .os-card h3 a:hover { color:var(--exp); }
-  .os-card p { font-size:13px; line-height:1.55; color:var(--ink2); margin:0 0 10px; }
-  .os-card .os-stack { font-size:11.5px; color:var(--muted); letter-spacing:0.02em; margin:0 0 10px; }
-  .os-card .os-link { font-size:13px; color:var(--exp); text-decoration:none; }
-  .os-card .os-link:hover { text-decoration:underline; }
+  .os-card h3 a:hover { color:var(--exp-strong); text-decoration:underline; text-underline-offset:3px; }
+  .os-card h3 span { font-size:13px; color:var(--exp-strong); }
+  .os-card p { font-size:14px; line-height:1.55; color:var(--ink2); margin:0; }
+  .os-card .os-stack { font-size:12px; color:var(--muted); margin:9px 0 0; }
+  .os-stack a, .contributions a, .demo-copy a, .proj-body a { color:var(--exp-strong); text-underline-offset:3px; }
+  .contributions { border-top:1px solid var(--hair); margin:0; padding-top:15px; font-size:13px; line-height:1.7; color:var(--ink2); }
+  .demo { margin-top:18px; display:grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); align-items:center; gap:36px; }
+  .demo-copy h3 { font:600 clamp(24px,3vw,30px)/1.15 Georgia,serif; letter-spacing:-.025em; text-wrap:balance; margin:0 0 14px; }
+  .demo-copy p { font-size:14px; line-height:1.65; color:var(--ink2); margin:0 0 10px; }
+  .demo-copy a { font-size:13px; }
+  .demo-copy { grid-area:1/1; }
+  .transcript { grid-area:1/2; min-width:0; }
+  @media(max-width:800px) {
+    .demo { grid-template-columns: minmax(0,1fr); gap:16px; }
+    .demo-copy, .transcript { grid-area:auto; }
+    .demo-copy { grid-area:1/1; }
+  }
+  @media(max-width:660px) { .os-grid { grid-template-columns:1fr; } }
   /* Light static transcript: one AI tool shown running (honest, no fake streaming) */
   .transcript { margin:6px 0 0; border:1px solid var(--hair); border-radius:12px;
     background:var(--surface); overflow:hidden; box-shadow:var(--shadow); }
@@ -161,17 +185,15 @@
   .transcript .tr-tab:focus-visible { outline:2px solid var(--exp); outline-offset:-2px; }
   @media (max-width:480px){ .transcript .tr-dots { display:none; } } /* decorative; frees the bar row on small screens */
   .transcript .tr-dots i { width:9px; height:9px; border-radius:50%; background:var(--axis); display:block; }
-  .transcript .tr-title { font:600 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    color:var(--muted); letter-spacing:0.01em; }
-  .transcript pre { margin:0; padding:15px 18px; overflow-x:auto;
+  .transcript pre { margin:0; padding:15px 18px; white-space:pre-wrap; overflow-wrap:anywhere;
     font:12.5px/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color:var(--ink2); }
   .transcript .c-prompt { color:var(--exp); font-weight:700; }
   .transcript .c-cmd { color:var(--exp-strong); font-weight:600; }
   .transcript .c-agent { color:var(--ink); font-weight:600; }
   .transcript .c-dot { color:var(--proj); }
   .transcript .c-key { color:var(--ink); font-weight:600; }
-  .transcript .c-mut { color:var(--muted); }
-  .tr-cap { font-size:11.5px; color:var(--muted); margin:9px 2px 0; max-width:70ch; line-height:1.5; }
+  .transcript .c-mut { color:var(--ink2); }
+
   #panel h4 { font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin:20px 0 8px; }
   #panel .p-doms { display:flex; flex-wrap:wrap; gap:6px; }
   #panel .p-doms span { font-size:12px; background:var(--chip); color:var(--chip-ink);
@@ -185,8 +207,8 @@
   .topbar { position: sticky; top: 0; z-index: 30; background: var(--plane); border-bottom: 1px solid var(--hair);
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
   .tb-in { max-width: 968px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 11px 24px; }
-  .topbar .brand { font-weight: 650; font-size: 14px; }
-  .topbar .navlinks { display: flex; gap: 16px; flex: 1; }
+  .topbar .brand { font-weight: 650; font-size: 14px; color:var(--ink); }
+  .topbar .navlinks { display: flex; gap: 20px; flex: 1; }
   .topbar a { color: var(--ink2); text-decoration: none; font-size: 13px; position:relative; padding-bottom:2px; }
   .topbar a::after { content:""; position:absolute; left:0; bottom:0; height:2px; width:0;
     background:var(--exp); transition:width .22s ease; }
@@ -230,29 +252,28 @@
   .tl-chip.on small { color: rgba(255,255,255,0.75); }
   /* Project map: year-banded chip wall (no time axis, so chip width implies nothing) */
   .pm-years { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
-  .pm-year { display: grid; grid-template-columns: 48px 1fr; gap: 12px; }
+  .pm-year { display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 12px; }
   .pm-y { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em;
     padding-top: 10px; font-variant-numeric: tabular-nums; }
-  .pm-items { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pm-chip { font: inherit; display: inline-flex; align-items: baseline; gap: 8px; cursor: pointer;
+  .pm-items { min-width:0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pm-chip { max-width:100%; flex-wrap:wrap; font: inherit; display: inline-flex; align-items: baseline; gap: 8px; cursor: pointer;
     background: var(--proj-wash); border: none; border-left: 3px solid var(--proj);
     border-radius: 8px; padding: 8px 12px; text-align: left;
     transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
   .pm-chip:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(27,175,122,0.25); }
-  .pm-chip b { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  .pm-chip b { overflow-wrap:anywhere; font-size: 12.5px; font-weight: 600; color: var(--ink); }
   .pm-chip small { font-size: 11px; color: var(--muted); }
-  .pm-chip:hover, .pm-chip:focus-visible { background: var(--proj); }
+  .pm-chip:hover, .pm-chip:focus-visible { background:#086748; }
   .pm-chip:hover b, .pm-chip:focus-visible b { color: #fff; }
   .pm-chip:hover small, .pm-chip:focus-visible small { color: rgba(255,255,255,0.8); }
   .pm-chip:focus-visible { outline: 2px solid var(--proj); outline-offset: 2px; }
   @media (max-width: 480px) { .pm-year { grid-template-columns: 1fr; gap: 6px; } .pm-y { padding-top: 0; } }
-  .section-sub { color: var(--muted); font-size: 13px; margin: 0 0 10px; max-width: 70ch; }
   .site-footer { border-top: 1px solid var(--hair); padding-top: 20px; margin-top: 48px; }
   .site-footer .fineprint { color: var(--muted); font-size: 12px; margin-top: 12px; }
   .site-footer .fineprint a { color: var(--exp); text-decoration: none; }
   .site-footer .fineprint a:hover { text-decoration: underline; }
   @media (max-width: 640px) {
-    .topbar .navlinks { gap: 10px; overflow-x: auto; }
+    .topbar .navlinks { gap: 10px; }
   }
   /* Collapsed rows (progressive disclosure) */
   .rows { display: flex; flex-direction: column; border-top: 1px solid var(--hair); }
@@ -280,41 +301,81 @@
   .proj-body p { font-size: 13px; line-height: 1.5; color: var(--ink2); margin: 6px 0 10px; }
   .proj-body a { color: var(--exp); font-size: 13px; text-decoration: none; }
   .proj-body a:hover { text-decoration: underline; }
-  /* Skills: competency radar + toolset list */
-  .skills-grid { display: grid; grid-template-columns: minmax(0, 430px) 1fr; gap: 30px; align-items: start; margin-top: 16px; }
-  @media (max-width: 780px) { .skills-grid { grid-template-columns: 1fr; gap: 22px; } }
-  .radar-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-  svg#radar { display: block; width: 100%; height: auto; overflow: visible; }
-  .rdr-ring, .rdr-spoke { fill: none; stroke: var(--hair); stroke-width: 1; }
-  .rdr-axis-label { font-size: 11px; font-weight: 600; fill: var(--ink2); }
-  .rdr-me-fill { fill: var(--exp-wash); stroke: var(--exp); stroke-width: 2; stroke-linejoin: round; }
-  .rdr-me-dot { fill: var(--exp); stroke: var(--surface); stroke-width: 1.5; }
-  .rdr-arch { fill: none; stroke: var(--ink2); stroke-width: 1.6; stroke-dasharray: 5 3; stroke-linejoin: round; }
-  .radar-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 11.5px; color: var(--muted); }
-  .radar-legend .item { display: flex; align-items: center; gap: 6px; }
-  .radar-legend .k { width: 16px; height: 0; border-top: 2px solid var(--exp); }
-  .radar-legend .k.arch { border-top: 2px dashed var(--ink2); }
-  .radar-note { font-size: 11.5px; color: var(--muted); margin: 8px 0 0; }
   /* Skills (flat) */
   .skill-list { margin: 0; }
-  .skill-list dt { font-size: 13px; font-weight: 650; color: var(--ink); margin-top: 14px; }
-  .skill-list dt:first-of-type { margin-top: 0; }
-  .skill-list dd { font-size: 13px; color: var(--ink2); margin: 3px 0 0; line-height: 1.55; }
+  .skill-list dt { font-weight:650; }
 
+  #top { scroll-margin-top:80px; padding-block:15px 0; }
+  .eyebrow, .section-title, .contact a, .proj-body a, .p-case-link, .site-footer .fineprint a { color:var(--exp-strong); }
+  .section-title { margin-bottom:16px; }
+  .menu-btn { display:none; }
+  .os-card h3 a:focus-visible, .topbar a:focus-visible, summary:focus-visible { outline:2px solid var(--exp-strong); outline-offset:3px; }
+  .navlinks a { white-space:nowrap; }
+  .topbar .brand::after { display:none; }
+  .js .menu-btn:focus-visible { outline:2px solid var(--exp-strong); }
+  .theme-btn { width:36px; height:36px; }
+  .transcript .c-prompt { color:var(--exp-strong); }
+  .archive { margin-top:8px; scroll-margin-top:74px; }
+  .archive > summary { display:flex; gap:10px; color:var(--exp-strong); font-size:14px; font-weight:600; }
+  .archive > summary::before { content:"+"; font-size:18px; }
+  .archive[open] > summary::before { content:"−"; }
+  .archive .pm-years { margin:16px 0; }
+  .skill-list > div { display:grid; grid-template-columns:175px minmax(0,1fr); gap:16px; padding:13px 0; border-top:1px solid var(--hair); }
+  .skill-list dt, .skill-list dd { margin:0; font-size:14px; line-height:1.5; }
+  .skill-list dt { color:var(--ink); }
+  .skill-list dd { color:var(--ink2); }
+  #panel[aria-hidden=true] { visibility:hidden; }
+  #panel { font-family:system-ui,sans-serif; color:var(--ink); }
+  #panel .close { min-width:40px; min-height:40px; }
+  #tip { font:13px system-ui,sans-serif; }
+  @media(max-width:660px) {
+    .wrap { padding:26px 20px 42px; gap:10px; }
+    .tb-in { padding:8px 20px; gap:12px; flex-wrap:wrap; }
+    .topbar .brand { flex:1; }
+    .js .menu-btn { display:inline-flex; min-height:40px; align-items:center; gap:7px; background:none; color:var(--ink); border:none; font:600 14px system-ui; cursor:pointer; }
+    .menu-btn::after { content:"+"; }
+    .menu-btn[aria-expanded=true]::after { content:"−"; }
+    .topbar .navlinks { order:4; flex:0 0 100%; flex-direction:column; gap:0; }
+    .js .menu-btn[aria-expanded=false] + .navlinks { display:none; }
+    .navlinks a { padding:12px 0; border-top:1px solid var(--hair); font-size:14px; }
+    .navlinks a::after { display:none; }
+    .topbar a[aria-current=true] { color:var(--exp-strong); }
+    .theme-btn { width:40px; height:40px; }
+    .contact { gap:12px 18px; }
+    .subtitle { font-size:16px; line-height:1.55; }
+    .eyebrow { letter-spacing:.09em; font-size:10.5px; text-wrap:balance; }
+    @media(max-width:375px){ .eyebrow { min-height:2.6em; } }
+    .c-head { display:grid; gap:4px; }
+    .c-date { margin-left:0; font-size:11px; }
+    .c-gist { line-height:1.5; }
+    .skill-list > div { grid-template-columns:1fr; gap:4px; }
+    .transcript .tr-bar { padding:0; }
+    .transcript .tr-tabs { width:100%; }
+    .transcript .tr-dots { display:none; }
+    .transcript .tr-tab { flex:1; font-size:12px; padding:10px 4px; min-height:44px; }
+    .transcript pre { font-size:12px; line-height:1.6; padding:14px 12px; }
+    .demo-copy h3 { margin-bottom:8px; }
+    .os-grid { margin-top:18px; }
+    .proj-tag { grid-column:2; justify-self:start; font-size:10.5px; }
+    .proj > summary { grid-template-columns:14px minmax(0,1fr); }
+    .proj-title { line-height:1.45; }
+    section { margin-top:32px; }
+    .site-footer { margin-top:24px; }
+    .pm-chip { min-height:40px; align-items:center; }
+    .tl-chip { min-height:36px; }
+  }
   /* Scroll entrance: sections get .fx via JS (no-JS users never see hidden content) */
   .fx { opacity: 0; transform: translateY(20px); transition: opacity .55s ease-out, transform .55s ease-out; }
   .fx.in { opacity: 1; transform: none; }
-  /* Radar polygon draws in on every render (initial + archetype toggles) */
-  @keyframes radarIn { from { opacity:0; transform:scale(.65); } to { opacity:1; transform:none; } }
-  .rdr-me-fill, .rdr-arch { transform-box: view-box; transform-origin: 230px 165px; animation: radarIn .6s ease-out; }
   /* One switch kills every effect for reduced-motion users */
   @media (prefers-reduced-motion: reduce) {
     .fx { opacity: 1; transform: none; transition: none; }
     header .title, header .subtitle, header .contact { animation: none; }
     .type-cursor { animation: none; }
-    .rdr-me-fill, .rdr-arch { animation: none; }
-    .os-card, .pm-chip, .topbar a::after { transition: none; }
-    .os-card:hover, .pm-chip:hover { transform: none; }
+    html { scroll-behavior:auto; }
+    #panel { transition:none; }
+    .pm-chip, .topbar a::after { transition: none; }
+    .pm-chip:hover { transform: none; }
   }
 
   /* Print / Save-as-PDF: strip the interactive shell, reflow to a clean document */
@@ -335,8 +396,8 @@
     header .title, header .subtitle, header .contact { animation:none !important; }
     .title { background:none; -webkit-text-fill-color:initial; color:#000; }
     .wrap { max-width:100%; margin:0; padding:0; gap:0; }
-    .topbar, #tip, #panel, #sr, .tl-chips, #pmChips, .radar-col,
-    .transcript, .tr-cap { display:none !important; }
+    .topbar, #tip, #panel, #sr, .tl-chips, #pmChips, .archive, .demo,
+    .transcript { display:none !important; }
     .sum-mark { visibility:hidden; }  /* keep its grid column so the title does not fall into the marker track */
     section { margin-top:20px; }
     .section-title, .eyebrow { color:#000; }
@@ -349,7 +410,7 @@
     /* Force every project accordion open on paper */
     .rows details.proj .proj-body { display:block !important; }
     details.proj, .os-card, .pm-year { page-break-inside:avoid; }
-    .skills-grid, .os-grid { display:block; }
+    .os-grid { display:block; }
     .os-card { margin-bottom:10px; }
     /* Neutralize the green chip wash so it does not waste ink */
     .pm-chip { background:transparent !important; border-left:2px solid #666; padding:2px 0 2px 8px; }
@@ -359,24 +420,24 @@
 </style>
 </head>
 <body>
-<nav class="topbar">
+<nav class="topbar" aria-label="Main">
   <div class="tb-in">
-    <span class="brand">Allen Yu</span>
-    <div class="navlinks">
-      <a href="#career">Career</a>
-      <a href="#open-source">AI Systems</a>
-      <a href="#project-map">Map</a>
-      <a href="#projects">GitHub Projects</a>
+    <a class="brand" href="#top">Allen Yu</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <div class="navlinks" id="navlinks">
+      <a href="#open-source">Open source</a>
+      <a href="#career">Experience</a>
+      <a href="#projects">Analytics</a>
       <a href="#skills">Skills</a>
     </div>
     <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch to dark theme">☾</button>
   </div>
 </nav>
-<div class="wrap">
+<main class="wrap">
   <header id="top">
-    <p class="eyebrow">Data &amp; AI Analyst · Vancouver, Canada</p>
+    <p class="eyebrow">Strategy, Analytics &amp; AI · Vancouver, Canada</p>
     <h1 class="title">Allen Yu</h1>
-    <p class="subtitle">I turn messy operational data into decisions: data analysis, forecasting, optimization, and AI-agent tooling. Below is my career, a map of everything I've built, and the skills behind it; click anything that interests you.</p>
+    <p class="subtitle">I help teams forecast demand, assess markets and test investment ideas. I build open-source tools to check the data behind those decisions.</p>
     <div class="contact">
       <a class="copy-email" href="mailto:haibiny123@gmail.com">haibiny123@gmail.com</a>
       <a href="https://www.linkedin.com/in/haiiibin" target="_blank" rel="noopener">LinkedIn</a>
@@ -384,14 +445,81 @@
     </div>
   </header>
 
+  <section id="open-source">
+    <h2 class="section-title">Open source</h2>
+    <div class="demo">
+      <div class="demo-copy" id="trCap0">
+        <h3>Can you trust this sales file?</h3>
+        <p>One order appears twice. A stray space makes “East” look like two different regions. Both issues can distort a sales report before the first chart is drawn.</p>
+        <a href="https://github.com/haiiibin/data-profiler-mcp/blob/main/examples/sample.csv">Inspect the sample CSV ↗</a>
+      </div>
+      <div class="demo-copy" id="trCap1" hidden>
+        <h3>What would change the investment case?</h3>
+        <p>Three perspectives assess a stock independently. Two more argue each side. The report separates those arguments from the votes and lists what could change the conclusion.</p>
+        <a href="https://github.com/haiiibin/claude-multi-agent-investing/blob/main/.claude/commands/research.md">Read the research workflow ↗</a>
+      </div>
+      <div class="transcript">
+        <div class="tr-bar">
+          <span class="tr-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div class="tr-tabs" role="tablist" aria-label="Project examples">
+            <button class="tr-tab" id="trTab0" type="button" role="tab" aria-selected="true" aria-controls="trPanel0">Data quality</button>
+            <button class="tr-tab" id="trTab1" type="button" role="tab" aria-selected="false" aria-controls="trPanel1" tabindex="-1">Investing</button>
+          </div>
+        </div>
+        <div id="trPanel0" role="tabpanel" aria-labelledby="trTab0">
+<pre><span class="c-prompt">&gt;</span> <span class="c-cmd">Audit examples/sample.csv</span>
+<span class="c-mut">21 rows · 8 columns · 5 flags</span>
+
+<span class="c-agent">coupon</span>       85.7% missing
+<span class="c-agent">orders</span>       1 duplicate row
+<span class="c-agent">order_date</span>   dates as text
+<span class="c-agent">currency</span>     only one value
+<span class="c-agent">region</span>       1 extra space</pre>
+        </div>
+        <div id="trPanel1" role="tabpanel" aria-labelledby="trTab1" hidden>
+<pre><span class="c-prompt">&gt;</span> <span class="c-cmd">/research NVDA</span>
+<span class="c-mut">Example workflow · 5 perspectives</span>
+
+<span class="c-agent">Buffett</span>   competitive advantage
+<span class="c-agent">Munger</span>    reasons to walk away
+<span class="c-agent">Burry</span>     value and catalysts
+<span class="c-agent">Bull</span>      strongest case for
+<span class="c-agent">Bear</span>      strongest case against</pre>
+        </div>
+      </div>
+    </div>
+    <div class="os-grid">
+      <article class="os-card">
+        <h3><a href="https://github.com/haiiibin/data-profiler-mcp">Data Profiler <span aria-hidden="true">↗</span></a></h3>
+        <p>Check a file for missing values and duplicates, compare two datasets or find columns that use more memory than necessary.</p>
+        <p class="os-stack">Python · pandas · MCP · <a href="https://pypi.org/project/data-profiler-mcp/">PyPI</a></p>
+      </article>
+      <article class="os-card">
+        <h3><a href="https://github.com/haiiibin/claude-multi-agent-investing">Claude Multi-Agent Investing <span aria-hidden="true">↗</span></a></h3>
+        <p>Explore a single stock or review a portfolio across Canadian accounts. The 13 commands draw on 12 agents for analysis. The tool never places trades.</p>
+        <p class="os-stack">Claude Code · Python · MCP</p>
+      </article>
+      <article class="os-card">
+        <h3><a href="https://github.com/haiiibin/acb-tax-mcp">Canadian Cost Base Calculator <span aria-hidden="true">↗</span></a></h3>
+        <p>Turn broker exports into adjusted cost base and capital gains calculations. Flag potential superficial losses for review.</p>
+        <p class="os-stack">Python · Decimal · MCP · <a href="https://pypi.org/project/acb-tax-mcp/">PyPI</a></p>
+      </article>
+      <article class="os-card">
+        <h3><a href="https://github.com/haiiibin/vlog-pipeline">Vlog Pipeline <span aria-hidden="true">↗</span></a></h3>
+        <p>Select scenes from phone footage, add optional Chinese subtitles and render a vertical draft. Choose the clips to keep in a local web app.</p>
+        <p class="os-stack">Python · FastAPI · ffmpeg</p>
+      </article>
+    </div>
+    <p class="contributions">My contributions to <a href="https://github.com/unit8co/darts/pull/3167">Darts</a>, <a href="https://github.com/coin-or/pulp/pull/936">PuLP</a> and <a href="https://github.com/Alex2Yang97/yahoo-finance-mcp/pull/17">yahoo-finance-mcp</a> help users train on shorter series, reproduce optimization runs and look up share-class tickers.</p>
+  </section>
+
   <section id="career">
-    <h2 class="section-title">Career</h2>
-    <p class="section-sub">Work and education, newest first; detailed case studies live in my resume, available on request.</p>
+    <h2 class="section-title">Experience &amp; education</h2>
     <ol class="career">
       <li>
         <div class="c-head"><span class="c-role">People Analyst · Electronic Arts</span>
           <span class="c-date">May to Dec 2026</span></div>
-        <p class="c-gist">People analytics: workforce reporting and internal AI tooling</p>
+        <p class="c-gist">Workforce reporting and internal AI tools</p>
       </li>
       <li>
         <div class="c-head"><span class="c-role">Marketing Business Analyst · Norsat International</span>
@@ -421,116 +549,25 @@
     </ol>
   </section>
 
-  <section id="open-source">
-    <h2 class="section-title">Open Source & AI Systems</h2>
-    <p class="section-sub">Claude Code tools I build and ship, plus fixes I contribute upstream.</p>
-      <div class="transcript">
-        <div class="tr-bar">
-          <span class="tr-dots"><i></i><i></i><i></i></span>
-          <div class="tr-tabs" role="tablist" aria-label="Pick which tool's run to show">
-            <button class="tr-tab" id="trTab0" type="button" role="tab" aria-selected="true" aria-controls="trPanel0">multi-agent-investing</button>
-            <button class="tr-tab" id="trTab1" type="button" role="tab" aria-selected="false" aria-controls="trPanel1">data-profiler-mcp</button>
-          </div>
-        </div>
-<div id="trPanel0" role="tabpanel" aria-labelledby="trTab0">
-<pre><span class="c-mut"># 12 agents, 13 slash commands, advisory only</span>
-<span class="c-prompt">$</span> claude
-<span class="c-prompt">&gt;</span> <span class="c-cmd">/research NVDA</span>
-
-  running a 5-persona debate + 6 fact analysts, in parallel
-    <span class="c-dot">●</span> <span class="c-agent">buffett</span>   <span class="c-mut">moat · intrinsic value · margin of safety</span>
-    <span class="c-dot">●</span> <span class="c-agent">munger</span>    <span class="c-mut">invert the question · red-flag checklist</span>
-    <span class="c-dot">●</span> <span class="c-agent">burry</span>     <span class="c-mut">deep-value contrarian · hard catalysts</span>
-    <span class="c-dot">●</span> <span class="c-agent">bull</span>      <span class="c-mut">strongest case for</span>
-    <span class="c-dot">●</span> <span class="c-agent">bear</span>      <span class="c-mut">strongest case against</span>
-    <span class="c-dot">●</span> <span class="c-agent">analysts</span>  <span class="c-mut">fundamentals · technical · macro · news · sec · risk</span>
-
-  <span class="c-agent">portfolio-manager</span> <span class="c-mut">reads all 12 and issues one call →</span>
-    <span class="c-key">rating</span>   <span class="c-mut">Buy › Overweight › Hold › Underweight › Sell</span>
-    <span class="c-key">routing</span>  <span class="c-mut">tax-aware · taxable / TFSA / RRSP</span>
-    <span class="c-key">gate</span>     <span class="c-mut">money-moving actions pause for confirmation</span>
-
-<span class="c-mut">advisory only · runs on a Claude Code subscription, zero extra API cost</span></pre>
-</div>
-<div id="trPanel1" role="tabpanel" aria-labelledby="trTab1" hidden>
-<pre><span class="c-mut"># point Claude at any tabular file · 7 tools · published on PyPI</span>
-<span class="c-prompt">$</span> <span class="c-cmd">pip install data-profiler-mcp</span>
-<span class="c-prompt">$</span> claude
-<span class="c-prompt">&gt;</span> <span class="c-cmd">profile sales.csv and tell me what's wrong with it</span>
-
-  reads the file itself, no pasting df.head() into chat
-    <span class="c-dot">●</span> <span class="c-agent">profile_dataset</span>        <span class="c-mut">shape · memory · missing values · per-column summary</span>
-    <span class="c-dot">●</span> <span class="c-agent">preview_data</span>           <span class="c-mut">head / tail / random rows, as real records</span>
-    <span class="c-dot">●</span> <span class="c-agent">column_stats</span>           <span class="c-mut">percentiles · outliers · histograms · top values</span>
-    <span class="c-dot">●</span> <span class="c-agent">detect_quality_issues</span>  <span class="c-mut">duplicates · numbers stored as text · mixed types, by severity</span>
-    <span class="c-dot">●</span> <span class="c-agent">suggest_dtypes</span>         <span class="c-mut">memory-saving load plan, with estimated savings</span>
-    <span class="c-dot">●</span> <span class="c-agent">compare_datasets</span>       <span class="c-mut">schema + distribution drift between two files</span>
-    <span class="c-dot">●</span> <span class="c-agent">correlation_matrix</span>     <span class="c-mut">pearson · spearman · kendall, multicollinearity flags</span>
-
-    <span class="c-key">formats</span>  <span class="c-mut">CSV · TSV · Parquet · Excel · JSON/JSONL</span>
-    <span class="c-key">guard</span>    <span class="c-mut">large files sampled to a row cap, never loaded whole</span>
-
-<span class="c-mut">works with Claude Desktop · Claude Code · Cursor · any MCP client</span></pre>
-</div>
-      </div>
-      <p class="tr-cap" id="trCap0">A live-style trace of one tool I built: twelve agents debate a single ticker, then the portfolio-manager synthesizes them into one tax-aware rating. This shows the mechanism, not an investment call.</p>
-      <p class="tr-cap" id="trCap1" hidden>A second tool, live on PyPI: seven MCP tools that let Claude audit an unfamiliar dataset (schema, quality flags, correlations, dtype plan) before any analysis touches it. One pip install away for any MCP client.</p>
-    <div class="os-grid">
-      <div class="os-card">
-        <h3><a href="https://github.com/haiiibin/claude-multi-agent-investing" target="_blank" rel="noopener">Claude Multi-Agent Investing ↗</a></h3>
-        <p>12 agents (Buffett, Munger and Burry personas, six fact-gathering analysts, one portfolio-manager synthesizer) debate a stock portfolio across 13 slash commands. Tax-aware for Canadian accounts, advisory only, zero API cost beyond a Claude Code subscription.</p>
-        <p class="os-stack">Claude Code &middot; MCP &middot; multi-agent &middot; Python</p>
-        <a class="os-link" href="https://github.com/haiiibin/claude-multi-agent-investing" target="_blank" rel="noopener">View on GitHub ↗</a>
-      </div>
-      <div class="os-card">
-        <h3><a href="https://github.com/haiiibin/data-profiler-mcp" target="_blank" rel="noopener">data-profiler-mcp ↗</a></h3>
-        <p>An MCP server that lets an LLM understand any tabular file: schema, distributions, severity-ranked quality flags, correlation analysis with multicollinearity warnings and memory-saving dtype suggestions from CSV, Parquet, Excel or JSON. Large files are sampled, never loaded whole.</p>
-        <p class="os-stack">Python &middot; pandas &middot; MCP &middot; on PyPI</p>
-        <a class="os-link" href="https://github.com/haiiibin/data-profiler-mcp" target="_blank" rel="noopener">View on GitHub ↗</a>
-      </div>
-      <div class="os-card">
-        <h3><a href="https://github.com/haiiibin/acb-tax-mcp" target="_blank" rel="noopener">acb-tax-mcp ↗</a></h3>
-        <p>Canadian capital-gains math as an MCP server: CRA average-cost ACB, per-security Schedule 3 filing rows, superficial-loss detection, unrealized gains against market prices and a normalizer that turns raw broker CSV exports into clean transactions. Decimal-precise, zero heavy dependencies.</p>
-        <p class="os-stack">Python &middot; MCP &middot; Decimal &middot; on PyPI</p>
-        <a class="os-link" href="https://github.com/haiiibin/acb-tax-mcp" target="_blank" rel="noopener">View on GitHub ↗</a>
-      </div>
-      <div class="os-card">
-        <h3><a href="https://github.com/haiiibin/vlog-pipeline" target="_blank" rel="noopener">vlog-pipeline ↗</a></h3>
-        <p>Turns a week of raw phone clips into a 1-3 minute 9:16 vlog draft: PySceneDetect scene cuts, optional whisper.cpp Chinese subtitles, heuristic clip scoring, a Claude-generated cut list (or a deterministic fallback), an ffmpeg render with burned-in subtitles, and a local FastAPI web UI to pick the keepers. Work in progress, phase 3 of 5.</p>
-        <p class="os-stack">Python &middot; ffmpeg &middot; whisper.cpp &middot; Claude API</p>
-        <a class="os-link" href="https://github.com/haiiibin/vlog-pipeline" target="_blank" rel="noopener">View on GitHub ↗</a>
-      </div>
-    </div>
-    <p class="section-sub" style="margin-top:12px">Both MCP servers are published on the official <a href="https://registry.modelcontextprotocol.io" target="_blank" rel="noopener">MCP Registry</a> and listed in awesome-mcp-servers. Upstream, merged: <a href="https://github.com/unit8co/darts/pull/3167" target="_blank" rel="noopener">short-series training support in darts</a> (shipped in 0.47.0), <a href="https://github.com/coin-or/pulp/pull/936" target="_blank" rel="noopener">reproducible CBC solves in PuLP</a> and <a href="https://github.com/Alex2Yang97/yahoo-finance-mcp/pull/17" target="_blank" rel="noopener">ticker normalization in yahoo-finance-mcp</a>; in review: <a href="https://github.com/stefanoamorelli/sec-edgar-mcp/pull/142" target="_blank" rel="noopener">a 9-tool description fix</a> and <a href="https://github.com/stefanoamorelli/sec-edgar-mcp/pull/174" target="_blank" rel="noopener">complete Form 4 insider data</a> and <a href="https://github.com/stefanoamorelli/sec-edgar-mcp/pull/182" target="_blank" rel="noopener">annual company facts picked by period</a> in sec-edgar-mcp, <a href="https://github.com/stefanoamorelli/sec-edgar-toolkit/pull/6" target="_blank" rel="noopener">the matching parser fixes in sec-edgar-toolkit</a> (Python and TypeScript), and <a href="https://github.com/Alex2Yang97/yahoo-finance-mcp/pull/16" target="_blank" rel="noopener">date-range support in yahoo-finance-mcp</a>.</p>
-  </section>
-
-  <section id="project-map">
-    <h2 class="section-title">Project Map</h2>
-    <p class="section-sub">Course, client and hackathon work since 2023, grouped by year, newest first. Filter by domain, then click any project for details and links.</p>
-    <div class="tl-chips" id="pmChips"></div>
-    <div class="pm-years" id="pmYears"></div>
-  </section>
-
   <section id="projects">
-    <h2 class="section-title">GitHub Projects</h2>
-    <p class="section-sub">Deep-dives on six analytics projects worth reading, every one a public GitHub repository; the Map above holds the full breadth.</p>
+    <h2 class="section-title">Selected analytics projects</h2>
     <div class="rows">
 
       <details class="proj">
         <summary><span class="sum-mark">+</span><span class="proj-title">Forecasting airport energy demand to 1.7% MAPE</span>
           <span class="proj-tag">Time Series</span></summary>
         <div class="proj-body">
-          <p>14 years of Vancouver International Airport monthly energy data, Box-Cox transformation and seasonal ARIMA, producing 3-year projections for procurement and demand planning.</p>
+          <p>A seasonal ARIMA model trained on airport energy data achieved 1.7% mean absolute percentage error on held-out months. The project used 14 years of monthly observations to forecast the next three years.</p>
           <a href="https://github.com/haiiibin/Vancouver-International-Airport-Energy-Consumption-Forecasting" target="_blank" rel="noopener">View on GitHub ↗</a>
           <a href="https://haiiibin.github.io/Vancouver-International-Airport-Energy-Consumption-Forecasting/analysis/yvr_forecasting_analysis.html" target="_blank" rel="noopener" style="margin-left:14px">Live analysis ↗</a>
         </div>
       </details>
 
       <details class="proj">
-        <summary><span class="sum-mark">+</span><span class="proj-title">Cutting unnecessary lab tests 30% at 95% sensitivity</span>
+        <summary><span class="sum-mark">+</span><span class="proj-title">Modeling a 30% reduction in lab tests at 95% sensitivity</span>
           <span class="proj-tag">Machine Learning</span></summary>
         <div class="proj-body">
-          <p>Two-stage diabetes screening: logistic regression on non-invasive features (F1 0.777), then random forest with blood panels (F1 0.870).</p>
+          <p>The screening model used logistic regression on non-invasive features (F1 0.777), followed by a random forest using blood panel results (F1 0.870).</p>
           <a href="https://github.com/haiiibin/Machine-Learning-for-Diabetes-Risk-Screening" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
       </details>
@@ -539,62 +576,54 @@
         <summary><span class="sum-mark">+</span><span class="proj-title">Routing 2,000 students on 29 buses for $1.73M a year</span>
           <span class="proj-tag">Optimization</span></summary>
         <div class="proj-body">
-          <p>Mixed-integer linear program balancing school capacity, grade distribution and distance limits; a weather-constrained variant quantified the cost of safety at $2.11M.</p>
+          <p>A mixed-integer program balanced school capacity, grade distribution and travel limits. Winter route constraints raised the modeled annual cost from $1,728,000 to $2,112,500.</p>
           <a href="https://github.com/haiiibin/school-bus-route-optimization" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
       </details>
 
       <details class="proj">
-        <summary><span class="sum-mark">+</span><span class="proj-title">Mining 307,057 reviews: positive tone lifts upvotes 6.4%</span>
+        <summary><span class="sum-mark">+</span><span class="proj-title">Do more positive TikTok reviews get more likes?</span>
           <span class="proj-tag">NLP</span></summary>
         <div class="proj-body">
-          <p>TextBlob sentiment classification over TikTok's Google Play reviews with OLS and fixed-effects regression, controlling for app versions.</p>
+          <p>I started with 307,057 TikTok reviews and examined English reviews with at least two likes. After controlling for review characteristics, neither adjusted model found a statistically significant link between sentiment and the log of the like count.</p>
           <a href="https://github.com/haiiibin/tiktok-reviews-sentiment-analysis" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
       </details>
 
       <details class="proj">
-        <summary><span class="sum-mark">+</span><span class="proj-title">Mapping competitors inside 5,481 SEC 10-K filings</span>
+        <summary><span class="sum-mark">+</span><span class="proj-title">Mapping competitors across 5,481 SEC 10-K filings</span>
           <span class="proj-tag">NLP · Finance</span></summary>
         <div class="proj-body">
-          <p>TF-IDF and Word2Vec over 27 years of healthcare filings; cosine similarity surfaced strategic competitors at 99.6% similarity and sized telehealth growth at 24.7% CAGR.</p>
+          <p>I compared the language in 27 years of healthcare filings using TF-IDF, Word2Vec and cosine similarity to identify potential competitors for HCA Healthcare.</p>
           <a href="https://github.com/haiiibin/health-service-industry-analysis" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
       </details>
 
       <details class="proj">
-        <summary><span class="sum-mark">+</span><span class="proj-title">LASSO beats VAR and LSTM on S&amp;P 500 prediction</span>
+        <summary><span class="sum-mark">+</span><span class="proj-title">Comparing LASSO, VAR and LSTM on SPY closing prices</span>
           <span class="proj-tag">ML · Finance</span></summary>
         <div class="proj-body">
-          <p>Three model families on 2017 to 2019 SPY data with 30+ engineered features (moving averages, RSI, MACD, gold/USD): LASSO won at MSE 5.87 with 12 selected features.</p>
+          <p>On SPY data from 2017 to 2019, LASSO had the lowest mean squared error (5.87). It selected 12 features from more than 30 candidates.</p>
           <a href="https://github.com/haiiibin/us-stock-price-prediction" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
       </details>
 
     </div>
+    <details class="archive" id="project-map">
+      <summary>More projects by year</summary>
+      <div class="tl-chips" id="pmChips" aria-label="Filter by topic"></div>
+      <div class="pm-years" id="pmYears"></div>
+    </details>
   </section>
 
   <section id="skills">
     <h2 class="section-title">Skills</h2>
-    <p class="section-sub">My competency profile in blue (self-assessed). Tap a role to see how the shape lines up; the full toolset is listed alongside.</p>
-    <div class="skills-grid">
-      <div class="radar-col">
-        <div class="radar-chips" id="radarChips"></div>
-        <svg id="radar" viewBox="0 0 460 340" role="img" aria-label="Competency radar comparing my skill profile against data-role archetypes"></svg>
-        <div class="radar-legend">
-          <span class="item"><span class="k"></span>My profile</span>
-          <span class="item"><span class="k arch"></span>Selected role (typical emphasis)</span>
-        </div>
-        <p class="radar-note">A self-assessment across seven competency areas; role shapes show where each archetype typically concentrates.</p>
-      </div>
-      <dl class="skill-list">
-        <dt>Programming &amp; Data Science</dt><dd>Python, R, SQL, PyTorch, TensorFlow, Pandas, Scikit-learn, A/B Testing, Time Series Forecasting</dd>
-        <dt>Machine Learning &amp; Optimization</dt><dd>Prophet, Genetic Algorithms, Simulated Annealing, Particle Swarm, Monte Carlo Simulation, Gurobi</dd>
-        <dt>Visualization &amp; Analytics</dt><dd>Power BI, Tableau, Looker Studio, Advanced Excel, Interactive Dashboards, KPI Tracking</dd>
-        <dt>AI &amp; Developer Tools</dt><dd>Claude Code (MCP, CLI, API), GitHub Copilot, Power Automate, Prompt Engineering, AI Workflow Automation</dd>
-        <dt>Finance &amp; Research</dt><dd>DCF Modeling, Equity Valuation, Comparable Company Analysis, Quantitative Risk Analysis, @Risk, Market Research · CFA Level II Candidate</dd>
-      </dl>
-    </div>
+    <dl class="skill-list">
+      <div><dt>Business &amp; finance</dt><dd>Market research, competitive analysis, valuation, financial modeling and risk analysis</dd></div>
+      <div><dt>Analytics</dt><dd>Python, R, SQL, forecasting, statistical inference and optimization with Gurobi</dd></div>
+      <div><dt>AI &amp; engineering</dt><dd>Codex, Claude Code, MCP, FastAPI, pandas and scikit-learn</dd></div>
+      <div><dt>Reporting</dt><dd>Power BI, Tableau, Excel and Looker Studio</dd></div>
+    </dl>
   </section>
 
   <footer class="site-footer">
@@ -603,10 +632,10 @@
       <a href="https://www.linkedin.com/in/haiiibin" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/haiiibin" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <p class="fineprint">Hand-coded single-file site: no build step, no web fonts, no external requests. No trackers, no cookies. <a href="https://github.com/haiiibin/haiiibin.github.io/blob/main/index.html" target="_blank" rel="noopener">View source ↗</a> · © 2026 Allen Yu</p>
+    <p class="fineprint">© 2026 Allen Yu · Vancouver, Canada · <a href="https://github.com/haiiibin/haiiibin.github.io/blob/main/index.html">View source ↗</a></p>
   </footer>
 
-</div>
+</main>
 
 <div id="tip" role="status" aria-live="polite"></div>
 <aside id="panel" role="dialog" aria-modal="true" aria-label="Details" aria-hidden="true"></aside>
@@ -616,13 +645,32 @@
 (function(){
   "use strict";
 
-  // ---- Data (from resume/source/_index.yaml) ----
+  // Navigation and project archive
+  const nav = document.querySelector(".topbar");
+  const menu = nav.querySelector(".menu-btn");
+  function closeMenu(){ menu.setAttribute("aria-expanded","false"); }
+  menu.addEventListener("click", () => {
+    menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+  });
+  document.addEventListener("click", e => {
+    if(!nav.contains(e.target) || e.target.closest("a")) closeMenu();
+  });
+  nav.addEventListener("keydown", e => {
+    if(e.key === "Escape" && menu.getAttribute("aria-expanded") === "true"){
+      closeMenu(); menu.focus();
+    }
+  });
+  nav.addEventListener("focusout", e => { if(!nav.contains(e.relatedTarget)) closeMenu(); });
+  const archive = document.getElementById("project-map");
+  function openLinkedArchive(){
+    if(location.hash === "#project-map") archive.open = true;
+  }
+  openLinkedArchive();
+  window.addEventListener("hashchange", openLinkedArchive);
   const domainMeta = {
-    data:"Data Analytics", ai:"AI & Automation", ml:"Machine Learning", finance:"Finance",
+    data:"Data Analytics", ml:"Machine Learning", finance:"Finance",
     consulting:"Consulting", marketing:"Marketing", ops:"Operations", product:"Product", research:"Research"
   };
-  // Work experience is intentionally not shown on this page; the resume covers it.
-  const experiences = [];
   const projects = [
     {id:"yvr_energy", label:"YVR Energy Forecasting", date:"Jan to Feb 2025", domains:["data","ml","ops"], gist:"Seasonal ARIMA forecast of 14 years of airport energy demand, to 1.7% MAPE."},
     {id:"diabetes_ml", label:"Diabetes Risk Screening", date:"Jan to Feb 2025", domains:["ml","data"], gist:"Two-stage screening model that cuts unnecessary lab tests at 95% sensitivity."},
@@ -655,11 +703,10 @@
 
   // ---- Lookups ----
   const nodeById = {};
-  experiences.forEach(e => nodeById[e.id] = Object.assign({type:"experience"}, e));
   projects.forEach(p => nodeById[p.id] = Object.assign({type:"project"}, p));
   const domMembers = {};
   Object.keys(domainMeta).forEach(d => domMembers[d] = []);
-  [...experiences, ...projects].forEach(it => it.domains.forEach(d => domMembers[d].push(it.id)));
+  projects.forEach(it => it.domains.forEach(d => domMembers[d].push(it.id)));
 
   // ---- Tooltip ----
   const tip = document.getElementById("tip");
@@ -683,9 +730,8 @@
   function selectNode(id, trigger){
     if(!panel.classList.contains("open")) lastTrigger = trigger || document.activeElement;
     const n = nodeById[id];
-    const isExp = n.type === "experience";
     let body = '<button class="close" aria-label="Close">×</button>';
-    body += '<div class="p-type" style="color:'+(isExp?"var(--exp)":"var(--proj)")+'">'+(isExp?"EXPERIENCE":"PROJECT")+'</div>';
+    body += '<div class="p-type">PROJECT</div>';
     body += '<div class="p-name">'+esc(n.label)+'</div>';
     body += '<div class="p-date">'+esc(n.date)+'</div>';
     if(n.gist){ body += '<p class="p-gist">'+esc(n.gist)+'</p>'; }
@@ -699,7 +745,7 @@
     const sib = new Set();
     n.domains.forEach(d => domMembers[d].forEach(x => { if(x !== id) sib.add(x); }));
     [...sib].map(x => nodeById[x]).forEach(m => {
-      const c = m.type === "experience" ? "var(--exp)" : "var(--proj)";
+      const c = "var(--proj)";
       body += '<li tabindex="0" role="button" data-goto="'+m.id+'"><span class="d" style="background:'+c+'"></span>'+esc(m.label)+'</li>';
     });
     body += '</ul>';
@@ -711,15 +757,22 @@
       li.onclick = go;
       li.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } };
     });
+    document.querySelector("main").inert = true;
+    nav.inert = true;
+    panel.scrollTop = 0;
     panel.querySelector(".close").focus();
   }
   function closePanel(){
     if(!panel.classList.contains("open")) return;
-    panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true");
+    panel.classList.remove("open");
+    document.querySelector("main").inert = false;
+    nav.inert = false;
     if(lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+    panel.setAttribute("aria-hidden", "true");
     lastTrigger = null;
   }
   window.addEventListener("keydown", e => { if(e.key === "Escape") closePanel(); });
+  document.addEventListener("pointerdown", e => { if(!panel.contains(e.target)) closePanel(); });
   // Focus trap: keep Tab within the open panel
   panel.addEventListener("keydown", e => {
     if(e.key !== "Tab" || !panel.classList.contains("open")) return;
@@ -730,7 +783,7 @@
     else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
   });
 
-  // ---- Project month ranges (from resume/source/_index.yaml) ----
+  // Month ranges for the archive
   const M = (y, m) => y*12 + (m-1);
   const MONTHS = {
     yvr_energy:[M(2025,1),M(2025,2)], diabetes_ml:[M(2025,1),M(2025,2)],
@@ -743,9 +796,11 @@
     google_cloud_hackathon:[M(2025,2),M(2025,2)], rogers_hackathon:[M(2024,9),M(2024,9)],
     learning_analytics_hackathon:[M(2024,10),M(2024,10)]
   };
-  const projItems = projects.map(x => ({id:x.id, label:x.label, domains:x.domains, dates:x.date, s:MONTHS[x.id][0], e:MONTHS[x.id][1]}));
+  const featured = new Set(["yvr_energy", "diabetes_ml", "school_bus_optimization",
+    "tiktok_sentiment", "health_service_10k", "stock_prediction"]);
+  const projItems = projects.filter(x => !featured.has(x.id)).map(x => ({id:x.id, label:x.label, domains:x.domains, dates:x.date, s:MONTHS[x.id][0], e:MONTHS[x.id][1]}));
 
-  // ---- Project map: year-banded chip wall, domain-filterable ----
+  // Group the remaining projects by year.
   const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const monthRange = it => it.s === it.e ? MONTH_NAMES[it.s % 12]
     : MONTH_NAMES[it.s % 12] + " to " + MONTH_NAMES[it.e % 12];
@@ -785,9 +840,11 @@
   function addChip(label, dom, count){
     const c = document.createElement("button");
     c.className = "tl-chip"; c.type = "button";
+    c.setAttribute("aria-pressed", String(dom === null));
     c.innerHTML = "<b>" + label + "</b>" + (count != null ? "<small>" + count + "</small>" : "");
     c.addEventListener("click", () => {
-      chips.forEach(x => x.classList.remove("on"));
+      chips.forEach(x => { x.classList.remove("on"); x.setAttribute("aria-pressed","false"); });
+      c.setAttribute("aria-pressed","true");
       c.classList.add("on");
       activeDom = dom;
       renderMap();
@@ -796,86 +853,8 @@
     return c;
   }
   addChip("All", null, projItems.length).classList.add("on");
-  Object.keys(domainMeta).forEach(d => { if(projDegree[d]) addChip(d.toUpperCase(), d, projDegree[d]); });
+  Object.keys(domainMeta).forEach(d => { if(projDegree[d] && projDegree[d] < projItems.length) addChip(d.toUpperCase(), d, projDegree[d]); });
   renderMap();
-
-  // ---- Skills radar: my competency profile vs role archetypes ----
-  (function buildRadar(){
-    const svg = document.getElementById("radar");
-    if(!svg) return;
-    const NS = "http://www.w3.org/2000/svg";
-    // Seven competency areas, grounded in resume/source/skills.md.
-    // Values are a 0-5 self-assessment; archetypes are generic role emphasis, not measured.
-    const AX = [
-      {k:"Programming",  full:"Programming & Data Science"},
-      {k:"Viz & BI",     full:"Visualization & BI"},
-      {k:"ML & Optim.",  full:"Machine Learning & Optimization"},
-      {k:"AI & Auto.",   full:"AI & Automation"},
-      {k:"Finance",      full:"Finance & Quantitative"},
-      {k:"Research & Comm.", full:"Research & Communication"},
-      {k:"Data Eng.",    full:"Data Engineering & Cloud"}
-    ];
-    const ME = [5,5,4,4,4,4,3.5];
-    const ARCH = {
-      "Data Analyst":     [4,5,2,2,3,4,2],
-      "Data Scientist":   [5,3,5,3,2,3,4],
-      "Business Analyst": [3,4,1,2,4,5,1]
-    };
-    const CX=230, CY=165, R=110, LR=138, MAX=5, N=AX.length;
-    const ang = i => -Math.PI/2 + i*2*Math.PI/N;
-    const pt = (i,v) => [CX + Math.cos(ang(i))*R*(v/MAX), CY + Math.sin(ang(i))*R*(v/MAX)];
-    const poly = vals => vals.map((v,i)=>pt(i,v).join(",")).join(" ");
-    let activeArch = null;
-
-    function render(){
-      let s = "";
-      for(let r=1;r<=MAX;r++) s += '<polygon class="rdr-ring" points="'+AX.map((_,i)=>pt(i,r).join(",")).join(" ")+'"/>';
-      AX.forEach((a,i)=>{
-        const [x,y]=pt(i,MAX);
-        s += '<line class="rdr-spoke" x1="'+CX+'" y1="'+CY+'" x2="'+x+'" y2="'+y+'"/>';
-        const lx=CX+Math.cos(ang(i))*LR, ly=CY+Math.sin(ang(i))*LR;
-        const c=Math.cos(ang(i)), sn=Math.sin(ang(i));
-        const anchor = c>0.3 ? "start" : (c<-0.3 ? "end" : "middle");
-        const dy = sn>0.3 ? "0.85em" : (sn<-0.3 ? "-0.35em" : "0.32em");
-        s += '<text class="rdr-axis-label" x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+anchor+'" dy="'+dy+'">'+a.k+'</text>';
-      });
-      if(activeArch) s += '<polygon class="rdr-arch" points="'+poly(ARCH[activeArch])+'"/>';
-      s += '<polygon class="rdr-me-fill" points="'+poly(ME)+'"/>';
-      AX.forEach((a,i)=>{ const [x,y]=pt(i,ME[i]); s += '<circle class="rdr-me-dot" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.5"/>'; });
-      svg.innerHTML = s;
-      // invisible hover hit targets at each vertex
-      AX.forEach((a,i)=>{
-        const [x,y]=pt(i,ME[i]);
-        const hit=document.createElementNS(NS,"circle");
-        hit.setAttribute("cx",x); hit.setAttribute("cy",y); hit.setAttribute("r",13); hit.setAttribute("fill","transparent");
-        hit.addEventListener("pointerenter", e => {
-          const extra = activeArch ? " · "+activeArch+" "+ARCH[activeArch][i]+"/5" : "";
-          tlTip(a.full, "My profile "+ME[i]+"/5"+extra, "", e);
-        });
-        hit.addEventListener("pointermove", moveTip);
-        hit.addEventListener("pointerleave", hideTip);
-        svg.appendChild(hit);
-      });
-    }
-    render();
-
-    const wrap = document.getElementById("radarChips");
-    const chips=[];
-    Object.keys(ARCH).forEach(name=>{
-      const c=document.createElement("button");
-      c.className="tl-chip"; c.type="button";
-      c.setAttribute("aria-pressed","false");
-      c.innerHTML="<b>"+name+"</b>";
-      c.addEventListener("click",()=>{
-        const off = activeArch===name;
-        chips.forEach(x=>{ x.classList.remove("on"); x.setAttribute("aria-pressed","false"); });
-        activeArch = off ? null : name;
-        if(!off){ c.classList.add("on"); c.setAttribute("aria-pressed","true"); }
-        render();
-      });
-      wrap.appendChild(c); chips.push(c);
-    });
-  })();
 
   // ---- Accessible live announcements ----
   const srRegion = document.getElementById("sr");
@@ -888,7 +867,7 @@
     a.addEventListener("click", e => {
       if(!navigator.clipboard) return;            // no async clipboard -> let the mailto fire
       e.preventDefault();
-      const original = a.textContent;
+      const original = email;
       navigator.clipboard.writeText(email).then(() => {
         a.textContent = "Copied ✓";
         announce("Email address copied to clipboard");
@@ -897,38 +876,28 @@
     });
   });
 
-  // ---- Scroll-spy: mark the in-view section in the nav (aria-current + weight) ----
+  // Highlight the section near the top of the viewport.
   (function scrollSpy(){
-    if(!("IntersectionObserver" in window)) return;
-    const links = [...document.querySelectorAll(".topbar .navlinks a")];
-    const byId = {};
-    links.forEach(a => { const id = a.getAttribute("href").slice(1); if(id) byId[id] = a; });
-    const secs = Object.keys(byId).map(id => document.getElementById(id)).filter(Boolean);
-    if(!secs.length) return;
-    const state = new Map();
-    secs.forEach(s => state.set(s.id, { top: Infinity, vis: false }));
+    const links = [...nav.querySelectorAll(".navlinks a")];
+    const sections = links.map(a => document.querySelector(a.hash));
     let current = null;
-    const setCurrent = a => {
-      if(a === current) return;
-      links.forEach(x => x.removeAttribute("aria-current"));
-      if(a) a.setAttribute("aria-current", "true");
-      current = a;
-    };
-    const pick = () => {
-      // At the very bottom the last section wins: short trailing sections cannot reach the top band.
-      if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4){
-        setCurrent(links[links.length - 1]); return;
-      }
-      let best = null, bestTop = Infinity;
-      state.forEach((v, id) => { if(v.vis && v.top < bestTop){ bestTop = v.top; best = id; } });
-      setCurrent(best ? byId[best] : null);
-    };
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => state.set(e.target.id, { top: e.boundingClientRect.top, vis: e.isIntersecting }));
-      pick();
-    }, { rootMargin: "-52px 0px -65% 0px", threshold: 0 });
-    secs.forEach(s => io.observe(s));
-    window.addEventListener("scroll", pick, { passive: true });
+    function markSection(){
+      const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      const boundary = Math.max(80, window.innerHeight * 0.28);
+      let next = null;
+      sections.forEach((section, i) => {
+        if (section.getBoundingClientRect().top <= boundary) next = links[i];
+      });
+      if (bottom) next = links[links.length - 1];
+      if (current === next) return;
+      if (current) current.removeAttribute("aria-current");
+      if (next) next.setAttribute("aria-current","true");
+      current = next;
+    }
+    window.addEventListener("scroll", markSection, {passive:true});
+    window.addEventListener("resize", markSection);
+    document.addEventListener("toggle", markSection, true);
+    markSection();
   })();
 
   const REDUCE = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -959,12 +928,13 @@
     panel.dataset.typed = "run";
     const full = pre.innerHTML;
     const done = () => {
-      pre.innerHTML = full + '\n<span class="c-prompt">$</span> <span class="type-cursor"></span>';
+      pre.innerHTML = full;
+      pre.style.minHeight = "";
       panel.dataset.typed = "done";
     };
     if(REDUCE){ done(); return; }
     const lines = full.split("\n");
-    pre.style.minHeight = (pre.offsetHeight + 26) + "px";   // reserve room: no layout jump while typing
+    pre.style.minHeight = pre.offsetHeight + "px";   // reserve room: no layout jump while typing
     let i = 0;
     pre.innerHTML = '<span class="type-cursor"></span>';
     const tick = setInterval(() => {
@@ -987,6 +957,7 @@
       tabs.forEach((t, j) => {
         const on = i === j;
         t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
         const panel = document.getElementById(t.getAttribute("aria-controls"));
         if(panel) panel.hidden = !on;
         const cap = document.getElementById("trCap" + j);
@@ -1106,7 +1077,7 @@
   //      no-JS visitors and reduced-motion users always see everything) ----
   (function fadeUp(){
     if(!("IntersectionObserver" in window)) return;
-    const els = ["career","open-source","project-map","projects","skills"]
+    const els = ["open-source","career","projects","skills"]
       .map(id => document.getElementById(id)).filter(Boolean);
     const io = new IntersectionObserver(entries => entries.forEach(e => {
       if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
