@@ -203,7 +203,7 @@ document.documentElement.classList.add("js");
   #panel .p-links li .d { width:8px; height:8px; border-radius:50%; flex:none; }
 
   html { scroll-behavior: smooth; }
-  section[id] { scroll-margin-top: 56px; }
+  section[id] { scroll-margin-top: 76px; }
   .topbar { position: sticky; top: 0; z-index: 30; background: var(--plane); border-bottom: 1px solid var(--hair);
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
   .tb-in { max-width: 968px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 11px 24px; }
@@ -301,7 +301,34 @@ document.documentElement.classList.add("js");
   .proj-body p { font-size: 13px; line-height: 1.5; color: var(--ink2); margin: 6px 0 10px; }
   .proj-body a { color: var(--exp); font-size: 13px; text-decoration: none; }
   .proj-body a:hover { text-decoration: underline; }
-  /* Skills (flat) */
+  /* Skills: competency radar + toolset list */
+  .skills-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 30px; align-items: start; margin-top: 16px; }
+  @media (max-width: 840px) { .skills-grid { grid-template-columns: 1fr; gap: 22px; } }
+  .radar-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; justify-content: center; }
+  svg#radar { display: block; width: 100%; height: auto; overflow: visible; }
+  .rdr-ring, .rdr-spoke { fill: none; stroke: var(--hair); stroke-width: 1; }
+  .rdr-axis-label { font-size: 14px; font-weight: 600; fill: var(--ink2); }
+  .rdr-me-fill { fill: var(--exp-wash); stroke: var(--exp); stroke-width: 2; stroke-linejoin: round; }
+  .rdr-me-dot { fill: var(--exp); stroke: var(--surface); stroke-width: 1.5; }
+  .rdr-arch { fill: none; stroke: var(--ink2); stroke-width: 1.6; stroke-dasharray: 5 3; stroke-linejoin: round; }
+  .radar-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; justify-content: center; font-size: 12.5px; color: var(--muted); }
+  .radar-legend .item { display: flex; align-items: center; gap: 6px; }
+  .radar-legend .k { width: 16px; height: 0; border-top: 2px solid var(--exp); }
+  .radar-legend .k.arch { border-top: 2px dashed var(--ink2); }
+  .radar-note { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; line-height: 1.45; min-height: 2.9em; text-align: center; }
+  .radar-col { min-width:0; width:100%; max-width:510px; justify-self:center; }
+  .radar-legend [hidden] { display:none; }
+  .rdr-hit { cursor:pointer; outline:none; }
+  .rdr-hit:hover, .rdr-hit:focus-visible { stroke:var(--exp-strong); stroke-width:1.5; }
+  @keyframes radarIn { from { opacity:0; transform:scale(.65); } to { opacity:1; transform:none; } }
+  #skills.in :is(.rdr-me-fill, .rdr-arch) { transform-origin:230px 165px; animation:radarIn .45s ease-out; }
+  html:not(.js) :is(.radar-col, #project-map, a[href="#project-map"]) { display:none; }
+  html:not(.js) .skills-grid { display:block; }
+  @media(max-width:500px) {
+    .radar-chips { gap:5px; }
+    .radar-chips .tl-chip { padding:6px 8px; font-size:11.5px; }
+    .rdr-axis-label { font-size:15px; }
+  }
   .skill-list { margin: 0; }
   .skill-list dt { font-weight:650; }
 
@@ -315,12 +342,7 @@ document.documentElement.classList.add("js");
   .js .menu-btn:focus-visible { outline:2px solid var(--exp-strong); }
   .theme-btn { width:36px; height:36px; }
   .transcript .c-prompt { color:var(--exp-strong); }
-  .archive { margin-top:8px; scroll-margin-top:74px; }
-  .archive > summary { display:flex; gap:10px; color:var(--exp-strong); font-size:14px; font-weight:600; }
-  .archive > summary::before { content:"+"; font-size:18px; }
-  .archive[open] > summary::before { content:"−"; }
-  .archive .pm-years { margin:16px 0; }
-  .skill-list > div { display:grid; grid-template-columns:175px minmax(0,1fr); gap:16px; padding:13px 0; border-top:1px solid var(--hair); }
+  .skill-list > div { display:grid; grid-template-columns:minmax(115px, 31%) minmax(0,1fr); gap:16px; padding:13px 0; border-top:1px solid var(--hair); }
   .skill-list dt, .skill-list dd { margin:0; font-size:14px; line-height:1.5; }
   .skill-list dt { color:var(--ink); }
   .skill-list dd { color:var(--ink2); }
@@ -371,7 +393,7 @@ document.documentElement.classList.add("js");
   @media (prefers-reduced-motion: reduce) {
     .fx { opacity: 1; transform: none; transition: none; }
     header .title, header .subtitle, header .contact { animation: none; }
-    .type-cursor { animation: none; }
+    .type-cursor, #skills.in :is(.rdr-me-fill, .rdr-arch) { animation: none; }
     html { scroll-behavior:auto; }
     #panel { transition:none; }
     .pm-chip, .topbar a::after { transition: none; }
@@ -396,7 +418,8 @@ document.documentElement.classList.add("js");
     header .title, header .subtitle, header .contact { animation:none !important; }
     .title { background:none; -webkit-text-fill-color:initial; color:#000; }
     .wrap { max-width:100%; margin:0; padding:0; gap:0; }
-    .topbar, #tip, #panel, #sr, .tl-chips, #pmChips, .archive, .demo,
+    .skills-grid { display:block; }
+    .topbar, #tip, #panel, #sr, #project-map, .radar-col, .demo,
     .transcript { display:none !important; }
     .sum-mark { visibility:hidden; }  /* keep its grid column so the title does not fall into the marker track */
     section { margin-top:20px; }
@@ -428,6 +451,7 @@ document.documentElement.classList.add("js");
       <a href="#open-source">Open source</a>
       <a href="#career">Experience</a>
       <a href="#projects">Analytics</a>
+      <a href="#project-map">Project map</a>
       <a href="#skills">Skills</a>
     </div>
     <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch to dark theme">☾</button>
@@ -609,21 +633,33 @@ document.documentElement.classList.add("js");
       </details>
 
     </div>
-    <details class="archive" id="project-map">
-      <summary>More projects by year</summary>
-      <div class="tl-chips" id="pmChips" aria-label="Filter by topic"></div>
-      <div class="pm-years" id="pmYears"></div>
-    </details>
+  </section>
+
+  <section id="project-map" aria-labelledby="map-title">
+    <h2 class="section-title" id="map-title">Project map</h2>
+    <div class="tl-chips" id="pmChips" role="group" aria-label="Filter projects by topic"></div>
+    <div class="pm-years" id="pmYears"></div>
   </section>
 
   <section id="skills">
     <h2 class="section-title">Skills</h2>
-    <dl class="skill-list">
-      <div><dt>Business &amp; finance</dt><dd>Market research, competitive analysis, valuation, financial modeling and risk analysis</dd></div>
-      <div><dt>Analytics</dt><dd>Python, R, SQL, forecasting, statistical inference and optimization with Gurobi</dd></div>
-      <div><dt>AI &amp; engineering</dt><dd>Codex, Claude Code, MCP, FastAPI, pandas and scikit-learn</dd></div>
-      <div><dt>Reporting</dt><dd>Power BI, Tableau, Excel and Looker Studio</dd></div>
-    </dl>
+    <div class="skills-grid">
+      <div class="radar-col">
+        <div class="radar-chips" id="radarChips" role="group" aria-label="Compare with a role"></div>
+        <svg id="radar" viewBox="0 0 460 330" role="group" aria-label="My self-assessment across seven skills, rated out of five"></svg>
+        <div class="radar-legend">
+          <span class="item"><span class="k"></span>My self-assessment</span>
+          <span class="item" id="roleLegend" hidden><span class="k arch"></span><span id="roleLabel"></span></span>
+        </div>
+        <p class="radar-note" id="radarNote" aria-live="polite">Select a role to compare skill profiles or a point to see its score.</p>
+      </div>
+      <dl class="skill-list">
+        <div><dt>Business &amp; finance</dt><dd>Market research, competitive analysis, valuation, financial modeling and risk analysis</dd></div>
+        <div><dt>Analytics</dt><dd>Python, R, SQL, forecasting, statistical inference and optimization with Gurobi</dd></div>
+        <div><dt>AI &amp; engineering</dt><dd>Codex, Claude Code, MCP, FastAPI, pandas and scikit-learn</dd></div>
+        <div><dt>Reporting</dt><dd>Power BI, Tableau, Excel and Looker Studio</dd></div>
+      </dl>
+    </div>
   </section>
 
   <footer class="site-footer">
@@ -645,7 +681,7 @@ document.documentElement.classList.add("js");
 (function(){
   "use strict";
 
-  // Navigation and project archive
+  // Navigation
   const nav = document.querySelector(".topbar");
   const menu = nav.querySelector(".menu-btn");
   function closeMenu(){ menu.setAttribute("aria-expanded","false"); }
@@ -661,12 +697,7 @@ document.documentElement.classList.add("js");
     }
   });
   nav.addEventListener("focusout", e => { if(!nav.contains(e.relatedTarget)) closeMenu(); });
-  const archive = document.getElementById("project-map");
-  function openLinkedArchive(){
-    if(location.hash === "#project-map") archive.open = true;
-  }
-  openLinkedArchive();
-  window.addEventListener("hashchange", openLinkedArchive);
+
   const domainMeta = {
     data:"Data Analytics", ml:"Machine Learning", finance:"Finance",
     consulting:"Consulting", marketing:"Marketing", ops:"Operations", product:"Product", research:"Research"
@@ -719,6 +750,7 @@ document.documentElement.classList.add("js");
     const r=tip.getBoundingClientRect();
     if(x+r.width>window.innerWidth-8) x=ev.clientX-r.width-pad;
     if(y+r.height>window.innerHeight-8) y=ev.clientY-r.height-pad;
+    x=Math.max(8,x); y=Math.max(8,y);
     tip.style.left=x+"px"; tip.style.top=y+"px";
   }
   function hideTip(){ tip.style.opacity=0; }
@@ -783,7 +815,7 @@ document.documentElement.classList.add("js");
     else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
   });
 
-  // Month ranges for the archive
+  // Month ranges for the project map
   const M = (y, m) => y*12 + (m-1);
   const MONTHS = {
     yvr_energy:[M(2025,1),M(2025,2)], diabetes_ml:[M(2025,1),M(2025,2)],
@@ -796,11 +828,10 @@ document.documentElement.classList.add("js");
     google_cloud_hackathon:[M(2025,2),M(2025,2)], rogers_hackathon:[M(2024,9),M(2024,9)],
     learning_analytics_hackathon:[M(2024,10),M(2024,10)]
   };
-  const featured = new Set(["yvr_energy", "diabetes_ml", "school_bus_optimization",
-    "tiktok_sentiment", "health_service_10k", "stock_prediction"]);
-  const projItems = projects.filter(x => !featured.has(x.id)).map(x => ({id:x.id, label:x.label, domains:x.domains, dates:x.date, s:MONTHS[x.id][0], e:MONTHS[x.id][1]}));
+  const projItems = projects.map(x => ({
+    id:x.id, label:x.label, domains:x.domains, dates:x.date, s:MONTHS[x.id][0], e:MONTHS[x.id][1]
+  }));
 
-  // Group the remaining projects by year.
   const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const monthRange = it => it.s === it.e ? MONTH_NAMES[it.s % 12]
     : MONTH_NAMES[it.s % 12] + " to " + MONTH_NAMES[it.e % 12];
@@ -821,7 +852,7 @@ document.documentElement.classList.add("js");
         c.className = "pm-chip"; c.type = "button";
         c.setAttribute("aria-label", it.label + ", " + it.dates + ", open details");
         c.innerHTML = "<b>" + it.label + "</b><small>" + monthRange(it) + "</small>";
-        c.addEventListener("pointerenter", e => tlTip(it.label, "Project · " + it.dates, "Click for details and links", e));
+        c.addEventListener("pointerenter", e => tlTip(it.label, "Project · " + it.dates, "View project details", e));
         c.addEventListener("pointermove", e => moveTip(e));
         c.addEventListener("pointerleave", hideTip);
         c.addEventListener("click", () => { hideTip(); selectNode(it.id, c); });
@@ -848,13 +879,105 @@ document.documentElement.classList.add("js");
       c.classList.add("on");
       activeDom = dom;
       renderMap();
+      announce(label + ", " + count + (count === 1 ? " project" : " projects"));
     });
     chipWrap.appendChild(c); chips.push(c);
     return c;
   }
   addChip("All", null, projItems.length).classList.add("on");
-  Object.keys(domainMeta).forEach(d => { if(projDegree[d] && projDegree[d] < projItems.length) addChip(d.toUpperCase(), d, projDegree[d]); });
+  Object.keys(domainMeta).forEach(d => { if(projDegree[d] && projDegree[d] < projItems.length) addChip(domainMeta[d], d, projDegree[d]); });
   renderMap();
+
+  // Skills radar and role comparisons
+  (function buildRadar(){
+    const svg = document.getElementById("radar");
+    if(!svg) return;
+    const NS = "http://www.w3.org/2000/svg";
+    // Self-assessment on a five-point scale with illustrative role profiles.
+    const AX = [
+      {k:"Programming",  full:"Programming & Data Science"},
+      {k:"Viz & BI",     full:"Visualization & BI"},
+      {k:"ML & Opt.",  full:"Machine Learning & Optimization"},
+      {k:"AI tools",   full:"AI & Automation"},
+      {k:"Finance",      full:"Finance & Quantitative"},
+      {k:"Research", full:"Research & Communication"},
+      {k:"Data eng.",    full:"Data Engineering & Cloud"}
+    ];
+    const ME = [5,5,4,4,4,4,3.5];
+    const ARCH = {
+      "Data Analyst":     [4,5,2,2,3,4,2],
+      "Data Scientist":   [5,3,5,3,2,3,4],
+      "Business Analyst": [3,4,1,2,4,5,1]
+    };
+    const CX=230, CY=165, R=110, LR=130, MAX=5, N=AX.length;
+    const ang = i => -Math.PI/2 + i*2*Math.PI/N;
+    const pt = (i,v) => [CX + Math.cos(ang(i))*R*(v/MAX), CY + Math.sin(ang(i))*R*(v/MAX)];
+    const poly = vals => vals.map((v,i)=>pt(i,v).join(",")).join(" ");
+    let activeArch = null;
+    const note = document.getElementById("radarNote");
+    const hint = note.textContent;
+    const legend = document.getElementById("roleLegend");
+    const roleLabel = document.getElementById("roleLabel");
+    function describeAxis(i){
+      const comparison = activeArch ? " · "+activeArch+" "+ARCH[activeArch][i]+"/5" : "";
+      return AX[i].full+" · My score "+ME[i]+"/5"+comparison;
+    }
+
+    function render(){
+      let s = "";
+      for(let r=1;r<=MAX;r++) s += '<polygon class="rdr-ring" points="'+AX.map((_,i)=>pt(i,r).join(",")).join(" ")+'"/>';
+      AX.forEach((a,i)=>{
+        const [x,y]=pt(i,MAX);
+        s += '<line class="rdr-spoke" x1="'+CX+'" y1="'+CY+'" x2="'+x+'" y2="'+y+'"/>';
+        const lx=CX+Math.cos(ang(i))*LR, ly=CY+Math.sin(ang(i))*LR;
+        const c=Math.cos(ang(i)), sn=Math.sin(ang(i));
+        const anchor = c>0.3 ? "start" : (c<-0.3 ? "end" : "middle");
+        const dy = sn>0.3 ? "0.85em" : (sn<-0.3 ? "-0.35em" : "0.32em");
+        s += '<text class="rdr-axis-label" x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+anchor+'" dy="'+dy+'">'+esc(a.k)+'</text>';
+      });
+      if(activeArch) s += '<polygon class="rdr-arch" points="'+poly(ARCH[activeArch])+'"/>';
+      s += '<polygon class="rdr-me-fill" points="'+poly(ME)+'"/>';
+      AX.forEach((a,i)=>{ const [x,y]=pt(i,ME[i]); s += '<circle class="rdr-me-dot" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.5"/>'; });
+      svg.innerHTML = s;
+      legend.hidden = !activeArch;
+      roleLabel.textContent = activeArch ? activeArch + " (illustrative)" : "";
+      note.textContent = activeArch ? "Select a point to compare scores or the same role to clear it." : hint;
+      AX.forEach((a,i)=>{
+        const [x,y]=pt(i,ME[i]);
+        const hit=document.createElementNS(NS,"circle");
+        hit.setAttribute("cx",x); hit.setAttribute("cy",y); hit.setAttribute("r",16);
+        hit.setAttribute("fill","transparent"); hit.setAttribute("class","rdr-hit");
+        hit.setAttribute("role","button"); hit.setAttribute("tabindex","0");
+        hit.setAttribute("aria-label",describeAxis(i));
+        const show = () => { note.textContent = describeAxis(i); };
+        hit.addEventListener("pointerenter",show);
+        hit.addEventListener("focus",show);
+        hit.addEventListener("click",show);
+        hit.addEventListener("keydown",e => {
+          if(e.key === "Enter" || e.key === " "){ e.preventDefault(); show(); }
+        });
+        svg.appendChild(hit);
+      });
+    }
+    render();
+
+    const wrap = document.getElementById("radarChips");
+    const chips=[];
+    Object.keys(ARCH).forEach(name=>{
+      const c=document.createElement("button");
+      c.className="tl-chip"; c.type="button";
+      c.setAttribute("aria-pressed","false");
+      c.innerHTML="<b>"+name+"</b>";
+      c.addEventListener("click",()=>{
+        const off = activeArch===name;
+        chips.forEach(x=>{ x.classList.remove("on"); x.setAttribute("aria-pressed","false"); });
+        activeArch = off ? null : name;
+        if(!off){ c.classList.add("on"); c.setAttribute("aria-pressed","true"); }
+        render();
+      });
+      wrap.appendChild(c); chips.push(c);
+    });
+  })();
 
   // ---- Accessible live announcements ----
   const srRegion = document.getElementById("sr");
@@ -897,6 +1020,7 @@ document.documentElement.classList.add("js");
     window.addEventListener("scroll", markSection, {passive:true});
     window.addEventListener("resize", markSection);
     document.addEventListener("toggle", markSection, true);
+    chipWrap.addEventListener("click", markSection);
     markSection();
   })();
 
@@ -1077,7 +1201,7 @@ document.documentElement.classList.add("js");
   //      no-JS visitors and reduced-motion users always see everything) ----
   (function fadeUp(){
     if(!("IntersectionObserver" in window)) return;
-    const els = ["open-source","career","projects","skills"]
+    const els = ["open-source","career","projects","project-map","skills"]
       .map(id => document.getElementById(id)).filter(Boolean);
     const io = new IntersectionObserver(entries => entries.forEach(e => {
       if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
