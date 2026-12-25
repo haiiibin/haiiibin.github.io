@@ -1,0 +1,76 @@
+/* The conversation stays separate from the portfolio until a visitor opens it. */
+:root { --dock-space:calc(100px + env(safe-area-inset-bottom)); --send:#195fba; --on-send:#fff }
+[data-theme="dark"] { --send:#87baff; --on-send:#0d1b30 }
+html { scroll-padding-bottom:var(--dock-space) }
+html:has(#conversation[open]) { overflow:hidden }
+body:has(#conversation[open]) .chat-dock, body:has(#panel.open) .chat-dock { visibility:hidden }
+body:has(.chat-dock):not(:has(dialog[open],#panel.open))::after { content:""; position:fixed; z-index:27; inset:auto 0 0; height:var(--dock-space); background:linear-gradient(transparent,var(--plane) 26%); pointer-events:none }
+body:has(.chat-dock) main.wrap { padding-bottom:calc(var(--dock-space) + 26px) }
+.chat-dock,#conversation { position:fixed; margin:0 auto; inset:auto 0 calc(18px + env(safe-area-inset-bottom)); width:min(590px,calc(100% - 30px)); background:var(--surface); color:var(--ink); font:14px/1.5 system-ui,-apple-system,sans-serif; border:1px solid var(--border); box-shadow:0 3px 6px #0e274713,0 9px 35px #0e27471c,0 0 0 4px color-mix(in srgb,var(--surface) 62%,transparent) }
+:where(.chat-dock,#conversation) :is(button,a):focus-visible { outline:2px solid var(--exp); outline-offset:2px }
+:where(.chat-dock,#conversation) button { font:inherit; color:inherit; border:none; padding:0; background:none; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px; min-height:40px; border-radius:20px }
+:is(.chat-dock,#conversation) button:disabled { opacity:.55; cursor:default }
+:is(.chat-dock,#conversation) svg { width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; flex:none }
+.chat-dock { z-index:28; border-radius:32px; padding:6px 7px; display:flex; align-items:center; gap:9px }
+.chat-dock .chat-ask { justify-content:flex-start; flex:1; min-width:0; padding:1px 6px 1px 2px; gap:11px; color:var(--ink2); font-size:15px }
+.chat-ask .chat-badge { width:38px; height:38px; flex:none; background:var(--send); color:var(--on-send); display:grid; place-items:center; border-radius:50% }
+.chat-ask kbd { margin-left:auto; border:1px solid var(--hair); color:var(--muted); font:13px system-ui; padding:0 7px 1px; border-radius:5px }
+.chat-dock .chat-mail { background:var(--plane); border:1px solid var(--hair); font-size:13px; padding:0 15px; font-weight:550 }
+.chat-dock button:hover,#conversation button:not(.primary):hover { color:var(--exp-strong) }
+#conversation { padding:0; border-radius:23px; max-width:none; max-height:min(630px,calc(100dvh - 48px - env(safe-area-inset-bottom))); overflow:hidden }
+#conversation::backdrop { background:rgba(16,28,47,.19); backdrop-filter:blur(2px) }
+#conversation[open],#conversation .conversation-body:not([hidden]) { display:flex; flex-direction:column; min-height:0 }
+#conversation [hidden]{display:none!important}
+#conversation .chat-head { display:flex; align-items:center; gap:4px; padding:12px 15px; border-bottom:1px solid var(--hair) }
+#conversation .chat-head button { padding:0 14px; font-size:14px; font-weight:550 }
+#conversation .chat-head [aria-pressed=true] { background:var(--exp-wash); color:var(--exp-strong) }
+#conversation .chat-head .x { margin-left:auto; width:40px; padding:0; flex:none }
+#conversation .chat-scroll { overflow-y:auto; overscroll-behavior:contain; min-height:0; padding:20px 20px 8px }
+#conversation .bubbles { display:flex; flex-direction:column; gap:12px }
+#conversation .bubble { margin:0; padding:11px 15px; font-size:15px; line-height:1.48; border-radius:18px 18px 18px 5px; text-align:left; align-self:flex-start; max-width:91%; background:color-mix(in srgb,var(--ink) 6%,var(--surface)); overflow-wrap:anywhere; white-space:pre-wrap }
+#conversation .bubble.visitor { align-self:flex-end; border-radius:18px 18px 5px 18px; background:var(--send); color:var(--on-send) }
+#conversation a,#conversation button.quiet { color:var(--exp-strong); text-underline-offset:3px }
+#conversation .bubble a { display:block; margin-top:6px; font-size:13px; font-weight:600; width:fit-content }
+#conversation .suggest { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin:16px 0 4px }
+#conversation .suggest button { font-size:13px; border:1px solid var(--hair); padding:6px 13px; min-height:36px; line-height:1.3; text-align:left }
+#conversation .suggest button:hover { background:var(--plane); border-color:var(--axis) }
+#conversation .compose { border:1px solid var(--axis); margin:6px 16px 0; border-radius:26px; padding:5px 6px 5px 17px; display:flex; gap:6px; align-items:center; flex:none }
+#conversation .compose:focus-within,#conversation .field:focus-within { border-color:var(--exp-strong); box-shadow:0 0 0 2px var(--exp-wash) }
+#conversation input,#conversation textarea { font:16px/1.45 system-ui,sans-serif; color:var(--ink); border:0; background:transparent; padding:4px 0; width:100%; min-width:0; outline:0 }
+#conversation .primary { background:var(--send); color:var(--on-send); padding:0 17px; font-size:14px; font-weight:600 }
+#conversation .primary:hover:not(:disabled) { filter:brightness(1.1) }
+#conversation .compose button { width:40px; padding:0; flex:none }
+#conversation .chat-note { padding:6px 21px 11px; display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12px; line-height:1.4; color:var(--ink2) }
+#conversation button.quiet { font-size:12px; flex:none; min-height:34px }
+#conversation .letter { padding:18px 20px 20px; overflow-y:auto; overscroll-behavior:contain }
+#conversation .field { display:block; border:1px solid var(--hair); border-radius:13px; padding:9px 13px 5px; margin-top:12px; font-size:12px; font-weight:550; color:var(--ink2) }
+#conversation .field textarea { display:block; resize:vertical; min-height:80px; max-height:175px }
+#conversation .letter-bottom { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:15px }
+#conversation .letter small { display:block; font-size:12px; max-width:38ch; color:var(--ink2); line-height:1.45 }
+#conversation .letter-bottom .primary { flex:none; min-height:44px; border-radius:24px }
+#conversation .letter-status:empty { display:none }
+#conversation .letter-status { margin:16px 0 0; color:var(--ink); font-size:14px; overflow-wrap:anywhere }
+@media(max-width:600px) {
+  .chat-dock,#conversation { width:calc(100% - 24px); bottom:calc(12px + env(safe-area-inset-bottom)) }
+  .chat-dock .chat-ask { font-size:14px; gap:9px }
+  .chat-dock .chat-ask kbd,.chat-dock .more { display:none }
+  .chat-dock .chat-mail { font-size:13px; padding:0 11px; gap:5px }
+  #conversation .chat-head { padding:8px; gap:1px }
+  #conversation .chat-head button { padding:0 11px; font-size:13px }
+  #conversation .chat-scroll,#conversation .letter { padding:14px }
+  #conversation .suggest { margin-top:12px; gap:5px }
+  #conversation .suggest button { min-height:40px; padding:6px 11px }
+  #conversation .letter-bottom { align-items:flex-start; flex-direction:column; gap:10px }
+  #conversation .letter-bottom .primary { width:100% }
+  #conversation .bubble { max-width:96%; font-size:14px }
+  #conversation .compose { margin:2px 11px }
+  #conversation .chat-note { padding:2px 15px 8px }
+}
+@media(max-height:480px){ #conversation .chat-head { padding:4px 9px } #conversation .chat-note { padding-block:1px } }
+@media print { .chat-dock,#conversation,body::after { display:none!important } }
+@media(max-height:490px) {
+  #conversation .suggest { margin-top:8px; gap:4px }
+  #conversation .suggest button { min-height:32px }
+  #conversation .suggest button:nth-child(n+2) { display:none }
+  #conversation .chat-scroll { padding:8px 13px }
+}

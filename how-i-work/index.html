@@ -1,0 +1,98 @@
+<!doctype html>
+<!-- Hand-coded static pages. No build step. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How I use five AI agents to challenge an idea, reconcile a 10-K and check sales data.">
+<link rel="canonical" href="https://haiiibin.github.io/how-i-work/">
+<meta property="og:title" content="How I work | Allen Yu">
+<meta property="og:description" content="How I use five AI agents to challenge an idea, reconcile a 10-K and check sales data.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://haiiibin.github.io/how-i-work/">
+<meta property="og:image" content="https://haiiibin.github.io/images/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Allen Yu, Strategy, Analytics &amp; AI in Vancouver, Canada">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How I work | Allen Yu">
+<meta name="twitter:description" content="How I use five AI agents to challenge an idea, reconcile a 10-K and check sales data.">
+<meta name="twitter:image" content="https://haiiibin.github.io/images/og-card.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='17' height='6' rx='2' fill='%232a78d6'/%3E%3Crect x='9' y='16' width='20' height='6' rx='2' fill='%231baf7a'/%3E%3Crect x='5' y='25' width='12' height='5' rx='2' fill='%23eda100'/%3E%3C/svg%3E">
+<title>How I work | Allen Yu</title>
+<script>
+document.documentElement.classList.add("js");
+/* Paint the saved (or OS-preferred) theme before first render to avoid a flash */
+(function(){
+  try {
+    var t = localStorage.getItem("theme");
+    if(t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch(e){ document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../chat.css">
+<script defer src="../site.js"></script>
+<script defer src="../chat.js"></script>
+</head>
+<body>
+<nav class="topbar" aria-label="Main">
+  <div class="tb-in">
+    <a class="brand" href="../index.html#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Allen Yu</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <div class="navlinks" id="navlinks">
+      <a href="../index.html#writing">Writing</a>
+      <a href="../index.html#how-i-work">How I work</a>
+      <a href="../index.html#open-source">Projects</a>
+      <a href="../index.html#career">About</a>
+    </div>
+    <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch to dark theme">☾</button>
+  </div>
+</nav>
+<main class="wrap reading">
+  <header>
+    <p class="eyebrow">Research methods · Updated 25 December 2026</p>
+    <h1>How I work</h1>
+    <p>Three checks I use when an AI assistant helps with research. Each starts with a question I want to be able to answer myself.</p>
+    <nav class="contents" aria-label="On this page">
+      <a href="#challenge-an-idea">Challenge an idea</a>
+      <a href="#check-a-filing">Read a 10-K</a>
+      <a href="#check-a-file">Check a sales file</a>
+    </nav>
+  </header>
+  <section id="challenge-an-idea">
+    <h2>Five AI agents weigh in. Who gets a vote?</h2>
+    <p>When I ask one agent to argue for an investment and another to argue against it, I already know which side each will take. Counting both responses as independent opinions would tell me very little.</p>
+    <p>My research workflow gives the other three agents a different job. One looks for a competitive advantage, one works backwards from what could go wrong, and one looks for a gap between price and value and a reason it might close. Each can come out positive, negative or neutral.</p>
+    <details>
+      <summary>What if one side has no case?</summary>
+      <p>The two advocates usually contribute arguments only. If the assigned optimist can’t make a credible case, the workflow counts a negative signal. The reverse applies when the skeptic has no case. If all three independent views are neutral, the report flags insufficient evidence and asks what would change each view.</p>
+    </details>
+    <p>Imagine a supplier whose biggest customer is about to renew a contract. This is a hypothetical example. The strongest argument against the investment might be that the customer can switch vendors easily. I’d want to see contract terms and renewal history before I trusted that claim.</p>
+    <p class="caption"><a href="https://github.com/haiiibin/claude-multi-agent-investing/blob/main/.claude/commands/research.md">Read the five roles and voting rules ↗</a></p>
+  </section>
+  <section id="check-a-filing">
+    <h2>Does the breakdown match the filing?</h2>
+    <p>I keep the company, reporting period, unit and row label beside each figure. When the table contains a subtotal I check its components first, then use the subtotal once in the group calculation.</p>
+    <p>For Optum, the same table has two rows of eliminations at different levels. A flat list of numbers loses the distinction. Knowing which adjustment belongs to which subtotal makes the calculation reproducible.</p>
+    <p class="caption"><a href="../writing/optum-revenue/index.html">Try the Optum reconciliation →</a></p>
+  </section>
+  <section id="check-a-file">
+    <h2>Did the cleanup change sales or just the grouping?</h2>
+    <p>In my sample sales file, order 1015 appears twice. Another row has a space after “East”. Try the two corrections separately and watch which total moves.</p>
+    <figure class="ledger" id="sales-demo">
+      <figcaption>Sample sales · CAD</figcaption>
+      <div>All sales <b id="sales-total">3,523.74</b></div>
+      <div>Exact match for East <b id="east-total">354.90</b></div>
+      <button type="button" aria-pressed="false" hidden><span>Remove duplicate order</span><span>−305.00</span></button>
+      <button type="button" aria-pressed="false" hidden><span>Trim region names</span><span>East +66.30</span></button>
+      <small id="sales-result" aria-live="polite">Original sample · 21 rows</small>
+    </figure>
+    <p>The duplicate changes the grand total. Trimming the space puts CAD 66.30 back under East without adding a dollar to the file. In real data I’d check the order’s line items before removing a row. The same order ID can legitimately appear more than once.</p>
+    <p class="caption"><a href="https://github.com/haiiibin/data-profiler-mcp/blob/main/examples/sample.csv">Inspect the sample CSV ↗</a> · <a href="https://github.com/haiiibin/data-profiler-mcp">Data Profiler ↗</a></p>
+  </section>
+  <footer class="site-footer"><a href="../index.html#top">← Allen Yu</a><a href="../index.html#open-source">Explore projects →</a></footer>
+</main>
+</body>
+</html>
