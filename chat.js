@@ -64,6 +64,9 @@
 
   // The guide matches public topics locally. Only the separate contact form uses a network request.
   const facts = [
+    ["lab",/\blab\b|interactive demo|playground|实验室|互动演示|在线体验/,
+      "Try the voting rules, change a weighted average, cut a short storyboard or check the sales file. All four demos run in your browser.",
+      "你可以试试智能体投票、加权平均成本、剪辑分镜和销售数据清洗。四个演示都直接在浏览器里运行。","lab/","Open the lab"],
     ["island",/harbour island|evol(ve|ution)|passport|shell|postcard|collect.*stamp|island trail|field guide|meet.*friend|budskip|moondrift|pipbee|lumibell|puffpeak|duskquill|精灵|进化|明信片|集章|贝壳|护照/,
       "Open Map under Experience and choose a stop to meet a friend. Collect six stamps for a postcard. Solve the three Field notes puzzles to earn shells for evolution.",
       "在 Experience 里点 Map，选一个地标就能盖章、结交精灵。完成 Field notes 的三个小任务可以获得进化用的贝壳。六站走完，就能带走一张有随行伙伴的明信片。","#career","Explore the island"],
@@ -88,7 +91,7 @@
       "Allen 为 EdgarTools 增加了收入拆分核对工具。Optum 2025 财年三块业务合计 2,761 亿美元，抵销 54.8 亿美元内部交易后，正好是年报里的 2,706.2 亿美元。",article,"Optum analysis"],
     ["profiler",/profil|csv|data quality|clean(ing)? data|duplicate|sales file|数据质量|清洗|重复|销售文件/,
       "Data Profiler checks tabular files for issues such as duplicate rows, missing values and padded text. Try the sample to see why removing a duplicate changes total sales while trimming a space only changes the grouping.",
-      "Data Profiler 检查表格中的重复行、缺失值和多余空格。示例里去重会改变总销售额，去掉地区名称末尾的空格只会改变分组。",work+"#check-a-file","Sales example"],
+      "Data Profiler 检查表格中的重复行、缺失值和多余空格。示例里去重会改变总销售额，去掉地区名称末尾的空格只会改变分组。","writing/sales-cleanup/","Sales example"],
     ["acb",/\bacb\b|tax|capital gain|cost base|税|成本基/,
       "Allen’s Canadian Cost Base Calculator reads trading records and calculates adjusted cost base and capital gains. It flags potential superficial losses for review.",
       "Allen 的加拿大成本基数工具读取交易记录，计算调整后成本和资本利得，并标出可能需要复核的表面亏损。",repo+"acb-tax-mcp","ACB on GitHub"],
@@ -120,19 +123,19 @@
       "Allen Yu 关注战略、数据分析和 AI，做开源数据工具、研究公开财报，也写自己如何验证商业假设。","#career","About Allen"]
   ];
   const en = {
-    island:"How do I meet the friends?", intro:"Who is Allen?", career:"What’s his background?", education:"Where did he study?",
+    lab:"Try the lab", island:"How do I meet the friends?", intro:"Who is Allen?", career:"What’s his background?", education:"Where did he study?",
     projects:"What has he built?", edgar:"Why the $5.48B gap?", agents:"How do the five agents vote?",
     profiler:"Check a sales file", airport:"Airport forecasting", skills:"Which skills does he use?",
     hca:"Healthcare competitors", bus:"School bus routes", vlog:"Vlog Pipeline", acb:"Cost base calculator"
   };
   const zh = {
-    island:"怎么遇见精灵？", intro:"介绍一下 Allen", career:"他有哪些工作经历？", education:"他的学历是什么？",
+    lab:"在线体验", island:"怎么遇见精灵？", intro:"介绍一下 Allen", career:"他有哪些工作经历？", education:"他的学历是什么？",
     projects:"他做过哪些项目？", edgar:"Optum 的收入差额怎么来的？", agents:"五个智能体如何投票？",
     profiler:"销售数据清洗", airport:"机场预测", skills:"他擅长什么？", hca:"医疗行业竞品", bus:"校车优化",
     vlog:"视频剪辑", acb:"成本基数工具"
   };
   const next = {
-    projects:["profiler","agents","edgar","vlog","acb"], career:["education","skills","projects"],
+    projects:["lab","profiler","agents","edgar","vlog","acb"], career:["education","skills","projects"],
     education:["airport","bus","hca"], skills:["airport","hca","agents"], edgar:["hca","agents","profiler"],
     agents:["edgar","profiler","projects"], intro:["career","projects","agents"], airport:["bus","hca","projects"]
   };

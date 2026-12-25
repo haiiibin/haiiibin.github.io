@@ -1,20 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://haiiibin.github.io/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://haiiibin.github.io/writing/optum-revenue/</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
-    <loc>https://haiiibin.github.io/how-i-work/</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
-    <loc>https://haiiibin.github.io/professional/</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
+  <url><loc>https://haiiibin.github.io/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://haiiibin.github.io/professional/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://haiiibin.github.io/how-i-work/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://haiiibin.github.io/writing/optum-revenue/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://haiiibin.github.io/writing/sales-cleanup/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://haiiibin.github.io/lab/</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>

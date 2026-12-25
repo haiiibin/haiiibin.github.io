@@ -1,0 +1,134 @@
+<!doctype html>
+<!-- Hand-coded static pages. No build step. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore a 21-row CSV. Remove a CAD 305 duplicate, trim a region label and see why East gains CAD 66.30 while total sales stay flat.">
+<link rel="canonical" href="https://haiiibin.github.io/writing/sales-cleanup/">
+<meta name="author" content="Allen Yu">
+<meta property="og:site_name" content="Allen Yu">
+<meta property="og:title" content="How a duplicate order and a trailing space change sales totals | Allen Yu">
+<meta property="og:description" content="Explore a 21-row CSV. Remove a CAD 305 duplicate, trim a region label and see why East gains CAD 66.30 while total sales stay flat.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://haiiibin.github.io/writing/sales-cleanup/">
+<meta property="og:image" content="https://haiiibin.github.io/images/share-sales.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two data quality checks on a 21-row sample sales file">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How a duplicate order and a trailing space change sales totals | Allen Yu">
+<meta name="twitter:description" content="Explore a 21-row CSV. Remove a CAD 305 duplicate, trim a region label and see why East gains CAD 66.30 while total sales stay flat.">
+<meta name="twitter:image" content="https://haiiibin.github.io/images/share-sales.png">
+<meta name="twitter:image:alt" content="Two data quality checks on a 21-row sample sales file">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "name": "How a duplicate order and a trailing space change sales totals | Allen Yu",
+  "url": "https://haiiibin.github.io/writing/sales-cleanup/",
+  "description": "Explore a 21-row CSV. Remove a CAD 305 duplicate, trim a region label and see why East gains CAD 66.30 while total sales stay flat.",
+  "inLanguage": "en",
+  "image": "https://haiiibin.github.io/images/share-sales.png",
+  "author": {
+    "@type": "Person",
+    "name": "Allen Yu",
+    "alternateName": "Haibin Yu",
+    "@id": "https://haiiibin.github.io/#allen",
+    "url": "https://haiiibin.github.io/"
+  },
+  "headline": "How a duplicate order and a trailing space change sales totals",
+  "mainEntityOfPage": "https://haiiibin.github.io/writing/sales-cleanup/",
+  "dateModified": "2026-12-26",
+  "datePublished": "2026-12-26"
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='17' height='6' rx='2' fill='%232a78d6'/%3E%3Crect x='9' y='16' width='20' height='6' rx='2' fill='%231baf7a'/%3E%3Crect x='5' y='25' width='12' height='5' rx='2' fill='%23eda100'/%3E%3C/svg%3E">
+<title>How a duplicate order and a trailing space change sales totals | Allen Yu</title>
+<script>
+document.documentElement.classList.add("js");
+/* Paint the saved (or OS-preferred) theme before first render to avoid a flash */
+(function(){
+  try {
+    var t = localStorage.getItem("theme");
+    if(t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch(e){ document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
+<link rel="stylesheet" href="../../site.css?v=lab1">
+<link rel="stylesheet" href="../../chat.css">
+<link rel="stylesheet" data-island href="../../field-notes.css?v=lab1">
+<link rel="stylesheet" data-island href="../../world.css?v=lab1">
+<script src="../../reading.js?v=lab1"></script>
+<script defer src="../../site.js?v=lab1"></script>
+<script defer src="../../chat.js?v=lab1"></script>
+<script defer src="../../coast.js"></script>
+<script defer src="../../field-notes.js?v=lab1"></script>
+<script defer src="../../world.js?v=lab1"></script>
+<link rel="stylesheet" href="../../discovery.css?v=lab1">
+<script defer src="../../discovery.js?v=lab1"></script>
+</head>
+<body class="article-world">
+<nav class="topbar" aria-label="Main">
+  <div class="tb-in">
+    <a class="brand" href="../../index.html#top"><span class="mark" aria-hidden="true"><canvas width="40" height="36"></canvas></span>Allen Yu</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <div class="navlinks" id="navlinks">
+      <a href="../../index.html#career">Experience</a>
+      <a href="../../index.html#writing">Writing</a>
+      <a href="../../index.html#how-i-work">How I work</a>
+      <a href="../../index.html#open-source">Projects</a>
+      <a href="../../index.html#skills">Skills</a>
+    </div>
+    <button class="guide-key play" type="button" data-book="list" aria-label="Open friends and evolution guide"><i data-icon="book"></i> <span>Field guide</span> <b>0/6</b></button>
+    <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch to dark theme">☾</button>
+  </div>
+</nav>
+<main class="wrap reading">
+  <header>
+      <div class="journal-cover mill">
+        <div><a href="../../index.html#top">Harbour Island</a><b>The Watermill</b></div>
+        <button type="button" class="wild play" data-resident="1"><canvas width="28" height="28"></canvas></button>
+      </div>
+    <p class="eyebrow">Data quality · Allen Yu · 26 December 2026</p>
+    <h1>One duplicate, one space, two different sales totals</h1>
+    <p>A duplicate order inflated sales by CAD 305. A space after “East” hid CAD 66.30 from the region. Only one fix changes the grand total.</p>
+    <button type="button" class="quest play" data-book="1"><canvas width="15" height="13"></canvas><span></span></button>
+  </header>
+  <section>
+    <h2>Try each fix separately</h2>
+    <p>I put both errors in a 21-row <a href="https://github.com/haiiibin/data-profiler-mcp/blob/main/examples/sample.csv">sample sales file</a>. Before you touch either switch, which number would you expect to move?</p>
+    <figure class="ledger" id="sales-demo">
+      <figcaption>Sample sales · CAD</figcaption>
+      <div>All sales <b id="sales-total">3,523.74</b></div>
+      <div>Exact match for East <b id="east-total">354.90</b></div>
+      <button type="button" aria-pressed="false" hidden><span>Remove duplicate order</span><span>−305.00</span></button>
+      <button type="button" aria-pressed="false" hidden><span>Trim region names</span><span>East +66.30</span></button>
+      <small id="sales-result" aria-live="polite">Original sample · 21 rows</small>
+    </figure>
+    <p>The two copies of order 1015 match across all eight columns. Both show a sale of CAD 305 in the West. Remove one copy and the total drops from CAD 3,523.74 to CAD 3,218.74. East stays put.</p>
+    <p>With a live export, I’d check what each row represents first. A single order can legitimately have two identical line items. I’d want the line IDs or a receipt before dropping a row.</p>
+  </section>
+  <section>
+    <h2>Where did the other CAD 66.30 go?</h2>
+    <p>Order 1010 is already in the grand total. An exact match for <code>East</code> misses it because its region ends with a space. Trim that label and East moves from CAD 354.90 to CAD 421.20.</p>
+    <figure class="ledger">
+      <figcaption>Order 1010 · region field</figcaption>
+      <div>As imported <b>East<span aria-label="trailing space">␣</span></b></div>
+      <div>After trimming <b>East</b></div>
+      <div class="sum">Change in total sales <b>CAD 0.00</b></div>
+    </figure>
+    <p>Four more rows have no region at all. They still count toward total sales. I’d keep them in an “Unknown” group so the regional report adds up without inventing a location.</p>
+  </section>
+  <section>
+    <h2>What I check before trusting the chart</h2>
+    <p>I compare row counts, the grand total and the total for one affected group before and after each edit. If trimming a label moves the grand total, I look for a filter or a join that dropped rows.</p>
+    <p class="caption">To reproduce the checks, run <code>profile_dataset</code> and <code>detect_quality_issues</code> on <code>examples/sample.csv</code> in <a href="https://github.com/haiiibin/data-profiler-mcp">Data Profiler MCP ↗</a>. The switches here use the published sample totals. No file upload is needed.</p>
+  </section>
+  <div class="story-nav"><button type="button" class="card-action copy-story">Copy link</button><a href="../../lab/index.html">Explore the lab →</a><small role="status"></small></div>
+  <aside class="return-path play"><i data-icon="compass"></i><a href="../../index.html#career">Back to the island trail</a><button type="button" data-book="list">View my friends</button></aside>
+  <footer class="site-footer"><a href="../../index.html#top">← Allen Yu</a><a href="../../index.html#open-source">Explore projects →</a></footer>
+</main>
+</body>
+</html>

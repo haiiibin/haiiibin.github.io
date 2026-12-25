@@ -1,0 +1,75 @@
+/* Small, linkable experiments share the reader's type and theme. */
+.reading .experiment {scroll-margin-top:88px}
+.reading .experiment .eyebrow {margin-bottom:12px}
+.bench {margin:22px 0;padding:clamp(16px,4vw,32px);background:color-mix(in srgb,var(--exp) 7%,var(--surface));border:1px solid var(--hair);border-radius:13px;color:var(--ink);font:500 15px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.bench .lab-result {font:500 clamp(21px,4.1vw,32px)/1.2 Georgia,serif;letter-spacing:-.02em}
+.bench .lab-result small {font:500 14px system-ui}
+.bench label,.reel .run {display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 0}
+.bench select,.bench button {border:1px solid var(--axis);color:inherit;min-height:43px;padding:8px 12px;background:var(--surface);border-radius:8px;font:600 14px system-ui;cursor:pointer;max-width:100%}
+.bench select {width:191px}
+.bench input {accent-color:var(--exp-strong);width:100%;height:34px;margin:2px 0;cursor:pointer}
+.bench input:focus-visible,.bench button:focus-visible,.bench select:focus-visible,.card-action:focus-visible {outline:3px solid var(--exp-strong);outline-offset:3px}
+.reading .bench p {font:500 14px/1.55 system-ui;margin:16px 0 0;color:var(--ink2)}
+.score,.weights,#timeline {display:flex;gap:4px;border-radius:6px;overflow:hidden;height:12px;margin:22px 0}
+.weights {background:#e7a035}
+.score i,.weights i,#timeline i {flex:1;background:#218674}
+.weights i {flex:none}
+.score [data-value="0"] {background:#81919d}
+.score [data-value="-1"] {background:#d76047}
+.film {border-radius:9px;aspect-ratio:2.28;position:relative;background:var(--ink2) center 46%/cover;overflow:hidden}
+.film[data-shot="0"] {background-image:url(bay-day.webp)}
+.film[data-shot="1"] {background-image:url(professional/snowboard-yellow.webp);background-position:58% 54%}
+.film[data-shot="2"] {background-image:url(bay-night.webp)}
+.film span {position:absolute;bottom:10px;left:12px;right:auto;padding:5px 9px;border-radius:5px;background:#102539e6;color:#fff;font-size:12px}
+#timeline {margin:14px 0}
+#timeline [data-shot="1"] {background:#df992b}
+#timeline [data-shot="2"] {background:#7677cd}
+.clips {display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.bench button[aria-pressed=true] {background:var(--exp-wash);border-color:var(--exp-strong);color:var(--exp-strong)}
+.bench button[aria-pressed=true]::before {content:"✓ ";font-weight:700}
+.bench button.playing {box-shadow:0 0 0 2px var(--exp-strong)}
+.bench button:disabled {cursor:default;opacity:.5}
+#play-cut {min-width:100px;background:#184f76;color:#fff;border-color:transparent}
+.reading :is(p,li) code {overflow-wrap:anywhere}
+.wrap #writing .more-work,.wrap #open-source .more-work {border-top:1px solid var(--hair);display:flex;align-items:baseline;gap:10px 18px;margin:22px 0 0;padding-top:16px;flex-wrap:wrap;font:500 15px/1.55 system-ui;color:var(--ink2);grid-column:1/-1}
+.more-work a,.reading .story-nav a {font-weight:650;color:var(--exp-strong);text-underline-offset:4px}
+.more-work span {font-size:12px;letter-spacing:.075em;text-transform:uppercase}
+.reading .story-nav {display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:36px 0 20px;font:550 14px/1.45 system-ui}
+.card-action,.field-notes .card-action {background:none;border:1px solid var(--hair);color:var(--exp-strong);font:600 14px/1.4 system-ui;border-radius:9px;padding:9px 13px;cursor:pointer}
+.reading .story-nav small {color:var(--ink2);font-size:13px}
+@media(max-width:510px){
+  .bench select {width:100%}
+  .bench .film {aspect-ratio:1.7}
+  .clips button {flex-grow:1}
+  .wrap #writing .more-work,.wrap #open-source .more-work {gap:6px 12px}
+}
+@media print {.story-nav,.card-action {display:none!important}}
+.hero-copy .hero-lab {color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#field-notes .souvenirs {display:grid;gap:9px;border-top:1px solid var(--line);margin-top:14px;padding:14px 0 2px}
+#field-notes .souvenirs a {color:var(--sea);font-weight:600;text-underline-offset:3px}
+#field-notes .cert-hint {font-size:12px;color:var(--quiet)}
+#field-notes .souvenirs button,#field-notes .souvenir {display:inline-flex;gap:9px;justify-content:center;align-items:center;min-height:37px;border:1px solid var(--line);background:var(--foam);color:var(--sea);padding:7px 10px;border-radius:9px;font:650 13px/1.4 system-ui;cursor:pointer}
+#field-notes .souvenirs [hidden],#field-notes .souvenir[hidden] {display:none!important}
+#field-notes .inkfin canvas {width:48px;height:auto;image-rendering:pixelated}
+#field-notes .profile .actions {display:flex;flex-wrap:wrap;gap:8px}
+#field-notes .profile .actions .souvenir {flex-basis:100%}
+#pocket-print {width:min(560px,93vw);padding:16px;color:var(--ink);background:var(--surface);border:1px solid var(--hair);border-radius:16px;box-sizing:border-box;max-height:92dvh;overflow:auto}
+#pocket-print::backdrop {background:#03162c9e}
+#pocket-print header,#pocket-print footer {display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#pocket-print header {justify-content:space-between}
+#pocket-print h2 {font:600 18px system-ui;margin:0}
+#pocket-print canvas {display:block;width:100%;height:auto;border-radius:10px;margin:14px auto}
+#pocket-print .card-action {font-size:14px;background:var(--exp-wash);color:var(--exp-strong);text-decoration:none}
+#pocket-print [hidden] {display:none!important}
+#pocket-print small {display:block;margin:6px 0 0;font:13px system-ui;overflow-wrap:anywhere}
+.harbour-weather {position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.harbour-weather i {position:absolute;left:var(--left);top:-8%;width:var(--size);height:var(--size);background:#fff;opacity:.8;box-shadow:0 0 2px #7dabcf;animation:drift var(--time) linear infinite;animation-delay:var(--offset)}
+.harbour-weather[data-season=spring] i {background:#ffb5cd;border-radius:80% 12%;box-shadow:1px 1px #b75d78}
+.harbour-weather[data-season=autumn] i {background:#e87234;clip-path:polygon(50% 0,70% 35%,100% 25%,83% 70%,58% 77%,50% 100%,42% 77%,15% 67%,0 23%,30% 35%)}
+.harbour-weather[data-season=summer] i {top:var(--high);background:#fff6ae;box-shadow:0 0 6px #ffe36c;animation-name:glint}
+@keyframes drift {from{transform:translate(0,0)}to{transform:translate(var(--sway),110vh) rotate(420deg)}}
+@keyframes glint {0%,100%{opacity:0}45%{opacity:.95;transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){.harbour-weather i{animation:none;top:var(--high);opacity:.6}}
+@media print{.harbour-weather{display:none}}
+
+.professional .wrap #open-source .more-work {margin-bottom:26px}

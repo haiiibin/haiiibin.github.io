@@ -76,6 +76,12 @@
         <h2>Who lives here?</h2>
         <p class="story">Each field note has a daytime visitor and a night visitor. Choose a silhouette to visit its habitat.</p>
         <div class="species"></div>
+        <div class="souvenirs">
+          <a class="tide-clue" href="#"></a>
+          <button class="inkfin" type="button" hidden><canvas width="28" height="18" aria-hidden="true"></canvas>Inkfin · Secret postcard</button>
+          <button class="certificate" type="button" hidden>Save explorer certificate ↓</button>
+          <span class="cert-hint"></span>
+        </div>
         <div class="case-foot">
           <span class="local-note"></span>
           <button type="button" class="erase">Clear progress</button>
@@ -113,6 +119,7 @@
           <div class="actions">
             <button class="befriend" type="button"></button>
             <button class="secondary" type="button">View friends</button>
+            <button class="souvenir" type="button">Save postcard ↓</button>
           </div>
         </div>
       </div>
@@ -135,7 +142,7 @@
   const title = ["Optum","Sales file","Bus routes"];
   const links = [
     ["Read the analysis →","writing/optum-revenue/index.html"],
-    ["Inspect the sample →","how-i-work/index.html#check-a-file"],
+    ["Inspect the sample →","writing/sales-cleanup/"],
     ["See the model ↗","https://github.com/haiiibin/school-bus-route-optimization"]
   ];
   const shellNames = ["Tide","Coral","Frost"];
@@ -147,7 +154,7 @@
   let canSave=true, frameId, frameTime=0, previousWidth;
   const habitat=id=>Math.floor(id/2);
   const empty=()=>({shells:[false,false,false],friends:Array(6).fill(false),buddy:-1,
-    stamps:Array(6).fill(false),evolved:Array(6).fill(false),original:Array(6).fill(false)});
+    lab:false,stamps:Array(6).fill(false),evolved:Array(6).fill(false),original:Array(6).fill(false)});
   function read(){
     let raw;
     try {raw=localStorage.getItem(key);} catch {canSave=false;return empty();}
@@ -161,7 +168,7 @@
         const evolved=friends.map((met,j)=>met&&shells[habitat(j)]&&s.evolved?.[j]===true);
         const original=evolved.map((unlocked,j)=>unlocked&&s.original?.[j]===true);
         const stamps=valid(s.stamps,6)?s.stamps:Array(6).fill(false);
-        return {shells,friends,buddy,evolved,original,stamps};
+        return {shells,friends,buddy,evolved,original,stamps,lab:s.lab===true};
       }
     } catch { /* A damaged record should not disable future saves. */ }
     return empty();
@@ -351,10 +358,34 @@
       state.classList.toggle("unlocked",progress.evolved[j]||ready(j));
     });
   }
+  const bonusReady=()=>progress.shells[0]&&progress.shells[1]&&progress.lab;
+  const certificateReady=()=>complete()&&progress.stamps.every(Boolean);
+  function keepsakes(){
+    const article=!progress.shells[0]?["Read the Optum case and apply eliminations","writing/optum-revenue/"]:
+      !progress.shells[1]?["Fix both errors in the sales file","writing/sales-cleanup/"]:
+      ["Try an experiment in the lab","lab/"];
+    $(".tide-clue").href=new URL(article[1],base).href;
+    $(".tide-clue").textContent="Secret visitor · "+article[0]+" →";
+    $(".tide-clue").hidden=bonusReady();
+    $(".inkfin").hidden=!bonusReady();
+    $(".certificate").hidden=!certificateReady();
+    $(".cert-hint").hidden=certificateReady();
+    $(".cert-hint").textContent="Explorer certificate · "+count(progress.stamps)+"/6 stops · "+count(progress.evolved)+"/6 evolutions";
+  }
+  window.addEventListener("portfolio:experiment",()=>{
+    if(!progress.lab){progress.lab=true;save()}
+  });
+  function souvenir(kind,id){
+    window.dispatchEvent(new CustomEvent("portfolio:postcard",{detail:{kind,id}}));
+  }
+  $(".souvenir").onclick=()=>souvenir("friend",selected);
+  $(".certificate").onclick=()=>{if(certificateReady())souvenir("certificate")};
+  $(".inkfin").onclick=()=>{if(bonusReady())souvenir("secret")};
   function paintFriends(){
     $(".dex span").textContent=count(progress.friends)+"/6";
     if(view==="evolution"){paintGuide();return;}
     if(view==="list"){
+      keepsakes();
       $(".local-note").textContent=canSave?"Saved on this device":"Progress lasts for this page only";
       $(".show-guide span").textContent=count(progress.evolved)+"/6";
       $(".guide-list h2").textContent=complete()?"All six friends evolved!":crown()?"Dot earned the harbour crown!":count(progress.friends)===6?"All six friends found!":"Who lives here?";
@@ -381,6 +412,7 @@
     $(".befriend").textContent=!known?offer:progress.buddy===selected?"Travel with Dot":"Bring along";
     $(".secondary").textContent=fromGuide?"Back to guide":"View friends";
     $(".growth").hidden=!known;
+    $(".souvenir").hidden=!known;
     if(known){
       const icon=$(".growth canvas").getContext("2d");
       icon.clearRect(0,0,15,13);icon.drawImage(shells[place],0,0);

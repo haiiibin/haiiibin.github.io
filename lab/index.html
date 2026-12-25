@@ -1,0 +1,152 @@
+<!doctype html>
+<!-- Hand-coded static pages. No build step. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try four browser demos by Allen Yu. Test AI voting rules, fix a sales file, change a weighted average and cut a Vancouver storyboard.">
+<link rel="canonical" href="https://haiiibin.github.io/lab/">
+<meta name="author" content="Allen Yu">
+<meta property="og:site_name" content="Allen Yu">
+<meta property="og:title" content="Interactive lab | AI votes, data quality, average cost and video editing | Allen Yu">
+<meta property="og:description" content="Try four browser demos by Allen Yu. Test AI voting rules, fix a sales file, change a weighted average and cut a Vancouver storyboard.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://haiiibin.github.io/lab/">
+<meta property="og:image" content="https://haiiibin.github.io/images/share-lab.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Allen Yu’s open-source lab with four hands-on experiments">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Interactive lab | AI votes, data quality, average cost and video editing | Allen Yu">
+<meta name="twitter:description" content="Try four browser demos by Allen Yu. Test AI voting rules, fix a sales file, change a weighted average and cut a Vancouver storyboard.">
+<meta name="twitter:image" content="https://haiiibin.github.io/images/share-lab.png">
+<meta name="twitter:image:alt" content="Allen Yu’s open-source lab with four hands-on experiments">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Interactive lab | AI votes, data quality, average cost and video editing | Allen Yu",
+  "url": "https://haiiibin.github.io/lab/",
+  "description": "Try four browser demos by Allen Yu. Test AI voting rules, fix a sales file, change a weighted average and cut a Vancouver storyboard.",
+  "inLanguage": "en",
+  "image": "https://haiiibin.github.io/images/share-lab.png",
+  "author": {
+    "@type": "Person",
+    "name": "Allen Yu",
+    "alternateName": "Haibin Yu",
+    "@id": "https://haiiibin.github.io/#allen",
+    "url": "https://haiiibin.github.io/"
+  }
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='17' height='6' rx='2' fill='%232a78d6'/%3E%3Crect x='9' y='16' width='20' height='6' rx='2' fill='%231baf7a'/%3E%3Crect x='5' y='25' width='12' height='5' rx='2' fill='%23eda100'/%3E%3C/svg%3E">
+<title>Interactive lab | AI votes, data quality, average cost and video editing | Allen Yu</title>
+<script>
+document.documentElement.classList.add("js");
+/* Paint the saved (or OS-preferred) theme before first render to avoid a flash */
+(function(){
+  try {
+    var t = localStorage.getItem("theme");
+    if(t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch(e){ document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
+<link rel="stylesheet" href="../site.css?v=lab1">
+<link rel="stylesheet" href="../chat.css">
+<link rel="stylesheet" data-island href="../field-notes.css?v=lab1">
+<link rel="stylesheet" data-island href="../world.css?v=lab1">
+<script src="../reading.js?v=lab1"></script>
+<script defer src="../site.js?v=lab1"></script>
+<script defer src="../chat.js?v=lab1"></script>
+<script defer src="../coast.js"></script>
+<script defer src="../field-notes.js?v=lab1"></script>
+<script defer src="../world.js?v=lab1"></script>
+<script defer src="../lab/lab.js"></script>
+<link rel="stylesheet" href="../discovery.css?v=lab1">
+<script defer src="../discovery.js?v=lab1"></script>
+</head>
+<body class="article-world">
+<nav class="topbar" aria-label="Main">
+  <div class="tb-in">
+    <a class="brand" href="../index.html#top"><span class="mark" aria-hidden="true"><canvas width="40" height="36"></canvas></span>Allen Yu</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <div class="navlinks" id="navlinks">
+      <a href="../index.html#career">Experience</a>
+      <a href="../index.html#writing">Writing</a>
+      <a href="../index.html#how-i-work">How I work</a>
+      <a href="../index.html#open-source">Projects</a>
+      <a href="../index.html#skills">Skills</a>
+    </div>
+    <button class="guide-key play" type="button" data-book="list" aria-label="Open friends and evolution guide"><i data-icon="book"></i> <span>Field guide</span> <b>0/6</b></button>
+    <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch to dark theme">☾</button>
+  </div>
+</nav>
+<main class="wrap reading">
+  <header>
+      <div class="journal-cover mill">
+        <div><a href="../index.html#top">Harbour Island</a><b>The Watermill</b></div>
+        <button type="button" class="wild play" data-resident="1"><canvas width="28" height="28"></canvas></button>
+      </div>
+    <p class="eyebrow">Allen Yu · Open-source lab</p>
+    <h1>Try the tools</h1>
+    <p>Change one input and see what moves. These small browser demos use examples from my projects. No account, file upload or API key needed.</p>
+    <nav class="contents lab-nav" aria-label="Choose an experiment">
+      <a href="#agents">AI votes</a><a href="#cost">Average cost</a><a href="#cut">Video edits</a><a href="../writing/sales-cleanup/index.html">Sales data ↗</a>
+    </nav>
+  </header>
+  <section id="agents" class="experiment">
+    <p class="eyebrow">01 / Claude Multi-Agent Investing</p>
+    <h2>Which opinions count?</h2>
+    <p>Imagine a supplier waiting on a contract renewal. Two AI agents have assigned sides. The other three make independent calls. Switch a call or change the evidence to see how the tally works.</p>
+    <div class="bench votes">
+      <div class="lab-result" aria-live="polite" id="vote-result">2 positive · 1 negative</div>
+      <div class="score" aria-hidden="true"><i></i><i></i><i></i></div>
+      <label>Competitive advantage<select aria-label="Competitive advantage"><option value="1">Positive</option><option value="0">Neutral</option><option value="-1">Negative</option></select></label>
+      <label>What could go wrong<select aria-label="What could go wrong"><option value="-1">Negative</option><option value="0">Neutral</option><option value="1">Positive</option></select></label>
+      <label>Price and evidence<select aria-label="Price and evidence"><option value="1">Positive</option><option value="0">Neutral</option><option value="-1">Negative</option></select></label>
+      <label>Assigned arguments<select id="evidence"><option value="0">Both have a case</option><option value="-1">No credible upside</option><option value="1">No credible downside</option></select></label>
+      <p id="vote-note">The two assigned arguments challenge the idea. Only the three independent views count here.</p>
+    </div>
+    <p class="caption">A fictional example of the voting rules. No live AI calls or investment recommendations.</p>
+    <a class="read" href="https://github.com/haiiibin/claude-multi-agent-investing">Read the research workflow ↗</a>
+  </section>
+  <section id="cost" class="experiment">
+    <p class="eyebrow">02 / ACB Tax MCP</p>
+    <h2>Why the size of a purchase matters</h2>
+    <p>Start with 100 units at CAD 10 each. Buy a second lot at CAD 20. Drag the slider to change its size and see how much weight the second price gets.</p>
+    <div class="bench cost">
+      <div class="lab-result" aria-live="polite">CAD <span id="avg">15.00</span> <small>per unit</small></div>
+      <div class="weights" aria-hidden="true"><i></i></div>
+      <label for="units">Second purchase <b id="quantity">100 units</b></label>
+      <input type="range" min="0" max="400" step="10" id="units" value="100">
+      <p id="formula">CAD 3,000 ÷ 200 units</p>
+    </div>
+    <p>A simple average of the prices gives CAD 15 whatever the quantities. The weighted average equals CAD 15 only when the lots are the same size.</p>
+    <p class="caption">Illustrative purchase arithmetic only. This example excludes fees, sales, currency conversion and tax adjustments.</p>
+    <a class="read" href="https://github.com/haiiibin/acb-tax-mcp">Explore the cost tracker ↗</a>
+  </section>
+  <section id="cut" class="experiment">
+    <p class="eyebrow">03 / Vlog Pipeline</p>
+    <h2>What makes the cut?</h2>
+    <p>Build a short Vancouver edit. Toggle shots to keep or drop them, then play the sequence. The widths on the timeline show how long each shot lasts.</p>
+    <div class="bench reel">
+      <div class="film" role="img" aria-label="Harbour by day"><span>01 · Harbour</span></div>
+      <div id="timeline" aria-hidden="true"></div>
+      <div class="clips">
+        <button type="button" aria-pressed="true" data-duration="3">Harbour · 3s</button>
+        <button type="button" aria-pressed="true" data-duration="2">Mountain · 2s</button>
+        <button type="button" aria-pressed="true" data-duration="4">Night · 4s</button>
+      </div>
+      <div class="run"><button type="button" id="play-cut">Play cut</button><output id="cut-time" aria-live="polite">3 shots · 9 seconds</output></div>
+    </div>
+    <p class="caption">This storyboard uses still illustrations from my site. The desktop project uses your own video clips and renders with FFmpeg.</p>
+    <a class="read" href="https://github.com/haiiibin/vlog-pipeline">See the video pipeline ↗</a>
+  </section>
+  <noscript>Enable JavaScript to use the controls. The source links work without it.</noscript>
+  <div class="story-nav"><button type="button" class="card-action copy-story">Copy link</button><a href="../writing/optum-revenue/index.html">Read the Optum case →</a><small role="status"></small></div>
+  <aside class="return-path play"><i data-icon="compass"></i><a href="../index.html#career">Back to the island trail</a><button type="button" data-book="list">View my friends</button></aside>
+  <footer class="site-footer"><a href="../index.html#top">← Allen Yu</a><a href="../index.html#open-source">Explore projects →</a></footer>
+</main>
+</body>
+</html>
