@@ -123,6 +123,19 @@
     chipWrap.append(chip);
   }
 
+  // Keep the project links usable without JavaScript and across map filters.
+  document.querySelectorAll("#skills a[data-project]").forEach(link => {
+    const id = link.dataset.project;
+    if (!projects.some(project => project.id === id)) return;
+    link.setAttribute("aria-haspopup","dialog");
+    link.setAttribute("aria-controls","panel");
+    link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      selectNode(id, link);
+    });
+  });
+
   // Skills radar and role comparisons
   (function buildRadar(){
     const svg = document.getElementById("radar");

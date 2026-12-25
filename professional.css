@@ -184,7 +184,7 @@ html:has(#sighting[open]) {overflow:hidden}
 .os-grid {margin:0;gap:24px 7%}
 .os-card {padding:0;border:0}
 .os-card h3 {font-size:18px;font-weight:600}
-.os-card p,.skill-list dd,.skill-list dt {font-size:15px;line-height:1.6}
+.os-card p {font-size:15px;line-height:1.6}
 .os-card .os-stack {font-size:13px}
 .contributions {margin-top:24px;font-size:14px}
 .tl-chip {min-height:35px}
@@ -192,11 +192,17 @@ html:has(#sighting[open]) {overflow:hidden}
 .pm-chip:hover,.pm-chip:focus-visible {background:var(--send);color:var(--on-send);transform:none}
 .pm-chip:is(:hover,:focus-visible) :is(b,small),.pm-chip:is(:hover,:focus-visible)::after {color:inherit}
 #panel {width:min(395px,92vw);padding:26px}
-.skills-grid {gap:6%;align-items:center}
-.skill-list>div {grid-template-columns:minmax(110px,34%) minmax(0,1fr);padding:18px 0}
-.skill-list>div:first-child {border:none}
-.skill-path {text-align:center;font-size:14px}
-.skill-path a {color:var(--exp-strong);text-underline-offset:4px}
+.other-tools {display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin:22px 0 0;font-size:14px;color:var(--muted)}
+.other-tools a,.expertise a {color:var(--exp-strong);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--axis)}
+.other-tools a:hover,.expertise a:hover {text-decoration-color:currentColor}
+.expertise {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.expertise article {display:flex;flex-direction:column;align-items:flex-start;padding-inline:clamp(21px,2.6vw,40px);border-left:1px solid var(--hair)}
+.expertise article:first-child {padding-left:0;border-left:none}
+.expertise article:last-child {padding-right:0}
+.expertise h3 {margin:0;font:600 18px/1.35 var(--sans);letter-spacing:-.025em}
+.expertise .skill-terms {margin:9px 0 16px;line-height:1.65}
+.expertise a {margin-top:auto;font-size:14px;line-height:1.6;font-weight:550}
+.expertise a span {white-space:nowrap}
 .site-footer .contact a {font-size:15px}
 .profile .site-footer .fineprint {margin-top:26px}
 .reading {padding-top:46px}
@@ -227,8 +233,12 @@ html:has(#sighting[open]) {overflow:hidden}
   .networks a {font-size:13px;gap:6px}
 }
 @media(max-width:840px) {
-  .skills-grid {gap:12px}
-  .skill-list>div:first-child {border-top:1px solid var(--hair)}
+  .expertise {grid-template-columns:1fr}
+  .expertise article {padding:18px 0;border-left:none;border-top:1px solid var(--hair)}
+  .expertise article:first-child {padding-top:0;border:none}
+  .expertise article:last-child {padding-bottom:0}
+  .expertise .skill-terms {margin:6px 0}
+  .expertise a {padding:4px 0}
   .positions li>div {flex-direction:column;gap:1px}
   .positions .dates {order:-1}
   #career .positions li::before {top:5px}
@@ -263,7 +273,7 @@ html:has(#sighting[open]) {overflow:hidden}
   .networks {justify-content:flex-start;gap:20px}
   .networks a {gap:6px}
   .reading header {padding-top:4px}
-  .skill-list>div {grid-template-columns:1fr;gap:4px;padding:13px 0}
+  .other-tools {display:grid;gap:10px}
   .reading .ledger {padding-inline:13px}
 }
 @media(max-width:400px) {
@@ -294,7 +304,7 @@ html:has(#sighting[open]) {overflow:hidden}
 }
 @media print {
   .wrap.profile {width:100%;display:block}
-  #sighting[open],.panorama,.weather,.networks svg,.skill-path,.profile .site-footer .fineprint {display:none}
+  #sighting[open],.panorama,.weather,.networks svg,.profile .site-footer .fineprint {display:none}
   .summary a {color:inherit;font-weight:inherit;text-decoration:none}
   .profile #top,.profile #career,.profile #writing,.profile #open-source,.profile #project-map,.profile #how-i-work,.profile #skills,.profile .site-footer {display:block;padding:13pt 0}
   .intro h1 {font-size:34pt;margin:5pt 0}

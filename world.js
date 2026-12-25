@@ -344,6 +344,8 @@
       const id=button.closest(".vista")?lineup[region]:region*2+time;
       guide.draw(button.querySelector("canvas"),id);
       button.dataset.friend=id;
+      const trait=button.closest(".skill-party article")?.querySelector(".trait");
+      if(trait)trait.textContent=state.names[id]+" · "+art.friends[id][1];
       button.title=(state.friends[id]?"Visit ":"Meet ")+state.names[id];
       button.setAttribute("aria-label",button.title);
     });

@@ -182,7 +182,7 @@ button {touch-action:manipulation}
 #how-i-work .region {grid-column:1/-1;margin:0}
 #how-i-work {row-gap:25px}
 .cover,#how-i-work {column-gap:clamp(20px,5vw,76px)}
-.cover p,#how-i-work p,.os-card p,.demo-copy p,.contributions,.skill-list dt,.skill-list dd {font-size:16px;line-height:1.6}
+.cover p,#how-i-work p,.os-card p,.demo-copy p,.contributions {font-size:16px;line-height:1.6}
 .ledger {background:var(--mint);border:1px solid var(--axis);border-radius:10px;box-shadow:3px 4px 0 var(--hair)}
 .ledger figcaption {font:700 13px/1.5 var(--game-font)}
 .ledger div {font-size:15px}
@@ -198,7 +198,16 @@ button {touch-action:manipulation}
 .pm-chip {border-radius:8px;background:var(--mint);border:1px solid var(--hair);box-shadow:0 2px 0 var(--hair)}
 .pm-chip b {font-size:16px}
 .pm-chip small {font-size:14px}
-.skills-grid {margin-top:24px}
+.skills-grid {margin-top:24px;align-items:center}
+.skill-party article {display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);padding:17px 0;border-top:1px solid var(--hair)}
+.skill-party article:first-child {padding-top:0;border-top:none}
+.skill-party article:last-child {padding-bottom:0}
+.skill-party .wild {position:relative;width:clamp(59px,6.4vw,84px);flex:none}
+.skill-party .trait {font:700 12px/1.5 var(--game-font);color:var(--exp-strong);text-transform:uppercase;letter-spacing:.05em}
+.skill-party h3 {font-size:18px;line-height:1.35;letter-spacing:-.018em;margin:4px 0}
+.skill-party .skill-terms {margin:0 0 6px}
+.skill-party a {font-size:14px;line-height:1.55;font-weight:650;color:var(--exp-strong);text-underline-offset:4px}
+@media(max-width:420px){.skill-party .wild {width:48px;margin-top:12px}.skill-party article {align-items:flex-start}}
 #radar {background:radial-gradient(closest-side,var(--mint),transparent)}
 .site-footer {margin-top:62px;border-color:var(--axis)}
 .post-office {justify-content:flex-start;padding:10px 0}

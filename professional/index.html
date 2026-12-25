@@ -64,13 +64,13 @@ document.documentElement.classList.add("js");
   } catch(e){ document.documentElement.setAttribute("data-theme", "light"); }
 })();
 </script>
-<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../site.css?v=skills">
 <link rel="stylesheet" href="../chat.css">
-<link rel="stylesheet" href="../professional.css">
+<link rel="stylesheet" href="../professional.css?v=skills">
 <script defer src="../coast.js"></script>
 <script defer src="../site.js"></script>
-<script defer src="../chat.js"></script>
-<script defer src="../portfolio.js"></script>
+<script defer src="../chat.js?v=skills"></script>
+<script defer src="../portfolio.js?v=skills"></script>
 <script defer src="winter.js"></script>
 </head>
 <body>
@@ -207,25 +207,16 @@ document.documentElement.classList.add("js");
     <div class="os-grid">
       <article class="os-card">
         <h3><a href="https://github.com/haiiibin/data-profiler-mcp">Data Profiler <span aria-hidden="true">↗</span></a></h3>
-        <p>Check a file for missing values and duplicates, compare two datasets or find columns that use more memory than necessary.</p>
+        <p>Find missing values and duplicate rows, compare two datasets and flag columns that waste memory.</p>
         <p class="os-stack">Python · pandas · MCP · <a href="https://pypi.org/project/data-profiler-mcp/">PyPI</a></p>
       </article>
       <article class="os-card">
         <h3><a href="https://github.com/haiiibin/claude-multi-agent-investing">Claude Multi-Agent Investing <span aria-hidden="true">↗</span></a></h3>
-        <p>Explore a single stock or review a portfolio across Canadian accounts. The 13 commands draw on 12 agents for analysis. The tool never places trades.</p>
+        <p>Compare opposing views on a stock and see which assumptions would change the investment case.</p>
         <p class="os-stack">Claude Code · Python · MCP</p>
       </article>
-      <article class="os-card">
-        <h3><a href="https://github.com/haiiibin/acb-tax-mcp">Canadian Cost Base Calculator <span aria-hidden="true">↗</span></a></h3>
-        <p>Turn broker exports into adjusted cost base and capital gains calculations. Flag potential superficial losses for review.</p>
-        <p class="os-stack">Python · Decimal · MCP · <a href="https://pypi.org/project/acb-tax-mcp/">PyPI</a></p>
-      </article>
-      <article class="os-card">
-        <h3><a href="https://github.com/haiiibin/vlog-pipeline">Vlog Pipeline <span aria-hidden="true">↗</span></a></h3>
-        <p>Select scenes from phone footage, add optional Chinese subtitles and render a vertical draft. Choose the clips to keep in a local web app.</p>
-        <p class="os-stack">Python · FastAPI · ffmpeg</p>
-      </article>
     </div>
+    <p class="other-tools">Other tools on GitHub <a href="https://github.com/haiiibin/acb-tax-mcp">Canadian Cost Base Calculator ↗</a> <a href="https://github.com/haiiibin/vlog-pipeline">Vlog Pipeline ↗</a></p>
     <p class="contributions" id="contributions">I added a tool to <a href="https://github.com/dgunning/edgartools/pull/2218">EdgarTools</a> that checks whether segment revenues add up to the total reported in a company’s 10-K. <a href="../writing/optum-revenue/?view=professional">See the Optum example</a>. My contributions to <a href="https://github.com/unit8co/darts/pull/3167">Darts</a>, <a href="https://github.com/coin-or/pulp/pull/936">PuLP</a> and <a href="https://github.com/Alex2Yang97/yahoo-finance-mcp/pull/17">yahoo-finance-mcp</a> help users train on shorter series, reproduce optimization runs and look up share-class tickers.</p>
   </section>
 
@@ -268,25 +259,24 @@ document.documentElement.classList.add("js");
     </div>
   </section>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="skills-grid">
-      <div class="radar-col">
-        <div class="radar-chips" id="radarChips" role="group" aria-label="Compare with a role"></div>
-        <svg id="radar" viewBox="0 0 460 330" role="group" aria-label="My self-assessment across seven skills, rated out of five"></svg>
-        <div class="radar-legend">
-          <span class="item"><span class="k"></span>My self-assessment</span>
-          <span class="item" id="roleLegend" hidden><span class="k arch"></span><span id="roleLabel"></span></span>
-        </div>
-        <p class="radar-note" id="radarNote" aria-live="polite">Select a role to compare skill profiles or a point to see its score.</p>
-        <p class="skill-path" hidden><a></a></p>
-      </div>
-      <dl class="skill-list">
-        <div><dt>Business &amp; finance</dt><dd>Market research, competitive analysis, valuation, financial modeling and risk analysis</dd></div>
-        <div><dt>Analytics</dt><dd>Python, R, SQL, forecasting, statistical inference and optimization with Gurobi</dd></div>
-        <div><dt>AI &amp; engineering</dt><dd>Codex, Claude Code, MCP, FastAPI, pandas and scikit-learn</dd></div>
-        <div><dt>Reporting</dt><dd>Power BI, Tableau, Excel and Looker Studio</dd></div>
-      </dl>
+  <section id="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title">Skills</h2>
+    <div class="expertise">
+      <article>
+        <h3>Strategy &amp; Finance</h3>
+        <ul class="skill-terms" role="list"><li>Market research</li><li>Competitive analysis</li><li>Financial modeling</li></ul>
+        <a href="#health_service_10k" data-project="health_service_10k">Healthcare competitor mapping <span aria-hidden="true">→</span></a>
+      </article>
+      <article>
+        <h3>Data Analytics</h3>
+        <ul class="skill-terms" role="list"><li>Python</li><li>SQL</li><li>Power BI</li><li>Forecasting</li><li>Optimization</li></ul>
+        <a href="#yvr_energy" data-project="yvr_energy">YVR energy forecast <span aria-hidden="true">→</span></a>
+      </article>
+      <article>
+        <h3>Artificial Intelligence</h3>
+        <ul class="skill-terms" role="list"><li>AI agents</li><li>MCP</li><li>LLM workflows</li><li>Automation</li></ul>
+        <a href="../how-i-work/?view=professional#challenge-an-idea">Five agents test a stock idea <span aria-hidden="true">→</span></a>
+      </article>
     </div>
   </section>
 

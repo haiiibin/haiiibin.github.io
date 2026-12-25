@@ -212,6 +212,10 @@
     .topbar .navlinks { gap: 10px; }
   }
   /* Skills: competency radar + toolset list */
+  /* Wrap whole skill names. Separators at the start of a line sit outside the list. */
+  .skill-terms { display:flex; flex-wrap:wrap; column-gap:1em; overflow:hidden; padding:0; list-style:none; color:var(--ink2); font-size:15px; line-height:1.55; }
+  .skill-terms li { position:relative; }
+  .skill-terms li+li::before { content:"·"; position:absolute; right:calc(100% + .36em); }
   .skills-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 30px; align-items: start; margin-top: 16px; }
   @media (max-width: 840px) { .skills-grid { grid-template-columns: 1fr; gap: 22px; } }
   .radar-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; justify-content: center; }
@@ -239,8 +243,6 @@
     .radar-chips .tl-chip, #pmChips .tl-chip { padding:6px 8px; font-size:11.5px; }
     .rdr-axis-label { font-size:15px; }
   }
-  .skill-list { margin: 0; }
-  .skill-list dt { font-weight:650; }
 
   #top { scroll-margin-top:80px; padding-block:15px 0; }
   .eyebrow, .section-title, .contact a, .proj-body a, .site-footer .fineprint a { color:var(--exp-strong); }
@@ -252,10 +254,6 @@
   .js .menu-btn:focus-visible { outline:2px solid var(--exp-strong); }
   .theme-btn { width:36px; height:36px; }
   .transcript .c-prompt { color:var(--exp-strong); }
-  .skill-list > div { display:grid; grid-template-columns:minmax(115px, 31%) minmax(0,1fr); gap:16px; padding:13px 0; border-top:1px solid var(--hair); }
-  .skill-list dt, .skill-list dd { margin:0; font-size:14px; line-height:1.5; }
-  .skill-list dt { color:var(--ink); }
-  .skill-list dd { color:var(--ink2); }
   #panel[aria-hidden=true] { visibility:hidden; }
   #panel { font-family:system-ui,sans-serif; color:var(--ink); }
   #panel .close { min-width:40px; min-height:40px; }
@@ -280,7 +278,6 @@
     .c-head { display:grid; gap:4px; }
     .c-date { margin-left:0; font-size:11px; }
     .c-gist { line-height:1.5; }
-    .skill-list > div { grid-template-columns:1fr; gap:4px; }
     .transcript .tr-bar { padding:0; }
     .transcript .tr-tabs { width:100%; }
     .transcript .tr-dots { display:none; }

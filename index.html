@@ -64,16 +64,16 @@ document.documentElement.classList.add("js");
   } catch(e){ document.documentElement.setAttribute("data-theme", "light"); }
 })();
 </script>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=skills">
 <link rel="stylesheet" href="chat.css">
 <link rel="stylesheet" href="field-notes.css">
-<link rel="stylesheet" href="world.css?v=data">
+<link rel="stylesheet" href="world.css?v=skills">
 <script defer src="site.js"></script>
-<script defer src="portfolio.js"></script>
-<script defer src="chat.js"></script>
+<script defer src="portfolio.js?v=skills"></script>
+<script defer src="chat.js?v=skills"></script>
 <script defer src="coast.js"></script>
 <script defer src="field-notes.js"></script>
-<script defer src="world.js"></script>
+<script defer src="world.js?v=skills"></script>
 </head>
 <body class="home-world">
 <nav class="topbar" aria-label="Main">
@@ -364,12 +364,35 @@ document.documentElement.classList.add("js");
         <p class="radar-note" id="radarNote" aria-live="polite">Select a role to compare skill profiles or a point to see its score.</p>
         <p class="skill-path" hidden><i data-icon="star"></i><a></a></p>
       </div>
-      <dl class="skill-list">
-        <div><dt>Business &amp; finance</dt><dd>Market research, competitive analysis, valuation, financial modeling and risk analysis</dd></div>
-        <div><dt>Analytics</dt><dd>Python, R, SQL, forecasting, statistical inference and optimization with Gurobi</dd></div>
-        <div><dt>AI &amp; engineering</dt><dd>Codex, Claude Code, MCP, FastAPI, pandas and scikit-learn</dd></div>
-        <div><dt>Reporting</dt><dd>Power BI, Tableau, Excel and Looker Studio</dd></div>
-      </dl>
+      <div class="skill-party">
+        <article>
+          <button type="button" class="wild play" data-resident="0"><canvas aria-hidden="true"></canvas></button>
+          <div>
+            <span class="trait play"></span>
+            <h3>Strategy &amp; Finance</h3>
+            <ul class="skill-terms" role="list"><li>Market research</li><li>Competitive analysis</li><li>Financial modeling</li></ul>
+            <a href="writing/optum-revenue/">Trace the gap in Optum’s revenue →</a>
+          </div>
+        </article>
+        <article>
+          <button type="button" class="wild play" data-resident="1"><canvas aria-hidden="true"></canvas></button>
+          <div>
+            <span class="trait play"></span>
+            <h3>Data Analytics</h3>
+            <ul class="skill-terms" role="list"><li>Python</li><li>SQL</li><li>Power BI</li><li>Forecasting</li><li>Optimization</li></ul>
+            <a href="how-i-work/#check-a-file">Find the duplicate order →</a>
+          </div>
+        </article>
+        <article>
+          <button type="button" class="wild play" data-resident="2"><canvas aria-hidden="true"></canvas></button>
+          <div>
+            <span class="trait play"></span>
+            <h3>Artificial Intelligence</h3>
+            <ul class="skill-terms" role="list"><li>AI agents</li><li>MCP</li><li>LLM workflows</li><li>Automation</li></ul>
+            <a href="how-i-work/#challenge-an-idea">See which agents get a vote →</a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
