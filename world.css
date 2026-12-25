@@ -37,6 +37,8 @@ button {touch-action:manipulation}
 .topbar .navlinks {justify-content:center;gap:clamp(16px,2.55vw,36px)}
 .topbar a {font-size:15px;font-weight:550;line-height:1.5;color:var(--ink2)}
 .topbar a[aria-current=true] {color:var(--exp-strong)}
+.topbar .profile-link {display:inline-flex;align-items:center;gap:7px;color:var(--exp-strong)}
+.profile-link svg {width:17px;height:17px}
 .guide-key,.theme-btn {
   cursor:pointer;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;
   color:var(--ink);border:0;min-height:40px;padding:0;font:650 14px system-ui;white-space:nowrap
@@ -55,15 +57,31 @@ button {touch-action:manipulation}
 #top .eyebrow {color:inherit;font:700 clamp(12px,1.04vw,14px)/1.6 var(--game-font);letter-spacing:.045em;margin:0 0 18px;min-height:1.6em;text-transform:uppercase}
 #top .subtitle {font-size:clamp(16px,1.4vw,20px);line-height:1.52;font-weight:520;max-width:min(31ch,calc(38vw - max(var(--gutter),(100vw - 1136px)/2)));letter-spacing:-.012em;margin:17px 0 24px;color:inherit;text-wrap:balance}
 .hero-actions {display:flex;gap:13px;flex-wrap:wrap;align-items:center}
-.start,#top .field-island,.next-port,.write-letter,.save-post {
+.hero-actions > :is(a,button),.next-port,.write-letter,.save-post {
   font:700 15px/1.25 system-ui,sans-serif;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
   position:static;width:auto;gap:9px;padding:0 19px;min-height:49px;
   border:2px solid #163d3c;border-radius:9px;box-shadow:0 3px 0 #143c39,inset 0 2px 0 #ffffff48;
   color:#142f35;background:var(--sand);cursor:pointer
 }
-#top .field-island {background:#fffdec;color:#173f41}
-:is(.start,#top .field-island,.next-port,.write-letter,.save-post):hover {filter:brightness(1.06);transform:translateY(-2px)}
-:is(.start,#top .field-island,.next-port,.write-letter,.save-post):active {transform:translateY(2px);box-shadow:none}
+.hero-actions :is(.field-island,.view-resume) {background:#fffdec;color:#173f41}
+:is(.hero-actions > :is(a,button),.next-port,.write-letter,.save-post):hover {filter:brightness(1.06);transform:translateY(-2px)}
+:is(.hero-actions > :is(a,button),.next-port,.write-letter,.save-post):active {transform:translateY(2px);box-shadow:none}
+.welcome:not([hidden]) + .hero-actions {display:none}
+.welcome-line {display:flex;align-items:center;gap:15px;margin:0 0 13px}
+.welcome-line canvas {width:60px;height:auto;image-rendering:pixelated}
+#welcome-question {
+  position:relative;margin:0;padding:10px 16px;border:2px solid var(--edge);border-radius:12px;
+  font:650 17px/1.35 system-ui,sans-serif;background:var(--paper);color:var(--ink);box-shadow:0 2px 0 var(--edge)
+}
+#welcome-question:before {
+  content:"";position:absolute;left:-7px;top:calc(50% - 6px);width:10px;height:10px;
+  background:inherit;border:solid var(--edge);border-width:0 0 2px 2px;transform:rotate(45deg)
+}
+[data-theme=dark] #welcome-question {--edge:#628194;box-shadow:0 2px 0 #071726}
+@media(prefers-reduced-motion:no-preference) {
+  .welcome-line canvas,.greeted .leader canvas {animation:coast-hop .48s steps(6)}
+  .greeted .ridge canvas {animation:coast-hop .48s .12s steps(6)}
+}
 .vista {position:relative;min-height:460px;height:42vw;max-height:830px;width:100%;background:var(--bay) center/100% 100% no-repeat;align-self:stretch}
 .vista:before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#dbf8f6a1 0%,#d8f6f686 27%,#c8f1f100 44%);pointer-events:none;mask-image:linear-gradient(#000 50%,#0009 79%,transparent 97%)}
 [data-theme=dark] .vista:before {background:linear-gradient(90deg,#06173a52 0%,#07173b34 29%,transparent 43%)}
@@ -254,7 +272,7 @@ html:not(.island-ready) .career li {padding:15px 0}
   .hero-copy {width:39%}
   #top .eyebrow {font-size:12px;max-width:29ch;letter-spacing:.07em}
   .hero-actions {gap:9px}
-  .start,#top .field-island {font-size:14px;padding-inline:14px}
+  .hero-actions > :is(a,button) {font-size:14px;padding-inline:14px}
   .tb-in {gap:17px}
   .topbar .navlinks {gap:18px}
   .topbar a {font-size:14px}
@@ -274,6 +292,19 @@ html:not(.island-ready) .career li {padding:15px 0}
   .expedition {gap:12px}
   .expedition .shell-count {padding-left:12px}
 }
+@media(min-width:721px) and (max-width:1020px) {
+  .hero-inner:has(.welcome:not([hidden])) {padding-block:22px 30px}
+  .welcome-line {gap:12px}
+  .welcome-line canvas {width:48px}
+  #welcome-question {font-size:15px;padding:8px 12px}
+}
+@media(min-width:661px) and (max-width:1020px) {
+  .topbar .navlinks {gap:12px}
+  .profile-link [data-icon] {display:none}
+}
+@media(min-width:801px) and (max-width:860px) {
+  .hero-actions > :is(a,button) {font-size:13px}
+}
 @media(max-width:920px) {
   .guide-key span {display:none}
   .hero-inner {padding-block:34px 56px}
@@ -281,7 +312,7 @@ html:not(.island-ready) .career li {padding:15px 0}
   .map-tag {padding:6px 10px;font-size:13px}
   .hero-copy {width:40%}
   #top .subtitle {margin:13px 0 20px}
-  .start,#top .field-island {padding-inline:10px;gap:6px;min-height:46px}
+  .hero-actions > :is(a,button) {padding-inline:10px;gap:6px;min-height:46px}
   .expedition button {font-size:13px}
   .party {gap:1px}
   .party canvas {width:26px}
@@ -297,9 +328,13 @@ html:not(.island-ready) .career li {padding:15px 0}
   .belt-inner {flex-wrap:wrap;justify-content:center;gap:2px 18px;padding:10px 0}
   .party canvas {width:32px}
   .hero-copy {width:39%}
-  .hero-actions :is(.start,.field-island) [data-icon] {display:none}
-  .start,#top .field-island {font-size:13px}
+  .hero-actions [data-icon] {display:none}
+  .hero-actions > :is(a,button) {font-size:13px}
   .world-title {font-size:31px}
+}
+@media(min-width:661px) and (max-width:700px) {
+  .topbar .navlinks {gap:10px}
+  .tb-in {gap:9px}
 }
 @media(max-width:720px) {
   :root {--gutter:20px}
@@ -311,8 +346,11 @@ html:not(.island-ready) .career li {padding:15px 0}
   #top .title svg {width:min(80%,320px);margin:auto}
   #top .subtitle {max-width:40ch;margin:14px 0 19px;text-wrap:balance;font-size:16px}
   .hero-actions {justify-content:center;gap:10px}
-  .hero-actions :is(.start,.field-island) [data-icon] {display:inline-grid}
-  .start,#top .field-island {font-size:14px;padding-inline:14px}
+  .welcome-line {justify-content:center;gap:12px;margin-bottom:12px}
+  .welcome-line canvas {width:48px}
+  #welcome-question {font-size:15px;padding:8px 13px}
+  .hero-actions [data-icon] {display:inline-grid}
+  .hero-actions > :is(a,button) {font-size:14px;padding-inline:14px}
   .vista {grid-area:2/1;aspect-ratio:1.57;height:auto;min-height:0;margin-top:8px;background-size:157% 100%;background-position:right center;mask-image:linear-gradient(transparent,#000 9%)}
   .vista:before {display:none}
   .lamp {left:15%;top:29%}
@@ -384,7 +422,7 @@ html:not(.island-ready) .career li {padding:15px 0}
 }
 @media(max-width:410px) {
   :root {--gutter:16px}
-  .start,#top .field-island {padding-inline:10px}
+  .hero-actions > :is(a,button) {padding-inline:10px}
   .hero-inner {padding-top:26px}
   .region .wild {width:42px;min-width:0}
   .region>span {font-size:19px}
@@ -411,7 +449,7 @@ html:not(.island-ready) .career li {padding:15px 0}
   .trail-stop::after {margin-right:3px}
   .c-role {font-size:14px}
   .tb-in {gap:7px}
-  .hero-actions :is(.start,.field-island) [data-icon] {display:none}
+  .hero-actions [data-icon] {display:none}
   .expedition button {font-size:12px}
   .expedition .shell-count {padding-left:5px}
   .expedition {gap:5px}
@@ -433,7 +471,7 @@ html:not(.island-ready) .career li {padding:15px 0}
 @media(max-width:1100px) and (max-height:830px) { .map-page {position:relative;top:auto} }
 }
 @media print {
-  .play,.island-nav,.hero-actions,.post-office,.journal-cover,.region,.at-stop button,.seal,.passport-book,[data-icon] {display:none!important}
+  .play,.island-nav,.welcome,.hero-actions,.post-office,.journal-cover,.region,.at-stop button,.seal,.passport-book,[data-icon] {display:none!important}
   .title .sr-only {position:static;clip:auto;width:auto;height:auto}
   .title svg {display:none}
   .trail-stop {display:block;border:none;padding:0;background:none;text-align:left}

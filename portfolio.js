@@ -255,7 +255,7 @@
 
   // Highlight the section near the top of the viewport.
   (function scrollSpy(){
-    const links = [...nav.querySelectorAll(".navlinks a")];
+    const links = [...nav.querySelectorAll('.navlinks a[href^="#"]')];
     const sections = links.map(a => document.querySelector(a.hash));
     let current = null;
     function markSection(){

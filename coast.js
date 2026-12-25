@@ -201,6 +201,24 @@ window.portfolioArt = (() => {
    })
  }
 
+  // Each case has one daytime resident and one nocturnal resident.
+  const friends = [
+    ["Budskip","Meadow","It hides its ears among the leaves. Count the pairs of footprints to spot it.","Offer a clover"],
+    ["Moondrift","Tide","It glides along the line where two moonlit currents meet.","Share a pearl"],
+    ["Pipbee","Bloom","This little pollinator visits every flower twice, even the ones it just left.","Offer nectar"],
+    ["Lumibell","Glow","Its violet bell lights up whenever a stray star falls into the bay.","Hold up a lantern"],
+    ["Puffpeak","Alpine","Its springy fleece catches the first snow of the year. It hops home along the safest path.","Offer a berry"],
+    ["Duskquill","Sky","It remembers a route by the pattern of lights below. A new streetlamp can fool it.","Whistle softly"]
+  ];
+  const forms = [
+    ["Bloomstride","When the buds behind its ears open, it can leap across the creek in a single bound.","#8dca5a"],
+    ["Starwake","Its twin tails draw constellations in the water. The little boats follow them home.","#7199fa"],
+    ["Amberwing","Its wings hum in harmony. At the first note, the sunflowers turn to face it.","#f4ae38"],
+    ["Auraveil","As the tide turns, its ribbons catch the northern lights and carry them below the pier.","#ce86ee"],
+    ["Frosthorn","Snow collects in its curls. A clear chime from its crystal warns the flock of thin ice.","#f7936e"],
+    ["Nightcrest","It spreads its wings above the last bus home. Every gold fleck marks a stop along the way.","#41c5bd"]
+  ];
+
  // Each pair is indexed by the same field number, with the original form first.
  const atlas=new Image();
  const atlasURL=new URL('harbour-friends.webp',document.currentScript.src);
@@ -300,5 +318,5 @@ window.portfolioArt = (() => {
      r(11,17,2,1,k);
    }
  }
- return {harbour,dot,shells,creature,hatch};
+ return {harbour,dot,shells,creature,hatch,friends,forms};
 })();

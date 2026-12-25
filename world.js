@@ -7,6 +7,7 @@
   const count=items=>items.filter(Boolean).length;
   const shellNames=["Tide","Coral","Frost"];
   const glyphs={
+    briefcase:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0m-10 1v3"/>',
     compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5zM12 1v3m0 16v3M1 12h3m16 0h3"/>',
     bag:'<path d="M9 6V3h6v3M5 10a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v11H5zM5 13H3v6h2m14-6h2v6h-2M9 10h6m-7 5h8v6H8z"/>',
     book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M6 9l3 .5M6 13l3 .5M15 9.5l3-.5"/>',
@@ -40,6 +41,36 @@
       x+=rows[0].length+1;
     }
     title.innerHTML='<span class="sr-only">Allen Yu</span><svg viewBox="0 0 '+x+' 12" aria-hidden="true" shape-rendering="crispEdges"><path d="'+word+'" fill="var(--letter-shadow)" transform="translate(0 0.8)"/><path d="'+word+'" fill="currentColor"/></svg>';
+  }
+
+  // Only greet a visitor arriving at the front door. Section and guide links go straight through.
+  const welcome=$(".welcome");
+  function greet(){
+    if(!welcome||location.hash||$("dialog[open]"))return;
+    const key="harbour.welcome.v1";
+    try{
+      if(sessionStorage.getItem(key))return;
+      sessionStorage.setItem(key,"seen");
+    }catch{
+      if(performance.getEntriesByType("navigation")[0]?.type!=="navigate")return;
+    }
+    if(navigator.language.startsWith("zh")){
+      welcome.lang="zh";
+      $("#welcome-question").textContent="想先看看什么？";
+      $(".explore span").textContent="随便看看";
+      $(".view-resume span").textContent="看职业履历";
+    }
+    welcome.hidden=false;
+    $(".explore").onclick=()=>{
+      welcome.hidden=true;
+      $(".start").focus({preventScroll:true});
+      const vista=$(".vista");
+      vista.classList.add("greeted");
+      $(".vista .ridge canvas").addEventListener("animationend",()=>vista.classList.remove("greeted"),{once:true});
+    };
+    window.addEventListener("pageshow",event=>{
+      if(event.persisted)welcome.hidden=true;
+    });
   }
 
   const party=$(".party");
@@ -299,6 +330,7 @@
   }
   function paint(){
     const state=guide.state(), n=count(state.friends), time=Number(state.night);
+    if(welcome&&!welcome.hidden)art.dot(welcome.querySelector("canvas"),state.night,true);
     for(const c of [brand,mail,dot])if(c)art.dot(c,state.night,false,null,n===6&&count(state.shells)===3);
     $(".guide-key b").textContent=n+"/6";
     $(".guide-key").setAttribute("aria-label","Field guide, "+n+" of 6 friends");
@@ -337,6 +369,7 @@
   if(trail)drawMap();
   document.documentElement.classList.add("island-ready");
   window.addEventListener("portfolio:progress",paint);
+  greet();
   paint();
   if(trail){
     window.addEventListener("hashchange",followStop);

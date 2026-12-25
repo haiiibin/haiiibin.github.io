@@ -86,6 +86,7 @@ document.documentElement.classList.add("js");
       <a href="#how-i-work">How I work</a>
       <a href="#open-source">Projects</a>
       <a href="#skills">Skills</a>
+      <a class="profile-link" href="professional/"><i data-icon="briefcase"></i>Résumé</a>
     </div>
     <button class="guide-key play" type="button" data-book="list" aria-label="Open friends and evolution guide"><i data-icon="book"></i> <span>Field guide</span> <b>0/6</b></button>
     <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch to dark theme">☾</button>
@@ -109,6 +110,16 @@ document.documentElement.classList.add("js");
         <p class="eyebrow">Strategy, Analytics &amp; AI · Vancouver, Canada</p>
         <h1 class="title">Allen Yu</h1>
         <p class="subtitle">I build tools to check the numbers behind business decisions.</p>
+        <div class="welcome" role="group" aria-labelledby="welcome-question" hidden>
+          <div class="welcome-line">
+            <canvas width="40" height="36" aria-hidden="true"></canvas>
+            <p id="welcome-question">What brings you here?</p>
+          </div>
+          <div class="hero-actions">
+            <button class="explore" type="button"><i data-icon="compass"></i><span>Just exploring</span></button>
+            <a class="view-resume" href="professional/"><i data-icon="briefcase"></i><span>View résumé</span></a>
+          </div>
+        </div>
         <div class="hero-actions">
           <a class="start" href="#career"><i data-icon="compass"></i><span>Start journey</span></a>
           <button class="field-island play" type="button" data-book="notes"><i data-icon="bag"></i>Field notes</button>
