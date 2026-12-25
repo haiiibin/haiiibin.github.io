@@ -33,28 +33,36 @@ document.documentElement.classList.add("js");
 </script>
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../chat.css">
-<link rel="stylesheet" href="../field-notes.css">
+<link rel="stylesheet" data-island href="../field-notes.css">
+<link rel="stylesheet" data-island href="../world.css">
 <script defer src="../site.js"></script>
 <script defer src="../chat.js"></script>
 <script defer src="../coast.js"></script>
 <script defer src="../field-notes.js"></script>
+<script defer src="../world.js"></script>
 </head>
-<body>
+<body class="article-world">
 <nav class="topbar" aria-label="Main">
   <div class="tb-in">
-    <a class="brand" href="../index.html#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Allen Yu</a>
+    <a class="brand" href="../index.html#top"><span class="mark" aria-hidden="true"><canvas width="40" height="36"></canvas></span>Allen Yu</a>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="navlinks">Menu</button>
     <div class="navlinks" id="navlinks">
+      <a href="../index.html#career">Experience</a>
       <a href="../index.html#writing">Writing</a>
       <a href="../index.html#how-i-work">How I work</a>
       <a href="../index.html#open-source">Projects</a>
-      <a href="../index.html#career">About</a>
+      <a href="../index.html#skills">Skills</a>
     </div>
+    <button class="guide-key play" type="button" data-book="list" aria-label="Open friends and evolution guide"><i data-icon="book"></i> <span>Field guide</span> <b>0/6</b></button>
     <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch to dark theme">☾</button>
   </div>
 </nav>
 <main class="wrap reading">
   <header>
+      <div class="journal-cover mill">
+        <div><a href="../index.html#top">Harbour Island</a><b>The Watermill</b></div>
+        <button type="button" class="wild play" data-resident="1"><canvas width="28" height="28"></canvas></button>
+      </div>
     <p class="eyebrow">Research methods · Updated 25 December 2026</p>
     <h1>How I work</h1>
     <p>Three checks I use when an AI assistant helps with research. Each starts with a question I want to be able to answer myself.</p>
@@ -63,7 +71,8 @@ document.documentElement.classList.add("js");
       <a href="#check-a-filing">Read a 10-K</a>
       <a href="#check-a-file">Check a sales file</a>
     </nav>
-  </header>
+    <button type="button" class="quest play" data-book="1"><canvas width="15" height="13"></canvas><span></span></button>
+    </header>
   <section id="challenge-an-idea">
     <h2>Five AI agents weigh in. Who gets a vote?</h2>
     <p>When I ask one agent to argue for an investment and another to argue against it, I already know which side each will take. Counting both responses as independent opinions would tell me very little.</p>
@@ -95,6 +104,7 @@ document.documentElement.classList.add("js");
     <p>The duplicate changes the grand total. Trimming the space puts CAD 66.30 back under East without adding a dollar to the file. In real data I’d check the order’s line items before removing a row. The same order ID can legitimately appear more than once.</p>
     <p class="caption"><a href="https://github.com/haiiibin/data-profiler-mcp/blob/main/examples/sample.csv">Inspect the sample CSV ↗</a> · <a href="https://github.com/haiiibin/data-profiler-mcp">Data Profiler ↗</a></p>
   </section>
+  <aside class="return-path play"><i data-icon="compass"></i><a href="../index.html#career">Back to the island trail</a><button type="button" data-book="list">View my friends</button></aside>
   <footer class="site-footer"><a href="../index.html#top">← Allen Yu</a><a href="../index.html#open-source">Explore projects →</a></footer>
 </main>
 </body>

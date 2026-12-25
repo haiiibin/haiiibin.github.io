@@ -67,38 +67,130 @@ document.documentElement.classList.add("js");
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="chat.css">
 <link rel="stylesheet" href="field-notes.css">
+<link rel="stylesheet" href="world.css">
 <script defer src="site.js"></script>
+<script defer src="portfolio.js"></script>
 <script defer src="chat.js"></script>
 <script defer src="coast.js"></script>
 <script defer src="field-notes.js"></script>
+<script defer src="world.js"></script>
 </head>
-<body>
+<body class="home-world">
 <nav class="topbar" aria-label="Main">
   <div class="tb-in">
-    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Allen Yu</a>
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><canvas width="40" height="36"></canvas></span>Allen Yu</a>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="navlinks">Menu</button>
     <div class="navlinks" id="navlinks">
+      <a href="#career">Experience</a>
       <a href="#writing">Writing</a>
       <a href="#how-i-work">How I work</a>
       <a href="#open-source">Projects</a>
-      <a href="#career">About</a>
+      <a href="#skills">Skills</a>
     </div>
+    <button class="guide-key play" type="button" data-book="list" aria-label="Open friends and evolution guide"><i data-icon="book"></i> <span>Field guide</span> <b>0/6</b></button>
     <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch to dark theme">☾</button>
   </div>
 </nav>
 <main class="wrap">
   <header id="top">
-    <p class="eyebrow">Strategy, Analytics &amp; AI · Vancouver, Canada</p>
-    <h1 class="title">Allen Yu</h1>
-    <p class="subtitle">I build tools to check the numbers behind business decisions. I write about what I find.</p>
-    <div class="contact">
-      <a class="copy-email" href="mailto:haibiny123@gmail.com">haibiny123@gmail.com</a>
-      <a href="https://www.linkedin.com/in/haiiibin" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/haiiibin" target="_blank" rel="noopener">GitHub</a>
+    <div class="vista" aria-label="Harbour Island">
+      <div class="island-nav" aria-label="Island landmarks">
+        <a class="map-tag lamp" href="#writing">Writing</a>
+        <a class="map-tag academy" href="#career">Journey</a>
+        <a class="map-tag dome" href="#skills">Skills</a>
+        <a class="map-tag works" href="#open-source">Projects</a>
+      </div>
+      <button type="button" class="wild fly play" data-resident="1"><canvas></canvas></button>
+      <button type="button" class="wild leader play" data-resident="0"><canvas></canvas></button>
+      <button type="button" class="wild ridge play" data-resident="2"><canvas></canvas></button>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Strategy, Analytics &amp; AI · Vancouver, Canada</p>
+        <h1 class="title">Allen Yu</h1>
+        <p class="subtitle">I build tools to check the numbers behind business decisions.</p>
+        <div class="hero-actions">
+          <a class="start" href="#career"><i data-icon="compass"></i><span>Start journey</span></a>
+          <button class="field-island play" type="button" data-book="notes"><i data-icon="bag"></i>Field notes</button>
+        </div>
+      </div>
     </div>
   </header>
+  <div class="harbour-belt">
+    <div class="belt-inner">
+      <div class="expedition play">
+        <button type="button" data-book="list" aria-label="Meet the six harbour friends"><span class="party"></span><span class="party-count">0/6 friends</span></button>
+        <button type="button" data-book="notes" class="shell-count"><canvas width="15" height="13"></canvas><span>0/3 shells</span></button>
+      </div>
+      <div class="contact">
+        <a class="copy-email" href="mailto:haibiny123@gmail.com">haibiny123@gmail.com</a>
+        <a href="https://www.linkedin.com/in/haiiibin" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/haiiibin" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="career">
+    <div class="world-head">
+      <h2 class="world-title">Experience &amp; education</h2>
+      <button type="button" class="map-toggle play" aria-expanded="false" aria-controls="island-map">
+        <i data-icon="compass"></i><span>Map</span>
+      </button>
+    </div>
+    <div class="trail-layout">
+      <div class="map-page play" id="island-map" hidden>
+        <button type="button" class="passport" aria-haspopup="dialog"><i data-icon="stamp"></i><span>Passport</span><b>0/6</b></button>
+        <div class="trail-map" role="group" aria-label="Six stops on Harbour Island"></div>
+        <div class="map-caption">
+          <div aria-live="polite"><span class="stop-label"></span><strong class="stop-at"></strong></div>
+          <button type="button" class="next-port"></button>
+        </div>
+        <div class="stop-preview" hidden>
+          <div><b></b><span></span></div>
+          <button type="button"><canvas aria-hidden="true"></canvas><span></span></button>
+        </div>
+      </div>
+    <ol class="career">
+      <li>
+        <div class="c-head"><span class="c-role">People Analyst <span class="employer">@ Electronic Arts</span></span>
+          <span class="c-date">May to Dec 2026</span></div>
+        <p class="c-gist">Workforce reporting and internal AI tools</p>
+      </li>
+      <li>
+        <div class="c-head"><span class="c-role">Marketing Business Analyst <span class="employer">@ Norsat International</span></span>
+          <span class="c-date">Dec 2025 to May 2026</span></div>
+        <p class="c-gist">Marketing analytics and AI-assisted process automation</p>
+      </li>
+      <li class="edu">
+        <div class="c-head"><span class="c-role">MBAN <span class="school">· UBC Sauder<span class="school-full"> School of Business</span></span></span>
+          <span class="c-date"><span class="sr-only">Graduated </span>Nov 2025</span></div>
+        <p class="c-gist">Master of Business Analytics</p>
+      </li>
+      <li>
+        <div class="c-head"><span class="c-role">Graduate Academic Assistant <span class="employer">@ UBC</span></span>
+          <span class="c-date">Jun to Aug 2025</span></div>
+        <p class="c-gist">Research data support for two university-press book projects</p>
+      </li>
+      <li>
+        <div class="c-head"><span class="c-role">Business Consultant Analyst <span class="employer">@ Redteam Projects</span></span>
+          <span class="c-date">May to Jul 2025</span></div>
+        <p class="c-gist">Business analytics and financial modeling for a consulting firm</p>
+      </li>
+      <li class="edu">
+        <div class="c-head"><span class="c-role">BA Economics <span class="school">· UBC<span class="school-full"> Vancouver School of Economics</span></span></span>
+          <span class="c-date"><span class="sr-only">Graduated </span>May 2024</span></div>
+        <p class="c-gist">Minor in Commerce · Graduated with Distinction</p>
+      </li>
+    </ol>
+    </div>
+  </section>
 
   <section id="writing" aria-labelledby="writing-heading">
+    <div class="region light">
+      <button type="button" class="wild play" data-resident="0"><canvas></canvas></button>
+      <span>The Lighthouse</span>
+      <button type="button" class="quest play" data-book="0"><canvas width="15" height="13"></canvas><span></span></button>
+    </div>
     <div class="cover">
       <div>
         <h2 class="section-title" id="writing-heading">Writing · Financial analysis</h2>
@@ -116,6 +208,11 @@ document.documentElement.classList.add("js");
     </div>
   </section>
   <section id="how-i-work" aria-labelledby="method-heading">
+    <div class="region mill">
+      <button type="button" class="wild play" data-resident="1"><canvas></canvas></button>
+      <span>The Watermill</span>
+      <button type="button" class="quest play" data-book="1"><canvas width="15" height="13"></canvas><span></span></button>
+    </div>
     <div>
       <h2 class="section-title" id="method-heading">How I work</h2>
       <h3><a href="how-i-work/index.html#challenge-an-idea">Five AI agents weigh in. Who gets a vote? <span aria-hidden="true">→</span></a></h3>
@@ -128,7 +225,7 @@ document.documentElement.classList.add("js");
   </section>
 
   <section id="open-source">
-    <h2 class="section-title">Projects · Open source</h2>
+    <span class="kicker"><i data-icon="bag"></i> The workshop</span><h2 class="section-title world-title">Open-source projects</h2>
     <div class="demo">
       <div class="demo-copy" id="trCap0">
         <h3>Can you trust this sales file?</h3>
@@ -196,6 +293,11 @@ document.documentElement.classList.add("js");
   </section>
 
   <section id="project-map" aria-labelledby="map-title">
+    <div class="region peak">
+      <button type="button" class="wild play" data-resident="2"><canvas></canvas></button>
+      <span>Snowcap Pass</span>
+      <button type="button" class="quest play" data-book="2"><canvas width="15" height="13"></canvas><span></span></button>
+    </div>
     <h2 class="section-title" id="map-title"><span id="projects">Project map</span></h2>
     <div class="tl-chips" id="pmChips" role="group" aria-label="Filter projects by topic"></div>
     <div class="pm-years" id="pmYears">
@@ -234,44 +336,12 @@ document.documentElement.classList.add("js");
     </div>
   </section>
 
-  <section id="career">
-    <h2 class="section-title">About · Experience &amp; education</h2>
-    <ol class="career">
-      <li>
-        <div class="c-head"><span class="c-role">People Analyst · Electronic Arts</span>
-          <span class="c-date">May to Dec 2026</span></div>
-        <p class="c-gist">Workforce reporting and internal AI tools</p>
-      </li>
-      <li>
-        <div class="c-head"><span class="c-role">Marketing Business Analyst · Norsat International</span>
-          <span class="c-date">Dec 2025 to May 2026</span></div>
-        <p class="c-gist">Marketing analytics and AI-assisted process automation</p>
-      </li>
-      <li class="edu">
-        <div class="c-head"><span class="c-role">MBAN · UBC Sauder School of Business</span>
-          <span class="c-date">Graduated Nov 2025</span></div>
-        <p class="c-gist">Master of Business Analytics</p>
-      </li>
-      <li>
-        <div class="c-head"><span class="c-role">Graduate Academic Assistant · UBC</span>
-          <span class="c-date">Jun to Aug 2025</span></div>
-        <p class="c-gist">Research data support for two university-press book projects</p>
-      </li>
-      <li>
-        <div class="c-head"><span class="c-role">Business Consultant Analyst · Redteam Projects</span>
-          <span class="c-date">May to Jul 2025</span></div>
-        <p class="c-gist">Business analytics and financial modeling for a consulting firm</p>
-      </li>
-      <li class="edu">
-        <div class="c-head"><span class="c-role">BA Economics · UBC Vancouver School of Economics</span>
-          <span class="c-date">Graduated May 2024</span></div>
-        <p class="c-gist">Minor in Commerce · Graduated with Distinction</p>
-      </li>
-    </ol>
-  </section>
-
   <section id="skills">
-    <h2 class="section-title">Skills</h2>
+    <div class="region sky">
+      <button type="button" class="wild play" data-resident="2"><canvas></canvas></button>
+      <span>The Observatory</span>
+    </div>
+    <h2 class="section-title world-title">Skills</h2>
     <div class="skills-grid">
       <div class="radar-col">
         <div class="radar-chips" id="radarChips" role="group" aria-label="Compare with a role"></div>
@@ -281,6 +351,7 @@ document.documentElement.classList.add("js");
           <span class="item" id="roleLegend" hidden><span class="k arch"></span><span id="roleLabel"></span></span>
         </div>
         <p class="radar-note" id="radarNote" aria-live="polite">Select a role to compare skill profiles or a point to see its score.</p>
+        <p class="skill-path" hidden><i data-icon="star"></i><a></a></p>
       </div>
       <dl class="skill-list">
         <div><dt>Business &amp; finance</dt><dd>Market research, competitive analysis, valuation, financial modeling and risk analysis</dd></div>
@@ -292,6 +363,11 @@ document.documentElement.classList.add("js");
   </section>
 
   <footer class="site-footer">
+    <div class="post-office play">
+      <canvas width="40" height="36" aria-hidden="true"></canvas>
+      <div><span class="kicker">Harbour post</span><h2 class="world-title">Get in touch</h2></div>
+      <button type="button" class="write-letter"><i data-icon="letter"></i>Message Allen</button>
+    </div>
     <div class="contact">
       <a class="copy-email" href="mailto:haibiny123@gmail.com">haibiny123@gmail.com</a>
       <a href="https://www.linkedin.com/in/haiiibin" target="_blank" rel="noopener">LinkedIn</a>
@@ -309,263 +385,6 @@ document.documentElement.classList.add("js");
 <script>
 (function(){
   "use strict";
-
-  const nav = document.querySelector(".topbar");
-  const topics = {
-    forecasting: "Forecasting",
-    optimization: "Optimization",
-    research: "Market research"
-  };
-  const projects = [...document.querySelectorAll("#pmYears .proj")];
-  const projectName = project => project.querySelector("h3 b").textContent;
-
-  // ---- Tooltip ----
-  const tip = document.getElementById("tip");
-  function tlTip(title, dates, gist, ev){
-    tip.innerHTML = '<div class="t-name">'+title+'</div><div class="t-meta">'+dates+'</div>'+(gist?'<div class="t-meta" style="margin-top:3px">'+gist+'</div>':'');
-    tip.style.opacity = 1; moveTip(ev);
-  }
-  function moveTip(ev){
-    const pad=14; let x=ev.clientX+pad, y=ev.clientY+pad;
-    const r=tip.getBoundingClientRect();
-    if(x+r.width>window.innerWidth-8) x=ev.clientX-r.width-pad;
-    if(y+r.height>window.innerHeight-8) y=ev.clientY-r.height-pad;
-    x=Math.max(8,x); y=Math.max(8,y);
-    tip.style.left=x+"px"; tip.style.top=y+"px";
-  }
-  function hideTip(){ tip.style.opacity=0; }
-
-  // ---- Detail panel ----
-  const panel = document.getElementById("panel");
-  let lastTrigger = null;
-  function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
-  function selectNode(id, trigger){
-    if(!panel.classList.contains("open")) lastTrigger = trigger || document.activeElement;
-    const project = document.getElementById(id);
-    const related = projects.filter(p => p !== project);
-    panel.innerHTML =
-      '<button class="close" aria-label="Close">×</button>' +
-      '<div class="p-type">'+esc(topics[project.dataset.topic])+'</div>' +
-      '<div class="p-name" id="panelTitle">'+esc(projectName(project))+'</div>' +
-      '<div class="p-date">'+esc(project.dataset.date)+'</div>';
-    panel.append(project.querySelector(".proj-body").cloneNode(true));
-    if(id === "school_bus_optimization" && document.querySelector("#field-notes")){
-      panel.insertAdjacentHTML("beforeend", '<button type="button" class="field-link" data-field-case="2" aria-haspopup="dialog">Compare winter costs in Field notes →</button>');
-    }
-    const links = related.map(p =>
-      '<li tabindex="0" role="button" data-goto="'+p.id+'"><span class="d"></span>'+esc(projectName(p))+'</li>'
-    ).join("");
-    panel.insertAdjacentHTML("beforeend", '<h4>Other projects</h4><ul class="p-links">'+links+'</ul>');
-    panel.setAttribute("aria-labelledby","panelTitle");
-    panel.classList.add("open"); panel.setAttribute("aria-hidden", "false");
-    panel.querySelector(".close").onclick = closePanel;
-    panel.querySelectorAll("[data-goto]").forEach(li => {
-      const go = () => selectNode(li.getAttribute("data-goto"), lastTrigger);
-      li.onclick = go;
-      li.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } };
-    });
-    document.querySelector("main").inert = true;
-    nav.inert = true;
-    panel.scrollTop = 0;
-    panel.querySelector(".close").focus();
-  }
-  function closePanel(){
-    if(!panel.classList.contains("open")) return;
-    panel.classList.remove("open");
-    document.querySelector("main").inert = false;
-    nav.inert = false;
-    if(lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
-    panel.setAttribute("aria-hidden", "true");
-    lastTrigger = null;
-  }
-  window.addEventListener("keydown", e => { if(e.key === "Escape" && !document.querySelector("dialog[open]")) closePanel(); });
-  document.addEventListener("pointerdown", e => { if(!panel.contains(e.target) && !document.querySelector("dialog[open]")) closePanel(); });
-  // Focus trap: keep Tab within the open panel
-  panel.addEventListener("keydown", e => {
-    if(e.key !== "Tab" || !panel.classList.contains("open") || document.querySelector("dialog[open]")) return;
-    const f = panel.querySelectorAll('button, a[href], [tabindex="0"]');
-    if(!f.length) return;
-    const first = f[0], last = f[f.length - 1];
-    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
-    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
-  });
-
-  // Use the same project descriptions for the map, detail panel and printed page.
-  projects.forEach(project => {
-    const heading = project.querySelector("h3");
-    const button = document.createElement("button");
-    button.className = "pm-chip";
-    button.type = "button";
-    button.setAttribute("aria-haspopup","dialog");
-    button.setAttribute("aria-controls","panel");
-    button.append(...heading.childNodes);
-    heading.append(button);
-    button.addEventListener("pointerenter", e => {
-      if(e.pointerType === "mouse") tlTip(topics[project.dataset.topic], project.dataset.date, "View project details", e);
-    });
-    button.addEventListener("pointermove", moveTip);
-    button.addEventListener("pointerleave", hideTip);
-    button.addEventListener("click", () => { hideTip(); selectNode(project.id, button); });
-    project.classList.add("enhanced");
-  });
-
-  const chipWrap = document.getElementById("pmChips");
-  for(const [topic,label] of Object.entries({all:"All", ...topics})){
-    const matches = projects.filter(p => topic === "all" || p.dataset.topic === topic);
-    const chip = document.createElement("button");
-    chip.type = "button";
-    chip.className = topic === "all" ? "tl-chip on" : "tl-chip";
-    chip.setAttribute("aria-pressed",String(topic === "all"));
-    chip.textContent = topic === "research" ? "Research" : label;
-    chip.addEventListener("click", () => {
-      for(const item of chipWrap.children){
-        item.setAttribute("aria-pressed",String(item === chip));
-        item.classList.toggle("on",item === chip);
-      }
-      projects.forEach(p => { p.hidden = !matches.includes(p); });
-      document.querySelectorAll(".pm-year").forEach(row => {
-        row.hidden = !row.querySelector(".proj:not([hidden])");
-      });
-      announce(label + ", " + matches.length + (matches.length === 1 ? " project" : " projects"));
-    });
-    chipWrap.append(chip);
-  }
-
-  // Skills radar and role comparisons
-  (function buildRadar(){
-    const svg = document.getElementById("radar");
-    if(!svg) return;
-    const NS = "http://www.w3.org/2000/svg";
-    // Self-assessment on a five-point scale with illustrative role profiles.
-    const AX = [
-      {k:"Programming",  full:"Programming & Data Science"},
-      {k:"Viz & BI",     full:"Visualization & BI"},
-      {k:"ML & Opt.",  full:"Machine Learning & Optimization"},
-      {k:"AI tools",   full:"AI & Automation"},
-      {k:"Finance",      full:"Finance & Quantitative"},
-      {k:"Research", full:"Research & Communication"},
-      {k:"Data eng.",    full:"Data Engineering & Cloud"}
-    ];
-    const ME = [5,5,4,4,4,4,3.5];
-    const ARCH = {
-      "Data Analyst":     [4,5,2,2,3,4,2],
-      "Data Scientist":   [5,3,5,3,2,3,4],
-      "Business Analyst": [3,4,1,2,4,5,1]
-    };
-    const CX=230, CY=165, R=110, LR=130, MAX=5, N=AX.length;
-    const ang = i => -Math.PI/2 + i*2*Math.PI/N;
-    const pt = (i,v) => [CX + Math.cos(ang(i))*R*(v/MAX), CY + Math.sin(ang(i))*R*(v/MAX)];
-    const poly = vals => vals.map((v,i)=>pt(i,v).join(",")).join(" ");
-    let activeArch = null;
-    const note = document.getElementById("radarNote");
-    const hint = note.textContent;
-    const legend = document.getElementById("roleLegend");
-    const roleLabel = document.getElementById("roleLabel");
-    function describeAxis(i){
-      const comparison = activeArch ? " · "+activeArch+" "+ARCH[activeArch][i]+"/5" : "";
-      return AX[i].full+" · My score "+ME[i]+"/5"+comparison;
-    }
-
-    function render(){
-      let s = "";
-      for(let r=1;r<=MAX;r++) s += '<polygon class="rdr-ring" points="'+AX.map((_,i)=>pt(i,r).join(",")).join(" ")+'"/>';
-      AX.forEach((a,i)=>{
-        const [x,y]=pt(i,MAX);
-        s += '<line class="rdr-spoke" x1="'+CX+'" y1="'+CY+'" x2="'+x+'" y2="'+y+'"/>';
-        const lx=CX+Math.cos(ang(i))*LR, ly=CY+Math.sin(ang(i))*LR;
-        const c=Math.cos(ang(i)), sn=Math.sin(ang(i));
-        const anchor = c>0.3 ? "start" : (c<-0.3 ? "end" : "middle");
-        const dy = sn>0.3 ? "0.85em" : (sn<-0.3 ? "-0.35em" : "0.32em");
-        s += '<text class="rdr-axis-label" x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+anchor+'" dy="'+dy+'">'+esc(a.k)+'</text>';
-      });
-      if(activeArch) s += '<polygon class="rdr-arch" points="'+poly(ARCH[activeArch])+'"/>';
-      s += '<polygon class="rdr-me-fill" points="'+poly(ME)+'"/>';
-      AX.forEach((a,i)=>{ const [x,y]=pt(i,ME[i]); s += '<circle class="rdr-me-dot" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.5"/>'; });
-      svg.innerHTML = s;
-      legend.hidden = !activeArch;
-      roleLabel.textContent = activeArch ? activeArch + " (illustrative)" : "";
-      note.textContent = activeArch ? "Select a point to compare scores or the same role to clear it." : hint;
-      AX.forEach((a,i)=>{
-        const [x,y]=pt(i,ME[i]);
-        const hit=document.createElementNS(NS,"circle");
-        hit.setAttribute("cx",x); hit.setAttribute("cy",y); hit.setAttribute("r",16);
-        hit.setAttribute("fill","transparent"); hit.setAttribute("class","rdr-hit");
-        hit.setAttribute("role","button"); hit.setAttribute("tabindex","0");
-        hit.setAttribute("aria-label",describeAxis(i));
-        const show = () => { note.textContent = describeAxis(i); };
-        hit.addEventListener("pointerenter",show);
-        hit.addEventListener("focus",show);
-        hit.addEventListener("click",show);
-        hit.addEventListener("keydown",e => {
-          if(e.key === "Enter" || e.key === " "){ e.preventDefault(); show(); }
-        });
-        svg.appendChild(hit);
-      });
-    }
-    render();
-
-    const wrap = document.getElementById("radarChips");
-    const chips=[];
-    Object.keys(ARCH).forEach(name=>{
-      const c=document.createElement("button");
-      c.className="tl-chip"; c.type="button";
-      c.setAttribute("aria-pressed","false");
-      c.innerHTML="<b>"+name+"</b>";
-      c.addEventListener("click",()=>{
-        const off = activeArch===name;
-        chips.forEach(x=>{ x.classList.remove("on"); x.setAttribute("aria-pressed","false"); });
-        activeArch = off ? null : name;
-        if(!off){ c.classList.add("on"); c.setAttribute("aria-pressed","true"); }
-        render();
-      });
-      wrap.appendChild(c); chips.push(c);
-    });
-  })();
-
-  // ---- Accessible live announcements ----
-  const srRegion = document.getElementById("sr");
-  function announce(msg){ if(srRegion){ srRegion.textContent = ""; srRegion.textContent = msg; } }
-
-  // ---- Click-to-copy email (mailto stays as href for right-click / middle-click) ----
-  document.querySelectorAll("a.copy-email").forEach(a => {
-    const email = a.getAttribute("href").replace(/^mailto:/, "");
-    a.title = "Click to copy";
-    a.addEventListener("click", e => {
-      if(!navigator.clipboard) return;            // no async clipboard -> let the mailto fire
-      e.preventDefault();
-      const original = email;
-      navigator.clipboard.writeText(email).then(() => {
-        a.textContent = "Copied ✓";
-        announce("Email address copied to clipboard");
-        setTimeout(() => { a.textContent = original; }, 1500);
-      }).catch(() => { window.location.href = a.getAttribute("href"); });
-    });
-  });
-
-  // Highlight the section near the top of the viewport.
-  (function scrollSpy(){
-    const links = [...nav.querySelectorAll(".navlinks a")];
-    const sections = links.map(a => document.querySelector(a.hash));
-    let current = null;
-    function markSection(){
-      const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      const boundary = Math.max(80, window.innerHeight * 0.28);
-      let next = null;
-      sections.forEach((section, i) => {
-        if (section.getBoundingClientRect().top <= boundary) next = links[i];
-      });
-      if (bottom) next = links[links.length - 1];
-      if (current === next) return;
-      if (current) current.removeAttribute("aria-current");
-      if (next) next.setAttribute("aria-current","true");
-      current = next;
-    }
-    window.addEventListener("scroll", markSection, {passive:true});
-    window.addEventListener("resize", markSection);
-    document.addEventListener("toggle", markSection, true);
-    chipWrap.addEventListener("click", markSection);
-    markSection();
-  })();
 
   const REDUCE = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

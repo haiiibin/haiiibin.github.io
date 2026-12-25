@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const base = new URL("./", document.currentScript.src);
-  const home = new URL("index.html", base);
+  const professional = document.documentElement.classList.contains("professional");
   const recipient = "haibiny123@gmail.com";
   const work = "how-i-work/index.html";
   const article = "writing/optum-revenue/index.html";
@@ -49,7 +49,12 @@
       </div>
       <p class="letter-status" role="status" aria-live="polite"></p>
     </form>`;
-  document.body.append(dock,box);
+  if(professional){
+    dock.querySelector(".chat-ask").setAttribute("aria-label","Ask about Allen or send a message");
+    dock.querySelector(".chat-mail").setAttribute("aria-label","Message Allen");
+    document.querySelector("#themeBtn").before(dock);
+  }else document.body.append(dock);
+  document.body.append(box);
   const $ = selector => box.querySelector(selector);
   const chat = $("#qa"), form = $("#letter"), input = $(".compose input"), log = $(".bubbles");
   const logArea = $(".chat-scroll"), suggestions = $(".suggest"), message = form.elements.message;
@@ -59,6 +64,10 @@
 
   // The guide matches public topics locally. Only the separate contact form uses a network request.
   const facts = [
+    ["island",/harbour island|evol(ve|ution)|passport|shell|postcard|collect.*stamp|island trail|field guide|meet.*friend|budskip|moondrift|pipbee|lumibell|puffpeak|duskquill|精灵|进化|明信片|集章|贝壳|护照/,
+      "Open Map under Experience and choose a stop to meet a friend. Collect six stamps for a postcard. Solve the three Field notes puzzles to earn shells for evolution.",
+      "在 Experience 里点 Map，选一个地标就能盖章、结交精灵。完成 Field notes 的三个小任务可以获得进化用的贝壳。六站走完，就能带走一张有随行伙伴的明信片。","#career","Explore the island"],
+
     ["contact",/contact|联系方式|reach (him|you|allen)|get in touch|collaborat|email|e-mail|linkedin|send (a )?message|say hi|联系|留言|邮箱|合作|发消息/,
       "Use Message Allen to send a note with your reply email. Your questions here stay private. You can also connect on LinkedIn.",
       "点 Message Allen 可以给 Allen 留言并留下回复邮箱。问答内容不会随留言发送。你也可以通过 LinkedIn 联系他。","https://www.linkedin.com/in/haiiibin","LinkedIn"],
@@ -111,13 +120,13 @@
       "Allen Yu 关注战略、数据分析和 AI，做开源数据工具、研究公开财报，也写自己如何验证商业假设。","#career","About Allen"]
   ];
   const en = {
-    intro:"Who is Allen?", career:"What’s his background?", education:"Where did he study?",
+    island:"How do I meet the friends?", intro:"Who is Allen?", career:"What’s his background?", education:"Where did he study?",
     projects:"What has he built?", edgar:"Why the $5.48B gap?", agents:"How do the five agents vote?",
     profiler:"Check a sales file", airport:"Airport forecasting", skills:"Which skills does he use?",
     hca:"Healthcare competitors", bus:"School bus routes", vlog:"Vlog Pipeline", acb:"Cost base calculator"
   };
   const zh = {
-    intro:"介绍一下 Allen", career:"他有哪些工作经历？", education:"他的学历是什么？",
+    island:"怎么遇见精灵？", intro:"介绍一下 Allen", career:"他有哪些工作经历？", education:"他的学历是什么？",
     projects:"他做过哪些项目？", edgar:"Optum 的收入差额怎么来的？", agents:"五个智能体如何投票？",
     profiler:"销售数据清洗", airport:"机场预测", skills:"他擅长什么？", hca:"医疗行业竞品", bus:"校车优化",
     vlog:"视频剪辑", acb:"成本基数工具"
@@ -156,14 +165,17 @@
     log.replaceChildren();
     input.value = "";
     lastTopic = null;
-    bubble("Hi! I can show you around Allen’s work. What are you curious about?");
-    prompts(["projects","career","agents"]);
+    if(professional){
+      bubble("What would you like to know about Allen’s experience, projects or writing?");
+      prompts(["career","projects","education","edgar"]);
+    }else{
+      bubble("I’m Dot, the harbour otter. I can help you find a project, follow Allen’s career or meet the island’s friends.");
+      prompts(["projects","career","island","agents"]);
+    }
   }
   function linkIn(answer,href,label) {
     const link = document.createElement("a");
-    if (href.startsWith("#")) {
-      link.href = (location.href.split("#")[0]===home.href || location.href.split("#")[0]===base.href) ? href : home.href+href;
-    } else link.href=new URL(href,base).href;
+    link.href = href;
     if (link.origin!==base.origin) {
       link.target="_blank"; link.rel="noopener noreferrer";
     }
@@ -180,7 +192,9 @@
     if (fact) {
       const [key,,english,chinese,url,title] = fact;
       const item = bubble(follow ? (cn?"可以从这里继续看。":"Here’s where to explore that in more detail.") : cn?chinese:english);
-      linkIn(item,url,cn && !url.startsWith("http") ? "查看相关内容" : title);
+      const path = key==="education" && professional ? "#education" : url;
+      const target = key==="island" && professional ? new URL("#career",base) : window.portfolioLink(path);
+      linkIn(item,target,cn && !url.startsWith("http") ? "查看相关内容" : title);
       lastTopic=key;
       prompts(next[key] || ["career","projects","agents"],cn);
     } else {
@@ -216,6 +230,7 @@
   reset();
   dock.querySelector(".chat-ask").onclick=e=>open(false,e.currentTarget);
   dock.querySelector(".chat-mail").onclick=e=>open(true,e.currentTarget);
+  document.querySelector(".write-letter")?.addEventListener("click",e=>open(true,e.currentTarget));
   $("#ask-view").onclick=()=>open(false);
   $("#mail-view").onclick=()=>open(true);
   $(".x").onclick=()=>box.close();

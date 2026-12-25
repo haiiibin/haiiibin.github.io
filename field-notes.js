@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  if(document.documentElement.classList.contains("professional")) return;
   const art = window.portfolioArt, cases = window.portfolioCases;
   const dock = document.querySelector(".chat-dock");
   if (!dock || !art || !cases || !document.createElement("canvas").getContext("2d")) return;
@@ -56,6 +57,7 @@
           <button type="button" aria-pressed="false" hidden></button>
         </div>
       </div>
+      <button type="button" class="shell-path" hidden></button>
       <div class="case-foot">
         <a class="source"></a>
         <div class="inventory">
@@ -67,7 +69,10 @@
     </div>
     <div class="friends" hidden>
       <div class="guide-list">
-        <p class="type">Harbour wildlife</p>
+        <div class="guide-heading">
+          <p class="type">Harbour wildlife</p>
+          <button class="show-guide" type="button">Evolution guide <span></span> ↗</button>
+        </div>
         <h2>Who lives here?</h2>
         <p class="story">Each field note has a daytime visitor and a night visitor. Choose a silhouette to visit its habitat.</p>
         <div class="species"></div>
@@ -76,17 +81,35 @@
           <button type="button" class="erase">Clear progress</button>
         </div>
         <div class="confirm-erase" hidden>
-          <span>Clear shells, friends and your companion on this device?</span>
+          <span>Clear passport stamps, shells, friends, evolutions and your companion on this device?</span>
           <button type="button" class="erase-yes">Clear all</button>
           <button type="button" class="erase-no">Keep them</button>
         </div>
       </div>
+      <div class="evolution-guide" hidden>
+        <div class="guide-heading">
+          <button class="guide-back" type="button">← Friends</button>
+          <span class="type guide-tally"></span>
+        </div>
+        <h2>Evolution guide</h2>
+        <p class="story">Meet a friend, then earn its shell in Field notes. Day and night friends share a shell.</p>
+        <div class="lineages"></div>
+      </div>
       <div class="encounter" hidden>
-        <div class="portrait"><canvas width="28" height="28" aria-hidden="true"></canvas></div>
+        <div class="portrait">
+          <span class="orbit" aria-hidden="true"></span>
+          <canvas width="28" height="28" aria-hidden="true"></canvas>
+          <span class="rays" aria-hidden="true"></span>
+        </div>
         <div class="profile">
           <div class="type"></div>
           <h2></h2>
           <p class="story"></p>
+          <div class="growth" hidden>
+            <canvas width="15" height="13" aria-hidden="true"></canvas>
+            <span></span>
+            <button class="evolve" type="button"></button>
+          </div>
           <div class="actions">
             <button class="befriend" type="button"></button>
             <button class="secondary" type="button">View friends</button>
@@ -125,18 +148,38 @@
     ["Puffpeak","Alpine","Its springy fleece catches the first snow of the year. It hops home along the safest path.","Offer a berry"],
     ["Duskquill","Sky","It remembers a route by the pattern of lights below. A new streetlamp can fool it.","Whistle softly"]
   ];
+  const forms = [
+    ["Bloomstride","When the buds behind its ears open, it can leap across the creek in a single bound.","#8dca5a"],
+    ["Starwake","Its twin tails draw constellations in the water. The little boats follow them home.","#7199fa"],
+    ["Amberwing","Its wings hum in harmony. At the first note, the sunflowers turn to face it.","#f4ae38"],
+    ["Auraveil","As the tide turns, its ribbons catch the northern lights and carry them below the pier.","#ce86ee"],
+    ["Frosthorn","Snow collects in its curls. A clear chime from its crystal warns the flock of thin ice.","#f7936e"],
+    ["Nightcrest","It spreads its wings above the last bus home. Every gold fleck marks a stop along the way.","#41c5bd"]
+  ];
   const key = "allen.field-notes.v1";
   const night = () => document.documentElement.dataset.theme === "dark";
   const localCase = document.querySelector("#sales-demo") ? 1 : 0;
-  let index=localCase, view="notes", selected=0, hint=false, timer, opener;
+  let index=localCase, view="notes", selected=0, hint=false, timer, opener, fromGuide=false;
   let canSave=true, frameId, frameTime=0, previousWidth;
-  const empty=()=>({shells:[false,false,false],friends:Array(6).fill(false),buddy:-1});
+  const habitat=id=>Math.floor(id/2);
+  const empty=()=>({shells:[false,false,false],friends:Array(6).fill(false),buddy:-1,
+    stamps:Array(6).fill(false),evolved:Array(6).fill(false),original:Array(6).fill(false)});
   function read(){
+    let raw;
+    try {raw=localStorage.getItem(key);} catch {canSave=false;return empty();}
     try {
-      const s=JSON.parse(localStorage.getItem(key));
+      const s=JSON.parse(raw);
       const valid=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(b=>typeof b==="boolean");
-      if(s&&valid(s.shells,3)&&valid(s.friends,6)&&Number.isInteger(s.buddy)&&(s.buddy===-1||s.friends[s.buddy]))return s;
-    } catch {canSave=false;}
+      // Existing notebooks have no form fields. Unlocking and wearing a form are independent.
+      if(s&&valid(s.shells,3)&&valid(s.friends,6)){
+        const {shells,friends}=s;
+        const buddy=Number.isInteger(s.buddy)&&friends[s.buddy]?s.buddy:-1;
+        const evolved=friends.map((met,j)=>met&&shells[habitat(j)]&&s.evolved?.[j]===true);
+        const original=evolved.map((unlocked,j)=>unlocked&&s.original?.[j]===true);
+        const stamps=valid(s.stamps,6)?s.stamps:Array(6).fill(false);
+        return {shells,friends,buddy,evolved,original,stamps};
+      }
+    } catch { /* A damaged record should not disable future saves. */ }
     return empty();
   }
   let progress=read();
@@ -147,7 +190,12 @@
   const count=arr=>arr.filter(Boolean).length;
   const lit=()=>progress.shells.every(Boolean);
   const crown=()=>lit()&&progress.friends.every(Boolean);
+  const complete=()=>progress.evolved.every(Boolean);
   const visitor=()=>index*2+Number(night());
+  const grown=id=>progress.evolved[id]&&!progress.original[id];
+  const ready=id=>progress.friends[id]&&progress.shells[habitat(id)]&&!progress.evolved[id];
+  const displayName=id=>(grown(id)?forms:friends)[id][0];
+  const drawFriend=(canvas,id)=>art.creature(canvas,id,false,grown(id));
   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
   const newButton=(name,html)=>{
     const b=document.createElement("button");
@@ -166,17 +214,6 @@
   dock.prepend(badge);
   dock.setAttribute("aria-label","Field notes, questions and messages");
   dock.querySelector(".chat-badge")?.remove();
-  const hero=document.querySelector("header#top");
-  let island;
-  if(hero){
-    island=newButton("field-island",'<canvas width="114" height="52" aria-hidden="true"></canvas><span>Field notes <b>↗</b></span>');
-    bindOpener(island);
-    hero.append(island);
-    const projects=document.querySelector("#open-source .section-title");
-    const link=newButton("field-link","Explore field notes →");
-    bindOpener(link);
-    projects.after(link);
-  }
   document.querySelector("#panel")?.addEventListener("click",e=>{
     const btn=e.target.closest("[data-field-case]");
     if(btn)openBook(btn,Number(btn.dataset.fieldCase));
@@ -191,15 +228,12 @@
   }
   function paintOutside(){
     const b=progress.buddy, canvas=badge.querySelector("canvas");
-    canvas.width=b<0?40:28;canvas.height=b<0?36:28;
-    if(b<0)art.dot(canvas,night(),false,null,crown());else art.creature(canvas,b);
-    badge.setAttribute("aria-label","Explore field notes with "+(b<0?"Dot":friends[b][0]));
-    if(island){
-      const resident=document.createElement("canvas");
-      resident.width=resident.height=28;
-      art.creature(resident,b===-1?Number(night()):b);
-      art.islet(island.querySelector("canvas"),night(),resident,crown());
-    }
+    if(b<0){
+      canvas.width=40;canvas.height=36;
+      art.dot(canvas,night(),false,null,crown());
+    }else drawFriend(canvas,b);
+    badge.setAttribute("aria-label","Explore field notes with "+(b<0?"Dot":displayName(b)));
+    window.dispatchEvent(new Event("portfolio:progress"));
     if(saved){
       saved.hidden=!progress.shells[localCase];
       if(!saved.hidden){
@@ -228,9 +262,9 @@
   // Animate a short scene on entry or a change of light, then leave it still.
   function landscape(animate=false){
     cancelAnimationFrame(frameId);
-    if(!book.open)return;
+    if(!book.open||view==="evolution")return;
     const small=water.clientWidth<520, n=night(), winter=index===2&&cases.checks[3];
-    const sketch=t=>art.harbour(water,n,winter,lit(),small,t);
+    const sketch=t=>art.harbour(water,n,winter,lit(),small,t,complete());
     previousWidth=small;
     if(!animate||reduce.matches){sketch(frameTime);return;}
     const start=performance.now();
@@ -289,37 +323,89 @@
     link.target=index===2?"_blank":"_self";link.rel="noopener";
     $(".count").textContent=count(got)+"/3";
     $(".count").setAttribute("aria-label",count(got)+" of 3 shells collected");
+    const target=[selected,visitor(),index*2,index*2+1].find(j=>habitat(j)===index&&ready(j));
+    const path=$(".shell-path");
+    path.hidden=target===undefined;
+    if(!path.hidden){
+      path.textContent="✦ "+shellNames[index]+" shell ready · Evolve "+friends[target][0]+" →";
+      path.onclick=()=>meet(target);
+    }
     $(".tip span").textContent=view==="notes"?item.tip:"Look in each habitat twice. The moon and sun switch visitors.";
   }
 
+  function visit(id){
+    if(!progress.friends[id]&&night()!==Boolean(id%2))window.portfolioTheme.change(id%2?"dark":"light",false);
+    meet(id);
+  }
   const slots=friends.map((friend,j)=>{
     const b=newButton("species-slot",'<canvas width="28" height="28" aria-hidden="true"></canvas><strong></strong><small></small>');
+    b.style.setProperty("--accent",forms[j][2]);
     $(".species").append(b);
-    b.addEventListener("click",()=>{
-      index=Math.floor(j/2);
-      if(!progress.friends[j]&&night()!==Boolean(j%2)) window.portfolioTheme.flip();
-      meet(j);
-    });
+    b.onclick=()=>visit(j);
     return b;
   });
+  const pairs=friends.map(([name],j)=>{
+    const b=newButton("lineage",`
+      <span class="lineage-meta"><span>${j%2?"Night":"Day"} · ${shellNames[habitat(j)]} shell</span><span class="pair-status"></span></span>
+      <canvas aria-hidden="true" width="28" height="28"></canvas>
+      <span class="arrow" aria-hidden="true">→</span>
+      <canvas aria-hidden="true" width="28" height="28"></canvas>
+      <strong>${name}</strong><strong>${forms[j][0]}</strong>`);
+    b.style.setProperty("--accent",forms[j][2]);
+    b.onclick=()=>visit(j);
+    $(".lineages").append(b);
+    return b;
+  });
+  function paintGuide(){
+    $(".guide-tally").textContent=count(progress.evolved)+"/6 evolved";
+    pairs.forEach((el,j)=>{
+      const [first,second]=el.querySelectorAll("canvas");
+      art.creature(first,j);
+      art.creature(second,j,false,true);
+      const state=el.querySelector(".pair-status");
+      state.textContent=progress.evolved[j]?"✓ Evolved":ready(j)?"✦ Ready":progress.friends[j]?"Find shell":"Meet ↗";
+      state.classList.toggle("unlocked",progress.evolved[j]||ready(j));
+    });
+  }
   function paintFriends(){
     $(".dex span").textContent=count(progress.friends)+"/6";
-    $(".local-note").textContent=canSave?"Saved on this device":"Progress lasts for this page only";
-    $(".guide-list h2").textContent=crown()?"Dot earned the harbour crown!":count(progress.friends)===6?"All six friends found!":"Who lives here?";
-    $(".guide-list .story").textContent=crown()?"All three shells and all six friends are here. Pick a companion to join you.":count(progress.friends)===6?"Find three shells in Field notes to earn Dot’s crown.":"Each note has a day and a night visitor. Pick a silhouette to explore its habitat.";
-    slots.forEach((el,j)=>{
-      const known=progress.friends[j], on=progress.buddy===j;
-      el.classList.toggle("chosen",on);
-      el.querySelector("strong").textContent=known?friends[j][0]:title[Math.floor(j/2)];
-      el.querySelector("small").textContent=(on?"✓ Companion":(j%2?"Night":"Day")+" · 0"+(j+1));
-      art.creature(el.querySelector("canvas"),j,!known);
-    });
+    if(view==="evolution"){paintGuide();return;}
+    if(view==="list"){
+      $(".local-note").textContent=canSave?"Saved on this device":"Progress lasts for this page only";
+      $(".show-guide span").textContent=count(progress.evolved)+"/6";
+      $(".guide-list h2").textContent=complete()?"All six friends evolved!":crown()?"Dot earned the harbour crown!":count(progress.friends)===6?"All six friends found!":"Who lives here?";
+      $(".guide-list .story").textContent=complete()?"Look above the mountains for a rainbow by day and a crown of six stars by night.":progress.friends.some((_,j)=>ready(j))?"Choose a friend marked ✦ Ready to evolve it. You can switch forms anytime.":"Each note has a day and a night visitor. Befriend them, then earn their shell to unlock a new form.";
+      slots.forEach((el,j)=>{
+        const known=progress.friends[j], on=progress.buddy===j;
+        el.classList.toggle("chosen",on);
+        el.classList.toggle("known",known);
+        el.classList.toggle("ready",ready(j));
+        el.querySelector("strong").textContent=known?displayName(j):title[habitat(j)];
+        el.querySelector("small").textContent=ready(j)?"✦ Ready":on?"✓ Companion":progress.evolved[j]?"✓ Evolved":(j%2?"Night":"Day")+" · 0"+(j+1);
+        art.creature(el.querySelector("canvas"),j,!known,grown(j));
+      });
+    }
+    if(view!=="meet")return;
     const [name,kind,story,offer]=friends[selected], known=progress.friends[selected];
+    const [next,nextStory,accent]=forms[selected], evolved=progress.evolved[selected];
+    const place=habitat(selected), shell=shellNames[place]+" shell";
+    $(".encounter").style.setProperty("--accent",accent);
+    $(".portrait").classList.toggle("grown",grown(selected));
     $(".profile .type").textContent="No. 0"+(selected+1)+" · "+kind+" · "+(selected%2?"Night":"Day");
-    $(".profile h2").textContent=known?name:"You found "+name+"!";
-    $(".profile .story").textContent=story;
+    $(".profile h2").textContent=known?displayName(selected):"You found "+name+"!";
+    $(".profile .story").textContent=grown(selected)?nextStory:story;
     $(".befriend").textContent=!known?offer:progress.buddy===selected?"Travel with Dot":"Bring along";
-    art.creature($(".portrait canvas"),selected);
+    $(".secondary").textContent=fromGuide?"Back to guide":"View friends";
+    $(".growth").hidden=!known;
+    if(known){
+      const icon=$(".growth canvas").getContext("2d");
+      icon.clearRect(0,0,15,13);icon.drawImage(shells[place],0,0);
+      $(".growth").classList.toggle("ready",ready(selected));
+      $(".growth span").textContent=evolved?(grown(selected)?"Evolved form":"Original form"):ready(selected)?shell+" ready":"Needs a "+shell;
+      $(".evolve").textContent=evolved?"Use "+(grown(selected)?name:next):ready(selected)?"Evolve into "+next:"Visit "+title[place]+" →";
+    }
+    drawFriend($(".portrait canvas"),selected);
+    window.dispatchEvent(new CustomEvent("portfolio:encounter",{detail:selected}));
   }
   function paint(animate=false){
     const n=night(), notes=view==="notes", buddy=progress.buddy;
@@ -329,6 +415,8 @@
     $(".read-notes").setAttribute("aria-pressed",String(notes));
     $(".dex").setAttribute("aria-pressed",String(!notes));
     $(".cases").hidden=!notes;$(".friends").hidden=notes;
+    $(".panorama").hidden=view==="evolution";
+    $(".evolution-guide").hidden=view!=="evolution";
     $(".guide-list").hidden=view!=="list";$(".encounter").hidden=view!=="meet";
     $(".tip").hidden=!hint;
     $(".dot").setAttribute("aria-expanded",String(hint));
@@ -336,11 +424,12 @@
     $(".dot-mark").textContent=hint?"×":progress.shells[index]?"✓":"?";
     $(".sidekick").hidden=buddy===-1||hint;
     if(buddy>=0){
-      $(".sidekick").setAttribute("aria-label","Visit "+friends[buddy][0]);
-      art.creature($(".sidekick canvas"),buddy);
+      $(".sidekick").setAttribute("aria-label","Visit "+displayName(buddy));
+      drawFriend($(".sidekick canvas"),buddy);
     }
     $(".scout").hidden=hint;
-    water.setAttribute("aria-label",n?"Moonlit harbour with northern lights and glowing water":"Sunny Vancouver harbour with a sailboat and seaplane");
+    const sky=complete()?(n?", with six stars forming a crown":", with a rainbow over the mountains"):"";
+    water.setAttribute("aria-label",(n?"Moonlit harbour with northern lights and glowing water":"Sunny Vancouver harbour with a sailboat and seaplane")+sky);
     art.shells(shells,progress.shells,n);
     art.dot(dot,n,hint,progress.shells[index]?shells[index]:null,crown());
     art.hatch($(".tide-egg canvas"),count(progress.shells),n);
@@ -348,12 +437,19 @@
     paintCase();paintFriends();drawSearch();landscape(animate);
   }
   function switchTo(next){
+    $(".portrait").classList.remove("bloom");
     clearHint();view=next;paint();book.scrollTop=0;
   }
+  function keepVisible(el){
+    if(!el.hidden&&el.getBoundingClientRect().bottom>book.getBoundingClientRect().bottom){
+      el.scrollIntoView({block:"nearest"});
+    }
+  }
   function meet(id){
-    selected=id;switchTo("meet");hop($(".portrait canvas"));
-    $(".befriend").focus({preventScroll:true});
-    if($(".befriend").getBoundingClientRect().bottom>book.getBoundingClientRect().bottom)$(".befriend").scrollIntoView({block:"nearest"});
+    index=habitat(id);selected=id;fromGuide=view==="evolution";
+    switchTo("meet");hop($(".portrait canvas"));
+    $(ready(id)?".evolve":".befriend").focus({preventScroll:true});
+    keepVisible($(".befriend"));
   }
   function openBook(from,id){
     if(book.open)return;
@@ -374,6 +470,7 @@
     clearHint();paint(id===2);
     if(earned){
       hop(dot);hop($(".tide-egg canvas"));
+      keepVisible($(".shell-path"));
       say(crown()?"Harbour crown earned!":lit()?"Tillo hatched! Lighthouse lit.":"+ "+shellNames[id]+" shell");
     }
   });
@@ -385,12 +482,39 @@
   });
   $(".read-notes").onclick=()=>switchTo("notes");
   $(".dex").onclick=()=>switchTo("list");
+  $(".show-guide").onclick=()=>{switchTo("evolution");$(".guide-back").focus({preventScroll:true})};
+  $(".guide-back").onclick=()=>{switchTo("list");$(".show-guide").focus()};
   $(".scout").onclick=()=>meet(visitor());
   $(".sidekick").onclick=()=>meet(progress.buddy);
-  $(".secondary").onclick=()=>{switchTo("list");slots[selected].focus({preventScroll:true})};
+  $(".secondary").onclick=()=>{
+    switchTo(fromGuide?"evolution":"list");
+    (fromGuide?pairs:slots)[selected].focus();
+  };
+  $(".evolve").onclick=()=>{
+    if(view!=="meet"||!progress.friends[selected])return;
+    index=habitat(selected);
+    if(!progress.shells[index]){
+      switchTo("notes");actions[0].focus();
+      return;
+    }
+    const first=ready(selected);
+    if(first)progress.evolved[selected]=true;
+    else progress.original[selected]=!progress.original[selected];
+    save();clearHint();paint();
+    const portrait=$(".portrait");
+    portrait.classList.remove("bloom");
+    $(".portrait canvas").classList.remove("hop");
+    if(first&&!reduce.matches){
+      void portrait.offsetWidth;
+      portrait.classList.add("bloom");
+    }
+    const bonus=first&&complete()?(night()?" · Star crown unlocked!":" · Rainbow unlocked!"):"";
+    say((first?friends[selected][0]+" evolved into "+displayName(selected)+"!":"Switched to "+displayName(selected))+bonus);
+  };
   $(".befriend").onclick=()=>{
     if(!progress.friends[selected]){
       progress.friends[selected]=true;save();paint();hop($(".portrait canvas"));
+      keepVisible($(".befriend"));
       say(crown()?"Harbour crown earned!":friends[selected][0]+" joined your guide!");
       return;
     }
@@ -398,7 +522,7 @@
     save();switchTo("notes");
     const b=progress.buddy===-1?$(".dot"):$(".sidekick");
     b.focus({preventScroll:true});hop(b.querySelector("canvas"));
-    say((progress.buddy===-1?"Dot":friends[selected][0])+" is with you!");
+    say((progress.buddy===-1?"Dot":displayName(selected))+" is with you!");
   };
   $(".tide-egg").onclick=()=>{
     hop($(".tide-egg canvas"));
@@ -422,6 +546,13 @@
     if(!canSave)return;
     progress=read();paintOutside();if(book.open)paint();
   });
+  window.addEventListener("portfolio:art",()=>{
+    paintOutside();
+    if(book.open){
+      paintFriends();
+      if(progress.buddy>=0)drawFriend($(".sidekick canvas"),progress.buddy);
+    }
+  });
   book.addEventListener("cancel",e=>{
     if(!$(".confirm-erase").hidden){e.preventDefault();$(".erase-no").click();}
     else if(hint){e.preventDefault();clearHint();paint();$(".dot").focus();}
@@ -442,12 +573,33 @@
     if(book.open && (water.clientWidth<520)!==previousWidth)landscape();
   }).observe(water);
   function direct(){
-    const m=location.hash.match(/^#field-notes(?:\/(day|night))?$/);
+    const m=location.hash.match(/^#field-notes(?:\/(day|night|evolution|list))?$/);
     if(!m)return;
-    if(m[1])window.portfolioTheme.change(m[1]==="day"?"light":"dark",false);
+    if(["day","night"].includes(m[1]))window.portfolioTheme.change(m[1]==="day"?"light":"dark",false);
     openBook(badge,localCase);
+    if(["list","evolution"].includes(m[1]))switchTo(m[1]);
     try { history.replaceState(null,"",location.pathname+location.search); } catch {}
   }
+  // The trail, project pages and guide share one notebook and one set of portraits.
+  window.harbourGuide={
+    state:()=>({...structuredClone(progress),canSave,night:night(),names:friends.map((_,id)=>displayName(id))}),
+    draw:drawFriend,
+    stamp(id){
+      if(!Number.isInteger(id)||id<0||id>=friends.length||progress.stamps[id])return;
+      progress.stamps[id]=true;save();
+    },
+    open(from,mode){
+      if(book.open)return;
+      const id=Number(mode);
+      openBook(from,Number.isInteger(id)&&id>=0&&id<3?id:undefined);
+      if(["evolution","list"].includes(mode))switchTo(mode);
+    },
+    meet(from,id){
+      if(book.open||!friends[id])return;
+      openBook(from,habitat(id));
+      visit(id);
+    }
+  };
   paintOutside();direct();
   window.addEventListener("hashchange",direct);
 })();

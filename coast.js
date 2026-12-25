@@ -2,7 +2,7 @@
 window.portfolioArt = (() => {
  "use strict";
  const px=(ctx,x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
- function harbour(water, n, snow, lit, small, time=0){
+ function harbour(water, n, snow, lit, small, time=0, complete=false){
    const c=water.getContext('2d');
    const W=small?198:308, H=small?87:84, Y=52, L=Math.round(W*.17);
    if(water.width!==W || water.height!==H){water.width=W;water.height=H;}
@@ -45,6 +45,28 @@ window.portfolioArt = (() => {
    }
    const sunX=Math.round(W*.32);disk(sunX,16,10,pick('#fff1be','#4e5c84'));disk(sunX,16,8,pick('#ffe19a','#fff2c1'));if(n){disk(sunX,16,9,'#fff5bb');disk(sunX+4,12,8,'#213965')}
    if(n){for(let i=0;i<88;i++){let x=rand(3,W-3),y=rand(1,33);if(Math.abs(x-sunX)>11)r(x,y,1,1,rand(1,3)===1?'#ffedb1':'#93b1da')}}
+   // Six colours by day and a six-star crown by night, behind the mountain ridge.
+   if(complete){
+     const mid=Math.round(W*.746);
+     if(n){
+       const stars=[[-34,8],[-18,14],[-4,4],[9,14],[31,7],[0,21]];
+       for(const [a,b] of [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0]]){
+         line(mid+stars[a][0],stars[a][1],mid+stars[b][0],stars[b][1],'#ffefb090');
+       }
+       stars.forEach(([x,y],i)=>{
+         const size=2+Number(Math.cos(time*3+i)>.65);
+         disk(mid+x,y,size,'#ffdb552c');r(mid+x-size+1,y,2*size-1,1,'#ffda72');
+         r(mid+x,y-size,1,size*2+1,'#ffda72');disk(mid+x,y,1,'#fffbd1');
+       });
+     }else{
+       const colours=['#ff9091','#ffbd7b','#fff098','#87e3ad','#7bcafd','#b69aea'];
+       const radius=small?35:46;
+       for(let x=-radius;x<=radius;x++){
+         const y=4+Math.round(32*(x/radius)**2);
+         colours.forEach((color,i)=>r(mid+x,y+i*2,1,2,color));
+       }
+     }
+   }
    function cloud(x,y,s){
      let a=pick('#fffdf0','#55638c'),b=pick('#e8f5ed','#3e5078');
      r(x,y,28*s,2,b);r(x+4*s,y-2,21*s,2,a);r(x+8*s,y-4,13*s,3,a);r(x+11*s,y-6,6*s,3,a);r(x+23*s,y-1,9*s,1,a);r(x-4*s,y,10*s,1,a)
@@ -179,7 +201,22 @@ window.portfolioArt = (() => {
    })
  }
 
- // Half-sprites mirrored along the spine. K is the outline, I is the eye.
+ // Each pair is indexed by the same field number, with the original form first.
+ const atlas=new Image();
+ const atlasURL=new URL('harbour-friends.webp',document.currentScript.src);
+ const frames=[
+   [56,65,230,250], [337,25,371,305],
+   [739,82,295,213], [1054,32,384,304],
+   [55,422,216,203], [335,368,378,288],
+   [757,422,225,218], [1051,361,356,322],
+   [41,771,220,208], [327,707,365,306],
+   [754,762,204,217], [1016,702,426,347]
+ ];
+ atlas.decoding='async';
+ atlas.fetchPriority='low';
+ atlas.onload=()=>window.dispatchEvent(new Event('portfolio:art'));
+
+ // Keep the small hand-drawn sprites available while the atlas loads or is offline.
  const creatures = [
    {colors:['#205442','#429850','#93d55c','#f3ffbd'], pixels:[
     '..KK..........','..KCK.........','..KDLKK.......','..KDLCLK.....K','..KCLLCKK..KKL','...KCCCLKKKCLL','...KKCCKLLLDDD','....KKCLLLLDDD','.....KCLLLLLLL','....KCLLLDDDDD','....KLLLDDDDDD','...KCLDWIIDDDD','...KCLDIIIDDDD','...KCLDIIIDDDD','...KCLPPDDDDDI','....KLDDDDDIDD','....KCCDDDDIIK','.....KCCLLLLLC','......KCLLLLDD','.....KCCKLLDDD','....KCLLKCLDDD','.....KKKCCLDDD','.......KCCCLLL','......KCLLKKKK','......KKKK....']},
@@ -194,8 +231,24 @@ window.portfolioArt = (() => {
    {colors:['#2b2b4d','#585584','#6294b0','#ffd374'],pixels:[
     '...KK.........','...KLKK.......','...KLLCKK.....','...KCLLLCKKKKK','...KCCCLLDCCCL','...KCLCCCLLCWD','...KLLCCCLLCLD','..KCLLDDCCLLCL','..KCLDDDDCCLLC','..KCLDDWIIDCLL','..KCCDDIIIDCCC','..KCCDDIIIDCLD','...KCCDDDDDCLD','...KCCCLLLLCKD','...KKCCCLLLLCK','..KCLKCCCCCCCL','..KCLLKCCLLLDD','..KCWLKCLDDDDD','..KCCLKCLLDWLD','...KCCKCLLDDDD','...KKKCCCLLLLD','......KKCCCCCC','.......KDDKKKK','.......KKK....']}
  ];
- function creature(canvas,id,silhouette=false){
+ function creature(canvas,id,silhouette=false,evolved=false){
    const ctx=canvas.getContext('2d'), rec=creatures[id];
+   if(!atlas.src)atlas.src=atlasURL.href;
+   if(atlas.complete&&atlas.naturalWidth){
+     const [x,y,w,h]=frames[id*2+Number(evolved)], size=320;
+     const scale=size/Math.max(w,h);
+     canvas.width=canvas.height=size;
+     ctx.imageSmoothingQuality='high';
+     ctx.drawImage(atlas,x,y,w,h,(size-w*scale)/2,(size-h*scale)/2,w*scale,h*scale);
+     if(silhouette){
+       ctx.globalCompositeOperation='source-in';
+       ctx.fillStyle=getComputedStyle(canvas).color;
+       ctx.fillRect(0,0,size,size);
+       ctx.globalCompositeOperation='source-over';
+     }
+     return;
+   }
+   canvas.width=canvas.height=28;
    const [K,C,L,D]=rec.colors, palette={K,C,L,D,W:'#fffefa',P:'#ff9086',I:'#251f39'};
    const y0=Math.round((28-rec.pixels.length)/2);
    ctx.clearRect(0,0,28,28);
@@ -206,45 +259,13 @@ window.portfolioArt = (() => {
        ctx.fillRect(x,y+y0,1,1);ctx.fillRect(27-x,y+y0,1,1);
      });
    });
+   if(evolved&&!silhouette){
+     for(const [x,y] of [[3,4],[24,3],[25,22]]){
+       px(ctx,x-1,y,3,1,'#fac14d');px(ctx,x,y-2,1,5,'#fac14d');px(ctx,x,y,1,1,'#ffffdb');
+     }
+   }
  }
 
- function islet(canvas, night, resident, crown){
-   const c=canvas.getContext('2d'),r=(x,y,w,h,col)=>px(c,x,y,w,h,col);
-   const pick=(a,b)=>night?b:a;
-   const ink=pick('#23535a','#203450'),mint=pick('#77c778','#397b83'),sand=pick('#ffd989','#8488ad');
-   c.clearRect(0,0,114,52);c.imageSmoothingEnabled=false;
-   function oval(x,y,w,h,v){
-     for(let i=-h;i<=h;i++){
-       const a=Math.round(w*Math.sqrt(1-i*i/(h*h)));r(x-a,y+i,2*a+1,1,v);
-     }
-   }
-   function star(x,y){r(x,y-2,1,5,'#f3bc4b');r(x-1,y,3,1,'#f3bc4b');r(x,y,1,1,'#fff6b5')}
-   const light=pick('#f9bb56','#ffefad');
-   oval(88,12,7,7,light);
-   if(night){
-     c.globalCompositeOperation='destination-out';oval(91,9,6,6,light);c.globalCompositeOperation='source-over';
-     for(let p of [[30,9],[12,24],[74,18],[99,6],[46,15]])star(...p);
-     for(let a=0;a<14;a++){c.globalAlpha=1-a/14;r(44+a,7-Math.floor(a/2),2,1,'#70e5ed')}c.globalAlpha=1;
-   }else{
-     for(let [x,y] of [[32,9],[85,18]]){r(x-9,y,19,2,'#aad5de');r(x-6,y-2,10,2,'#c1e3ea');r(x-3,y-4,5,2,'#c1e3ea')}
-     for(let [x,y] of [[13,16],[20,13],[69,6]]){r(x,y,2,1,ink);r(x+2,y+1,2,1,ink);r(x+4,y,2,1,ink)}
-   }
-   oval(56,43,47,6,pick('#b7e5ea','#224362'));oval(55,42,41,5,pick('#6bc8cc','#216a88'));
-   for(let x=0;x<103;x+=9)r(x,44+(x%7),4+x%5,1,pick('#83c4d1','#4293b2'));
-   oval(55,40,36,5,ink);oval(55,39,34,5,sand);
-   oval(53,36,34,5,ink);oval(53,35,33,5,mint);oval(52,34,29,4,pick('#afe17c','#5ca6a5'));
-   for(let [x,y,h] of [[23,34,11],[31,34,22],[40,34,13],[79,36,13],[89,38,16],[95,40,8]]){
-     r(x-1,y-5,3,7,ink);
-     for(let j=0;j<3;j++)for(let u=0;u<Math.floor(h*.44);u++){
-       const w=Math.floor(u*.56)+j;
-       r(x-w,y-h+u+j*Math.floor(h/4),w*2+1,1,ink);
-       r(x-w,y-h+u+j*Math.floor(h/4),w,1,pick('#328678','#467688'));
-     }
-   }
-   for(let i=0;i<9;i++){const x=(i*19)%66+23;const y=35+i%4;r(x,y-2,1,3,ink);r(x-1,y-3,3,2,i%2?light:pick('#ff9770','#6bf8eb'))}
-   c.drawImage(resident,43,10,28,28);
-   if(crown){star(42,20);star(73,25)}
- }
  // A shell warms the egg each time a new check is completed.
  function hatch(canvas, step, night){
    const ctx=canvas.getContext("2d");
@@ -279,5 +300,5 @@ window.portfolioArt = (() => {
      r(11,17,2,1,k);
    }
  }
- return {harbour,dot,shells,creature,islet,hatch};
+ return {harbour,dot,shells,creature,hatch};
 })();

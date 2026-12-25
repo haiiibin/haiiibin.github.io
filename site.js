@@ -1,5 +1,23 @@
 (() => {
   "use strict";
+  const professional = document.documentElement.classList.contains("professional");
+  const base = new URL("./",document.currentScript.src);
+
+  // Resolve shared links from the site root, including links created after page load.
+  window.portfolioLink = path => {
+    if(path.startsWith("#") && document.getElementById(path.slice(1))) return path;
+    const url = new URL(path, base);
+    if(url.origin === base.origin && professional){
+      if(url.pathname === base.pathname || url.pathname === base.pathname+"index.html"){
+        url.pathname = base.pathname+"professional/";
+      }else{
+        url.pathname = url.pathname.replace(/index[.]html$/, "");
+        url.searchParams.set("view","professional");
+      }
+    }
+    return url.href;
+  };
+
   // Navigation
   const nav = document.querySelector(".topbar");
   const menu = nav.querySelector(".menu-btn");
@@ -16,6 +34,34 @@
     }
   });
   nav.addEventListener("focusout", e => { if(!nav.contains(e.relatedTarget)) closeMenu(); });
+
+  if(professional && document.querySelector(".reading")){
+    const switcher = document.createElement("a");
+    switcher.className = "island-link";
+    nav.querySelector("#themeBtn").before(switcher);
+    const islandArticle = () => {
+      const url = new URL(location.href);
+      url.searchParams.delete("view");
+      switcher.href = url;
+    };
+    islandArticle();
+    window.addEventListener("hashchange", islandArticle);
+    switcher.replaceChildren(nav.querySelector(".mark canvas"),"Harbour Island");
+    const brand = nav.querySelector(".brand");
+    brand.textContent = "AY";
+    brand.setAttribute("aria-label","Allen Yu, back to portfolio");
+    nav.querySelector('.navlinks a[href$="#career"]').textContent = "Experience";
+    document.querySelectorAll('a[href*="index.html"]:not(.island-link)').forEach(link => {
+      link.href = window.portfolioLink(link.href);
+    });
+  }
+
+  const guide = nav.querySelector(".island-link canvas");
+  if(guide){
+    const draw = () => window.portfolioArt?.dot(guide,document.documentElement.dataset.theme==="dark");
+    window.addEventListener("portfolio:theme", draw);
+    window.addEventListener("DOMContentLoaded", draw, {once:true});
+  }
 
   // ---- Theme toggle: warm light <-> dark (saved only when the user chooses) ----
   (function themeToggle(){
