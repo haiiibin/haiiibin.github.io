@@ -54,7 +54,7 @@ button {touch-action:manipulation}
 [data-theme=dark] .hero-copy {color:#fff5d4}
 #top .title {margin:0;width:100%;color:inherit;background:none;-webkit-text-fill-color:initial;line-height:1}
 #top .title svg {width:min(100%,410px);display:block}
-#top .eyebrow {color:inherit;font:700 clamp(12px,1.04vw,14px)/1.6 var(--game-font);letter-spacing:.045em;margin:0 0 18px;min-height:1.6em;text-transform:uppercase}
+#top .eyebrow {color:inherit;font:700 clamp(12px,1.04vw,14px)/1.6 var(--game-font);letter-spacing:.045em;margin:0 0 18px;min-height:1.6em;text-transform:uppercase;text-wrap:wrap}
 #top .subtitle {font-size:clamp(16px,1.4vw,20px);line-height:1.52;font-weight:520;max-width:min(31ch,calc(38vw - max(var(--gutter),(100vw - 1136px)/2)));letter-spacing:-.012em;margin:17px 0 24px;color:inherit;text-wrap:balance}
 .hero-actions {display:flex;gap:13px;flex-wrap:wrap;align-items:center}
 .hero-actions > :is(a,button),.next-port,.write-letter,.save-post {
@@ -270,7 +270,7 @@ html:not(.island-ready) .career li {padding:15px 0}
 @media(max-width:1100px) {
   :root {--gutter:4.5vw}
   .hero-copy {width:39%}
-  #top .eyebrow {font-size:12px;max-width:29ch;letter-spacing:.07em}
+  #top .eyebrow {font-size:12px;max-width:35ch;letter-spacing:.07em}
   .hero-actions {gap:9px}
   .hero-actions > :is(a,button) {font-size:14px;padding-inline:14px}
   .tb-in {gap:17px}
