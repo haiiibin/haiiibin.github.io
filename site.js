@@ -27,46 +27,65 @@
       btn.setAttribute("aria-label", t === "dark" ? "Switch to warm light theme" : "Switch to dark theme");
     };
     paint(root.getAttribute("data-theme") || "light");
-    btn.addEventListener("click", () => {
-      const t = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    function change(t,save=true){
       root.setAttribute("data-theme", t);
       paint(t);
-      try { localStorage.setItem("theme", t); } catch(e){}
+      if(save) try { localStorage.setItem("theme", t); } catch(e){}
       if(window.__particlesRecolor) window.__particlesRecolor();
+      window.dispatchEvent(new Event("portfolio:theme"));
+    }
+    const flip = () => change(root.dataset.theme === "dark" ? "light" : "dark");
+    btn.addEventListener("click", flip);
+    window.portfolioTheme = { change, flip };
+    window.addEventListener("storage", event => {
+      if(event.key === "theme" && ["dark","light"].includes(event.newValue)) change(event.newValue,false);
     });
   })();
 
+  // Both article controls and the field notebook use the same numbers and switches.
+  const checks = [false,false,false,false];
+  const fmt = new Intl.NumberFormat("en-US");
+  const money = new Intl.NumberFormat("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});
+  function results(){
+    const [eliminate, dedup, trim, winter] = checks;
+    const revenue = 101957 + 19417 + 154726 - (eliminate ? 5480 : 0);
+    const annual = winter ? 2112500 : 1728000;
+    return {
+      revenue:fmt.format(revenue), billions:(revenue/1000).toFixed(2),
+      all:money.format((352374 - (dedup ? 30500 : 0))/100),
+      east:money.format((35490 + (trim ? 6630 : 0))/100),
+      annual:fmt.format(annual), extra:fmt.format(annual-1728000),
+      earned:[eliminate,dedup && trim,winter]
+    };
+  }
   const toggle = document.querySelector("#include-eliminations");
-  if (toggle) {
-    const fmt = new Intl.NumberFormat("en-US");
-    const total = [101957,19417,154726].reduce((a,b)=>a+b,0);
-    toggle.hidden = false;
-    function render(include) {
-      toggle.setAttribute("aria-pressed", String(include));
-      toggle.firstElementChild.textContent = include ? "✓ Eliminations included" : "Apply eliminations";
-      document.querySelector("#calc-label").textContent = include ? "Reported Optum revenue" : "Before eliminations";
-      document.querySelector("#calc-total").textContent = fmt.format(total - (include ? 5480 : 0));
-      document.querySelector("#check-result").textContent = include ? "The subtotal now matches the 10-K." : "The sum exceeds the reported subtotal by $5,480 million.";
-    }
-    toggle.addEventListener("click",()=>render(toggle.getAttribute("aria-pressed")!=="true"));
-    render(false);
-  }
   const demo = document.querySelector("#sales-demo");
-  if (demo) {
-    const buttons = [...demo.querySelectorAll("button")];
-    const amount = cents => (cents / 100).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});
-    for (const button of buttons) {
-      button.hidden = false;
-      button.addEventListener("click",()=>{
-        button.setAttribute("aria-pressed",String(button.getAttribute("aria-pressed")!=="true"));
-        const [dedup,trim] = buttons.map(b=>b.getAttribute("aria-pressed")==="true");
-        const all = amount(352374 - (dedup ? 30500 : 0));
-        const east = amount(35490 + (trim ? 6630 : 0));
-        demo.querySelector("#sales-total").textContent = all;
-        demo.querySelector("#east-total").textContent = east;
-        demo.querySelector("#sales-result").textContent = (dedup ? 20 : 21) + " rows · Total " + all + " · East " + east;
-      });
+  const inputs = [toggle,...document.querySelectorAll("#sales-demo button")];
+  function render(){
+    const data = results();
+    inputs.forEach((el,i)=>{ if(el) el.setAttribute("aria-pressed",String(checks[i])); });
+    if(toggle){
+      toggle.firstElementChild.textContent = checks[0] ? "✓ Eliminations included" : "Apply eliminations";
+      document.querySelector("#calc-label").textContent = checks[0] ? "Reported Optum revenue" : "Before eliminations";
+      document.querySelector("#calc-total").textContent = data.revenue;
+      document.querySelector("#check-result").textContent = checks[0] ? "The subtotal now matches the 10-K." : "The sum exceeds the reported subtotal by $5,480 million.";
+    }
+    if(demo){
+      demo.querySelector("#sales-total").textContent = data.all;
+      demo.querySelector("#east-total").textContent = data.east;
+      demo.querySelector("#sales-result").textContent = (checks[1] ? 20 : 21) + " rows · Total " + data.all + " · East " + data.east;
     }
   }
-
+  function flip(i){
+    checks[i] = !checks[i];
+    render();
+    window.dispatchEvent(new CustomEvent("portfolio:check",{detail:i}));
+  }
+  inputs.forEach((el,i)=>{
+    if(!el)return;
+    el.hidden=false;
+    el.addEventListener("click",()=>flip(i));
+  });
+  window.portfolioCases = {checks, results, flip, reset(){checks.fill(false); render();}};
+  render();
 })();

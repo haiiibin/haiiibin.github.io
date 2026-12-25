@@ -66,8 +66,11 @@ document.documentElement.classList.add("js");
 </script>
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="chat.css">
+<link rel="stylesheet" href="field-notes.css">
 <script defer src="site.js"></script>
 <script defer src="chat.js"></script>
+<script defer src="coast.js"></script>
+<script defer src="field-notes.js"></script>
 </head>
 <body>
 <nav class="topbar" aria-label="Main">
@@ -215,7 +218,7 @@ document.documentElement.classList.add("js");
           <article class="proj" id="school_bus_optimization" data-topic="optimization" data-date="Oct to Dec 2024">
             <h3><b>School bus route optimization</b><small>2,000 students · 29 buses</small></h3>
             <div class="proj-body">
-              <p>In a school closure scenario, a mixed-integer model reassigned 2,000 students while respecting school capacity, grade balance and travel limits. Winter route restrictions raised the estimated annual cost from $1,728,000 to $2,112,500.</p>
+              <p>In a school closure scenario, a mixed-integer model reassigned 2,000 students while respecting school capacity, grade balance and travel limits. Limiting how many students could walk to school in winter raised the estimated annual cost from $1,728,000 to $2,112,500.</p>
               <a href="https://github.com/haiiibin/school-bus-route-optimization" target="_blank" rel="noopener">View on GitHub ↗</a>
             </div>
           </article>
@@ -346,6 +349,9 @@ document.documentElement.classList.add("js");
       '<div class="p-name" id="panelTitle">'+esc(projectName(project))+'</div>' +
       '<div class="p-date">'+esc(project.dataset.date)+'</div>';
     panel.append(project.querySelector(".proj-body").cloneNode(true));
+    if(id === "school_bus_optimization" && document.querySelector("#field-notes")){
+      panel.insertAdjacentHTML("beforeend", '<button type="button" class="field-link" data-field-case="2" aria-haspopup="dialog">Compare winter costs in Field notes →</button>');
+    }
     const links = related.map(p =>
       '<li tabindex="0" role="button" data-goto="'+p.id+'"><span class="d"></span>'+esc(projectName(p))+'</li>'
     ).join("");
@@ -372,11 +378,11 @@ document.documentElement.classList.add("js");
     panel.setAttribute("aria-hidden", "true");
     lastTrigger = null;
   }
-  window.addEventListener("keydown", e => { if(e.key === "Escape") closePanel(); });
-  document.addEventListener("pointerdown", e => { if(!panel.contains(e.target)) closePanel(); });
+  window.addEventListener("keydown", e => { if(e.key === "Escape" && !document.querySelector("dialog[open]")) closePanel(); });
+  document.addEventListener("pointerdown", e => { if(!panel.contains(e.target) && !document.querySelector("dialog[open]")) closePanel(); });
   // Focus trap: keep Tab within the open panel
   panel.addEventListener("keydown", e => {
-    if(e.key !== "Tab" || !panel.classList.contains("open")) return;
+    if(e.key !== "Tab" || !panel.classList.contains("open") || document.querySelector("dialog[open]")) return;
     const f = panel.querySelectorAll('button, a[href], [tabindex="0"]');
     if(!f.length) return;
     const first = f[0], last = f[f.length - 1];
