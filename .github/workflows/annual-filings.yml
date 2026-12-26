@@ -39,3 +39,39 @@ jobs:
             args+=(--full --rebuild)
           fi
           python3 -B .github/scripts/filings_cloud.py "${args[@]}"
+
+  monitor:
+    needs: refresh
+    if: always() && github.repository == 'haiiibin/haiiibin.github.io' && github.ref == 'refs/heads/main'
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Report the refresh result to Healthchecks
+        shell: bash
+        env:
+          CHECK_ID: ${{ secrets.FILINGS_HEALTHCHECK_ID }}
+          RESULT: ${{ needs.refresh.result }}
+        run: |
+          if [[ -z "$CHECK_ID" ]]; then
+            echo "::warning::No FILINGS_HEALTHCHECK_ID configured. Email monitoring is disconnected."
+            exit 0
+          fi
+          if [[ ! "$CHECK_ID" =~ ^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$ ]]; then
+            echo "::error::Invalid Healthchecks check ID."
+            exit 1
+          fi
+          endpoint="https://hc-ping.com/$CHECK_ID"
+          if [[ "$RESULT" != success ]]; then
+            endpoint="$endpoint/fail"
+          fi
+          response=$(curl --silent --fail --proto '=https' --connect-timeout 5 --max-time 12 \
+            --retry 3 --retry-all-errors --retry-max-time 65 --write-out ':%{http_code}' "$endpoint") || {
+            echo "::error::Could not reach Healthchecks."
+            exit 1
+          }
+          if [[ "$response" != 'OK:200' ]]; then
+            echo "::error::Healthchecks did not acknowledge the result."
+            exit 1
+          fi
+          echo "Healthchecks acknowledged the refresh result ($RESULT)."
