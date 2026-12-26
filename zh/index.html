@@ -80,13 +80,14 @@ document.documentElement.classList.add("js");
 <link href="/site.css?v=lab1" rel="stylesheet"/>
 <link href="/chat.css" rel="stylesheet"/>
 <link href="/field-notes.css?v=lab1" rel="stylesheet"/>
-<link href="/world.css?v=lab1" rel="stylesheet"/>
+<link href="/world.css?v=observatory1" rel="stylesheet"/>
 <script defer="" src="site.js?v=lab1"></script>
-<script defer="" src="portfolio.js?v=skills"></script>
+<script defer="" src="portfolio.js?v=observatory1"></script>
 <script defer="" src="chat.js?v=atlas1"></script>
 <script defer="" src="coast.js"></script>
-<script defer="" src="field-notes.js?v=atlas1"></script>
+<script defer="" src="field-notes.js?v=observatory1"></script>
 <script defer="" src="world.js?v=lab1"></script>
+<script defer="" src="/skills.js?v=observatory1"></script>
 <link href="/discovery.css?v=lab1" rel="stylesheet"/>
 <script defer="" src="discovery.js?v=lab1"></script>
 <!-- languages -->
@@ -307,7 +308,7 @@ document.documentElement.classList.add("js");
 </div>
 </div>
 <div class="os-grid">
-<article class="os-card">
+<article class="os-card" id="profiler-mcp">
 <h3><a href="https://github.com/haiiibin/data-profiler-mcp">Data Profiler <span aria-hidden="true">↗</span></a></h3>
 <p>检查文件里的缺失值和重复行，比较两份数据，找出占用过多内存的列。</p>
 <p class="os-stack">Python · pandas · MCP · <a href="https://pypi.org/project/data-profiler-mcp/">PyPI</a></p>
@@ -317,15 +318,15 @@ document.documentElement.classList.add("js");
 <p>分析单只股票，或汇总多个加拿大账户的持仓。13 条指令可调用 12 个智能体进行分析，工具不执行交易。</p>
 <p class="os-stack">Claude Code · Python · MCP</p>
 </article>
-<article class="os-card">
+<article class="os-card" id="acb-mcp">
 <h3><a href="https://github.com/haiiibin/acb-tax-mcp">Canadian Cost Base Calculator <span aria-hidden="true">↗</span></a></h3>
 <p>从券商导出记录计算调整后成本基数和资本利得，标记可能触发加拿大表面亏损规则的交易，供人工复核。</p>
 <p class="os-stack">Python · Decimal · MCP · <a href="https://pypi.org/project/acb-tax-mcp/">PyPI</a></p>
 </article>
-<article class="os-card">
+<article class="os-card" id="vlog-pipeline">
 <h3><a href="https://github.com/haiiibin/vlog-pipeline">Vlog Pipeline <span aria-hidden="true">↗</span></a></h3>
 <p>从手机视频中挑选镜头，按需添加中文字幕，生成竖屏初稿。在本地网页中就能决定保留哪些片段。</p>
-<p class="os-stack">Python · FastAPI · ffmpeg</p>
+<p class="os-stack">Python · FastAPI · whisper.cpp · ffmpeg</p>
 </article>
 </div>
 <p class="contributions" id="contributions">我给 <a href="https://github.com/dgunning/edgartools/pull/2218">EdgarTools</a> 加了一个工具，用来核对各业务分部的收入与公司 10-K 年报总额。 <a href="writing/optum-revenue/">看看 Optum 的案例</a>。我还参与了 <a href="https://github.com/unit8co/darts/pull/3167">Darts</a>、<a href="https://github.com/coin-or/pulp/pull/936">PuLP</a> 和 <a href="https://github.com/Alex2Yang97/yahoo-finance-mcp/pull/17">yahoo-finance-mcp</a> 的开发，帮助用户用更短的时间序列训练模型、复现优化结果，以及查找不同股份类别的股票代码。</p>
@@ -373,51 +374,55 @@ document.documentElement.classList.add("js");
 </div>
 </div>
 </section>
-<section id="skills">
+<section aria-labelledby="skills-title" id="skills">
 <div class="region sky">
 <button class="wild play" data-resident="2" type="button"><canvas></canvas></button>
 <span>天文台</span>
 </div>
-<h2 class="section-title world-title">技能</h2>
+<h2 class="section-title world-title" id="skills-title">技能</h2>
 <div class="skills-grid">
-<div class="radar-col">
-<div aria-label="选择对比岗位" class="radar-chips" id="radarChips" role="group"></div>
-<svg aria-label="七项技能自评，满分五分" id="radar" role="group" viewBox="0 0 460 330"></svg>
-<div class="radar-legend">
-<span class="item"><span class="k"></span>技能自评</span>
-<span class="item" hidden="" id="roleLegend"><span class="k arch"></span><span id="roleLabel"></span></span>
-</div>
-<p aria-live="polite" class="radar-note" id="radarNote">选择岗位对比技能分布，或点选图上的节点查看分数。</p>
-<p class="skill-path" hidden=""><i data-icon="star"></i><a></a></p>
-</div>
 <div class="skill-party">
+<article>
+<button class="wild play" data-resident="2" type="button"><canvas aria-hidden="true"></canvas></button>
+<div>
+<span class="trait play"></span><span class="skill-xp" hidden="">✦ 1 XP</span>
+<h3>AI 与自动化</h3>
+<ul class="skill-terms" role="list"><li>AI 智能体</li><li>MCP</li><li>自动化</li></ul>
+<a class="skill-task" href="lab/#agents">5 个 AI 智能体，谁有投票权？ →</a>
+</div>
+</article>
 <article>
 <button class="wild play" data-resident="0" type="button"><canvas aria-hidden="true"></canvas></button>
 <div>
-<span class="trait play"></span>
+<span class="trait play"></span><span class="skill-xp" hidden="">✦ 1 XP</span>
 <h3>战略与财务</h3>
 <ul class="skill-terms" role="list"><li>市场研究</li><li>竞争分析</li><li>财务建模</li></ul>
-<a href="writing/optum-revenue/">追溯 Optum 的收入差额 →</a>
+<a class="skill-task" href="writing/optum-revenue/#reconcile">Optum 的收入为何相差 54.8 亿美元？ →</a>
 </div>
 </article>
 <article>
 <button class="wild play" data-resident="1" type="button"><canvas aria-hidden="true"></canvas></button>
 <div>
-<span class="trait play"></span>
+<span class="trait play"></span><span class="skill-xp" hidden="">✦ 1 XP</span>
 <h3>数据分析</h3>
-<ul class="skill-terms" role="list"><li>Python</li><li>SQL</li><li>Power BI</li><li>预测</li><li>优化</li></ul>
-<a href="how-i-work/#check-a-file">找出重复订单 →</a>
+<ul class="skill-terms" role="list"><li>Python</li><li>SQL</li><li>Power BI</li></ul>
+<a class="skill-task" href="how-i-work/#check-a-file">找出多算的 305 加元 →</a>
 </div>
 </article>
-<article>
-<button class="wild play" data-resident="2" type="button"><canvas aria-hidden="true"></canvas></button>
-<div>
-<span class="trait play"></span>
-<h3>人工智能</h3>
-<ul class="skill-terms" role="list"><li>AI 智能体</li><li>MCP</li><li>大模型工作流</li><li>自动化</li></ul>
-<a href="how-i-work/#challenge-an-idea">看看哪些智能体有投票权 →</a>
 </div>
-</article>
+<div class="radar-col" hidden="">
+<div class="radar-overview">
+<h3>技能雷达</h3>
+<button aria-controls="radarChips" aria-expanded="false" type="button">对比岗位</button>
+</div>
+<div aria-label="选择对比岗位" class="radar-chips" hidden="" id="radarChips" role="group"></div>
+<svg aria-describedby="radarNote" aria-label="按技能查看相关项目" id="radar" role="group" viewBox="0 0 460 304"></svg>
+<div class="radar-legend">
+<span class="item"><span class="k"></span>项目数</span>
+<span class="item" hidden="" id="roleLegend"><span class="k arch"></span><span id="roleLabel"></span></span>
+</div>
+<p aria-live="polite" class="radar-note" id="radarNote">点选技能，查看对应项目。</p>
+<div class="skill-projects"></div>
 </div>
 </div>
 </section>

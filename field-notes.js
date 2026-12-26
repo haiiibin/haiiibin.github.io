@@ -87,7 +87,7 @@
           <button type="button" class="erase">Clear progress</button>
         </div>
         <div class="confirm-erase" hidden>
-          <span>Clear stamps, shells, friends, evolutions, career badges and your companion on this device?</span>
+          <span>Clear stamps, shells, skill XP, friends, evolutions, career badges and your companion on this device?</span>
           <button type="button" class="erase-yes">Clear all</button>
           <button type="button" class="erase-no">Keep them</button>
         </div>
@@ -98,7 +98,7 @@
           <span class="type guide-tally"></span>
         </div>
         <h2>Evolution guide</h2>
-        <p class="story">Meet a friend, then earn its shell in Field notes. Day and night friends share a shell.</p>
+        <p class="story">Befriend a visitor, then earn its shell or 1 XP from Skills. Day and night friends share both.</p>
         <div class="lineages"></div>
       </div>
       <div class="encounter" hidden>
@@ -153,7 +153,7 @@
   let index=localCase, view="notes", selected=0, hint=false, timer, opener, fromGuide=false;
   let canSave=true, frameId, frameTime=0, previousWidth;
   const habitat=id=>Math.floor(id/2);
-  const empty=()=>({shells:[false,false,false],friends:Array(6).fill(false),buddy:-1,
+  const empty=()=>({skills:[false,false,false],shells:[false,false,false],friends:Array(6).fill(false),buddy:-1,
     lab:false,stamps:Array(6).fill(false),evolved:Array(6).fill(false),original:Array(6).fill(false)});
   function read(){
     let raw;
@@ -164,11 +164,12 @@
       // Existing notebooks have no form fields. Unlocking and wearing a form are independent.
       if(s&&valid(s.shells,3)&&valid(s.friends,6)){
         const {shells,friends}=s;
+        const skills=valid(s.skills,3)?s.skills:[false,false,false];
         const buddy=Number.isInteger(s.buddy)&&friends[s.buddy]?s.buddy:-1;
-        const evolved=friends.map((met,j)=>met&&shells[habitat(j)]&&s.evolved?.[j]===true);
+        const evolved=friends.map((met,j)=>met&&(shells[habitat(j)]||skills[habitat(j)])&&s.evolved?.[j]===true);
         const original=evolved.map((unlocked,j)=>unlocked&&s.original?.[j]===true);
         const stamps=valid(s.stamps,6)?s.stamps:Array(6).fill(false);
-        return {shells,friends,buddy,evolved,original,stamps,lab:s.lab===true};
+        return {skills,shells,friends,buddy,evolved,original,stamps,lab:s.lab===true};
       }
     } catch { /* A damaged record should not disable future saves. */ }
     return empty();
@@ -184,7 +185,7 @@
   const complete=()=>progress.evolved.every(Boolean);
   const visitor=()=>index*2+Number(night());
   const grown=id=>progress.evolved[id]&&!progress.original[id];
-  const ready=id=>progress.friends[id]&&progress.shells[habitat(id)]&&!progress.evolved[id];
+  const ready=id=>progress.friends[id]&&(progress.shells[habitat(id)]||progress.skills[habitat(id)])&&!progress.evolved[id];
   const displayName=id=>(grown(id)?forms:friends)[id][0];
   const drawFriend=(canvas,id)=>art.creature(canvas,id,false,grown(id));
   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
@@ -318,7 +319,8 @@
     const path=$(".shell-path");
     path.hidden=target===undefined;
     if(!path.hidden){
-      path.textContent="✦ "+shellNames[index]+" shell ready · Evolve "+friends[target][0]+" →";
+      const reward=got[index]?shellNames[index]+" shell ready · Evolve ":"1 XP · Evolve ";
+      path.textContent="✦ "+reward+friends[target][0]+" →";
       path.onclick=()=>meet(target);
     }
     $(".tip span").textContent=view==="notes"?item.tip:"Look in each habitat twice. The moon and sun switch visitors.";
@@ -354,7 +356,7 @@
       art.creature(first,j);
       art.creature(second,j,false,true);
       const state=el.querySelector(".pair-status");
-      state.textContent=progress.evolved[j]?"✓ Evolved":ready(j)?"✦ Ready":progress.friends[j]?"Find shell":"Meet ↗";
+      state.textContent=progress.evolved[j]?"✓ Evolved":ready(j)?"✦ Ready":progress.friends[j]?"Shell or XP":"Meet ↗";
       state.classList.toggle("unlocked",progress.evolved[j]||ready(j));
     });
   }
@@ -389,7 +391,7 @@
       $(".local-note").textContent=canSave?"Saved on this device":"Progress lasts for this page only";
       $(".show-guide span").textContent=count(progress.evolved)+"/6";
       $(".guide-list h2").textContent=complete()?"All six friends evolved!":crown()?"Dot earned the harbour crown!":count(progress.friends)===6?"All six friends found!":"Who lives here?";
-      $(".guide-list .story").textContent=complete()?"Look above the mountains for a rainbow by day and a crown of six stars by night.":progress.friends.some((_,j)=>ready(j))?"Choose a friend marked ✦ Ready to evolve it. You can switch forms anytime.":"Each note has a day and a night visitor. Befriend them, then earn their shell to unlock a new form.";
+      $(".guide-list .story").textContent=complete()?"Look above the mountains for a rainbow by day and a crown of six stars by night.":progress.friends.some((_,j)=>ready(j))?"Choose a friend marked ✦ Ready to evolve it. You can switch forms anytime.":"Befriend a visitor and earn its shell or 1 XP from Skills to unlock a new form.";
       slots.forEach((el,j)=>{
         const known=progress.friends[j], on=progress.buddy===j;
         el.classList.toggle("chosen",on);
@@ -417,7 +419,7 @@
       const icon=$(".growth canvas").getContext("2d");
       icon.clearRect(0,0,15,13);icon.drawImage(shells[place],0,0);
       $(".growth").classList.toggle("ready",ready(selected));
-      $(".growth span").textContent=evolved?(grown(selected)?"Evolved form":"Original form"):ready(selected)?shell+" ready":"Needs a "+shell;
+      $(".growth span").textContent=evolved?(grown(selected)?"Evolved form":"Original form"):ready(selected)?(progress.skills[place]?"✦ 1 XP":shell+" ready"):"Needs a "+shell+" or 1 XP";
       $(".evolve").textContent=evolved?"Use "+(grown(selected)?name:next):ready(selected)?"Evolve into "+next:"Visit "+title[place]+" →";
     }
     drawFriend($(".portrait canvas"),selected);
@@ -509,7 +511,7 @@
   $(".evolve").onclick=()=>{
     if(view!=="meet"||!progress.friends[selected])return;
     index=habitat(selected);
-    if(!progress.shells[index]){
+    if(!progress.shells[index]&&!progress.skills[index]){
       switchTo("notes");actions[0].focus();
       return;
     }
@@ -554,7 +556,7 @@
     paintOutside();switchTo("list");$(".dex").focus();
   };
   window.addEventListener("storage",e=>{
-    if(e.key!==key)return;
+    if(e.key!==key&&e.key!==null)return;
     progress=read();if(!e.newValue)cases.reset();paintOutside();
     if(book.open)paint();
   });
@@ -603,6 +605,13 @@
   window.harbourGuide={
     state:()=>({...structuredClone(progress),canSave,night:night(),names:friends.map((_,id)=>displayName(id))}),
     draw:drawFriend,
+    // One completion per habitat. Shells and career badges keep their own rules.
+    train(id){
+      if(!Number.isInteger(id)||id<0||id>=progress.skills.length||progress.skills[id])return false;
+      progress.skills[id]=true;
+      save();
+      return true;
+    },
     stamp(id){
       if(!Number.isInteger(id)||id<0||id>=friends.length||progress.stamps[id])return;
       progress.stamps[id]=true;save();

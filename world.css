@@ -198,17 +198,74 @@ button {touch-action:manipulation}
 .pm-chip {border-radius:8px;background:var(--mint);border:1px solid var(--hair);box-shadow:0 2px 0 var(--hair)}
 .pm-chip b {font-size:16px}
 .pm-chip small {font-size:14px}
-.skills-grid {margin-top:24px;align-items:center}
-.skill-party article {display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);padding:17px 0;border-top:1px solid var(--hair)}
+.skills-grid {margin-top:18px;align-items:center;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,4vw,50px)}
+.skill-party article {display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);padding:15px 0;border-top:1px solid var(--hair)}
 .skill-party article:first-child {padding-top:0;border-top:none}
 .skill-party article:last-child {padding-bottom:0}
-.skill-party .wild {position:relative;width:clamp(59px,6.4vw,84px);flex:none}
-.skill-party .trait {font:700 12px/1.5 var(--game-font);color:var(--exp-strong);text-transform:uppercase;letter-spacing:.05em}
-.skill-party h3 {font-size:18px;line-height:1.35;letter-spacing:-.018em;margin:4px 0}
-.skill-party .skill-terms {margin:0 0 6px}
-.skill-party a {font-size:14px;line-height:1.55;font-weight:650;color:var(--exp-strong);text-underline-offset:4px}
-@media(max-width:420px){.skill-party .wild {width:48px;margin-top:12px}.skill-party article {align-items:flex-start}}
-#radar {background:radial-gradient(closest-side,var(--mint),transparent)}
+.skill-party .wild {position:relative;width:clamp(58px,6vw,76px);flex:none}
+.skill-party .trait,.skill-xp {font:700 12px/1.5 var(--game-font);color:var(--exp-strong);text-transform:uppercase;letter-spacing:.05em}
+.skill-xp {white-space:nowrap;margin-left:10px}
+.skill-party h3 {font-size:18px;line-height:1.35;letter-spacing:-.018em;margin:2px 0}
+.skill-party .skill-terms {margin:0 0 5px}
+.skill-party a,.skill-projects a,#skill-challenge footer a {font-size:14px;line-height:1.5;font-weight:650;color:var(--exp-strong);text-underline-offset:4px;scroll-margin-block:100px}
+.skill-party a {display:inline-block}
+.radar-col {border-left:1px solid var(--hair);padding:4px 0 4px clamp(20px,3vw,40px)}
+.radar-overview {display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}
+.radar-overview h3 {margin:0;font-size:18px;letter-spacing:-.02em}
+.radar-overview button {line-height:1.4;font-family:inherit;font-size:14px;font-weight:650;background:none;border:none;cursor:pointer;color:var(--exp-strong);padding:10px 0 10px 6px}
+.radar-overview button::after {content:"＋";margin-left:6px}
+.radar-overview button[aria-expanded=true]::after {content:"−"}
+.radar-chips .tl-chip {font-size:13px;font-weight:650;min-height:34px}
+#radar {max-width:442px;margin:auto;background:radial-gradient(closest-side,var(--mint),transparent)}
+#radar .rdr-axis {outline:none;cursor:pointer}
+#radar .rdr-hit {stroke:none}
+#radar .rdr-star {fill:var(--exp-strong);stroke:var(--paper);stroke-width:1.4}
+#radar .rdr-axis:is(:hover,:focus-visible,[aria-pressed=true]) .rdr-star {fill:var(--sand);stroke:var(--edge)}
+#radar .rdr-axis:is(:focus-visible,[aria-pressed=true]) .rdr-axis-label {fill:var(--exp-strong);text-decoration:underline;text-underline-offset:4px}
+#radar .rdr-axis:focus-visible .rdr-hit {stroke:var(--exp-strong);stroke-width:1.5}
+#radar .rdr-arch {stroke:var(--ink);stroke-width:2}
+.radar-col .radar-note {min-height:0;margin:6px auto;line-height:1.5}
+.skill-projects {display:flex;justify-content:center;gap:4px 18px;flex-wrap:wrap;margin:8px auto 0;scroll-margin-block:110px}
+.skill-projects:empty {display:none}
+.skill-projects a {padding:4px 0}
+#skill-challenge {box-sizing:border-box;max-width:min(475px,calc(100% - 26px));width:100%;max-height:88dvh;overflow:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);padding:clamp(16px,4vw,26px);margin:auto;border:2px solid var(--edge);border-radius:18px;box-shadow:0 5px 0 var(--edge),0 16px 72px #071d3144}
+#skill-challenge::backdrop {background:#061c2b85}
+#skill-challenge header,#skill-challenge footer {display:flex;align-items:center;gap:13px}
+#skill-challenge header {padding-bottom:14px;border-bottom:1px solid var(--hair)}
+#skill-challenge header canvas {width:58px;image-rendering:pixelated}
+#skill-challenge header small {display:block;color:var(--exp-strong);font:700 12px/1.5 var(--game-font);letter-spacing:.035em;text-transform:uppercase}
+#skill-challenge header b {font-size:14px}
+#skill-challenge h2 {font:700 clamp(22px,4.5vw,27px)/1.23 var(--book-font);margin:18px 0 8px;text-wrap:pretty}
+#skill-challenge p {font-size:15px;line-height:1.6;margin:8px 0 16px;color:var(--ink2)}
+#skill-challenge button {cursor:pointer;font-family:inherit;font-weight:650;color:inherit;background:var(--surface);border:1px solid var(--axis);border-radius:9px;min-height:42px;padding:9px 12px;font-size:14px}
+#skill-challenge .challenge-close {border:none;background:none;margin-left:auto;font-size:25px;line-height:1}
+.challenge-choices {display:grid;gap:8px}
+.challenge-choices button {text-align:left}
+#skill-challenge .challenge-choices button:hover,#skill-challenge .challenge-choices button:focus-visible {background:var(--mint);border-color:var(--exp)}
+#skill-challenge .challenge-choices button.missed {border-style:dashed;color:var(--muted)}
+#skill-challenge .challenge-reply {font-size:14px;color:var(--exp-strong);margin:14px 0}
+#skill-challenge .correct {padding:14px;border-radius:10px;background:var(--mint)}
+#skill-challenge footer {justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--hair);padding-top:14px}
+#skill-challenge .challenge-visit {background:var(--exp-strong);color:var(--paper);border-color:var(--exp-strong)}
+@media(max-width:840px){
+  .skills-grid {grid-template-columns:minmax(0,1fr);gap:16px;margin-top:14px}
+  .skill-party article {padding:12px 0;gap:13px}
+  .skill-party .wild {width:54px}
+  .skill-party .skill-terms {font-size:14px;line-height:1.45;margin-bottom:4px}
+  .skill-party h3,.radar-overview h3 {font-size:17px}
+  .skill-party .trait,.skill-xp {font-size:11px}
+  .radar-col {border-top:1px solid var(--hair);border-left:none;padding:8px 0 0;max-width:100%}
+  .radar-overview {margin-bottom:4px}
+  .radar-overview button {font-size:13px}
+  .radar-chips .tl-chip {font-size:12px}
+}
+@media(max-width:420px){
+  .skill-party .wild {align-self:flex-start;margin-top:10px}
+  #skill-challenge header canvas {width:49px}
+  #skill-challenge header {gap:9px}
+}
+
+
 .site-footer {margin-top:62px;border-color:var(--axis)}
 .post-office {justify-content:flex-start;padding:10px 0}
 .post-office canvas {width:83px}
@@ -266,8 +323,6 @@ body:has(.chat-dock):not(:has(dialog[open],#panel.open))::after {height:62px;bac
 .reading .journal-cover {min-height:142px;aspect-ratio:auto}
 .reading .journal-cover>div,.reading .journal-cover a {color:#fff6d6;text-shadow:0 2px 2px #000}
 .reading .journal-cover .wild {right:3%;width:100px;bottom:2%}
-.skill-path {display:flex;gap:9px;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:var(--exp-strong);margin:6px 0 0}
-.skill-path a {color:inherit;text-underline-offset:4px}
 #field-notes .home-stop {color:var(--pine);text-underline-offset:3px;white-space:nowrap}
 #field-notes .home-stop:hover {text-decoration-thickness:2px}
 html:not(.island-ready) .career li {padding:15px 0}

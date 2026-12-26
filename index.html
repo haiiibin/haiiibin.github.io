@@ -79,13 +79,14 @@ document.documentElement.classList.add("js");
 <link rel="stylesheet" href="site.css?v=lab1">
 <link rel="stylesheet" href="chat.css">
 <link rel="stylesheet" href="field-notes.css?v=lab1">
-<link rel="stylesheet" href="world.css?v=lab1">
+<link rel="stylesheet" href="world.css?v=observatory1">
 <script defer src="site.js?v=lab1"></script>
-<script defer src="portfolio.js?v=skills"></script>
+<script defer src="portfolio.js?v=observatory1"></script>
 <script defer src="chat.js?v=atlas1"></script>
 <script defer src="coast.js"></script>
-<script defer src="field-notes.js?v=atlas1"></script>
+<script defer src="field-notes.js?v=observatory1"></script>
 <script defer src="world.js?v=lab1"></script>
+<script defer src="/skills.js?v=observatory1"></script>
 <link rel="stylesheet" href="discovery.css?v=lab1">
 <script defer src="discovery.js?v=lab1"></script>
 <!-- languages -->
@@ -309,7 +310,7 @@ document.documentElement.classList.add("js");
       </div>
     </div>
     <div class="os-grid">
-      <article class="os-card">
+      <article class="os-card" id="profiler-mcp">
         <h3><a href="https://github.com/haiiibin/data-profiler-mcp">Data Profiler <span aria-hidden="true">↗</span></a></h3>
         <p>Check a file for missing values and duplicates, compare two datasets or find columns that use more memory than necessary.</p>
         <p class="os-stack">Python · pandas · MCP · <a href="https://pypi.org/project/data-profiler-mcp/">PyPI</a></p>
@@ -319,15 +320,15 @@ document.documentElement.classList.add("js");
         <p>Explore a single stock or review a portfolio across Canadian accounts. The 13 commands draw on 12 agents for analysis. The tool never places trades.</p>
         <p class="os-stack">Claude Code · Python · MCP</p>
       </article>
-      <article class="os-card">
+      <article class="os-card" id="acb-mcp">
         <h3><a href="https://github.com/haiiibin/acb-tax-mcp">Canadian Cost Base Calculator <span aria-hidden="true">↗</span></a></h3>
         <p>Turn broker exports into adjusted cost base and capital gains calculations. Flag potential superficial losses for review.</p>
         <p class="os-stack">Python · Decimal · MCP · <a href="https://pypi.org/project/acb-tax-mcp/">PyPI</a></p>
       </article>
-      <article class="os-card">
+      <article class="os-card" id="vlog-pipeline">
         <h3><a href="https://github.com/haiiibin/vlog-pipeline">Vlog Pipeline <span aria-hidden="true">↗</span></a></h3>
         <p>Select scenes from phone footage, add optional Chinese subtitles and render a vertical draft. Choose the clips to keep in a local web app.</p>
-        <p class="os-stack">Python · FastAPI · ffmpeg</p>
+        <p class="os-stack">Python · FastAPI · whisper.cpp · ffmpeg</p>
       </article>
     </div>
     <p class="contributions" id="contributions">I added a tool to <a href="https://github.com/dgunning/edgartools/pull/2218">EdgarTools</a> that checks whether segment revenues add up to the total reported in a company’s 10-K. <a href="writing/optum-revenue/">See the Optum example</a>. My contributions to <a href="https://github.com/unit8co/darts/pull/3167">Darts</a>, <a href="https://github.com/coin-or/pulp/pull/936">PuLP</a> and <a href="https://github.com/Alex2Yang97/yahoo-finance-mcp/pull/17">yahoo-finance-mcp</a> help users train on shorter series, reproduce optimization runs and look up share-class tickers.</p>
@@ -377,51 +378,55 @@ document.documentElement.classList.add("js");
     </div>
   </section>
 
-  <section id="skills">
+  <section id="skills" aria-labelledby="skills-title">
     <div class="region sky">
       <button type="button" class="wild play" data-resident="2"><canvas></canvas></button>
       <span>The Observatory</span>
     </div>
-    <h2 class="section-title world-title">Skills</h2>
+    <h2 id="skills-title" class="section-title world-title">Skills</h2>
     <div class="skills-grid">
-      <div class="radar-col">
-        <div class="radar-chips" id="radarChips" role="group" aria-label="Compare with a role"></div>
-        <svg id="radar" viewBox="0 0 460 330" role="group" aria-label="My self-assessment across seven skills, rated out of five"></svg>
-        <div class="radar-legend">
-          <span class="item"><span class="k"></span>My self-assessment</span>
-          <span class="item" id="roleLegend" hidden><span class="k arch"></span><span id="roleLabel"></span></span>
-        </div>
-        <p class="radar-note" id="radarNote" aria-live="polite">Select a role to compare skill profiles or a point to see its score.</p>
-        <p class="skill-path" hidden><i data-icon="star"></i><a></a></p>
-      </div>
       <div class="skill-party">
+        <article>
+          <button type="button" class="wild play" data-resident="2"><canvas aria-hidden="true"></canvas></button>
+          <div>
+            <span class="trait play"></span><span class="skill-xp" hidden>✦ 1 XP</span>
+            <h3>AI &amp; Automation</h3>
+            <ul class="skill-terms" role="list"><li>AI agents</li><li>MCP</li><li>Automation</li></ul>
+            <a class="skill-task" href="lab/#agents">Which of the five AI agents get a vote? →</a>
+          </div>
+        </article>
         <article>
           <button type="button" class="wild play" data-resident="0"><canvas aria-hidden="true"></canvas></button>
           <div>
-            <span class="trait play"></span>
+            <span class="trait play"></span><span class="skill-xp" hidden>✦ 1 XP</span>
             <h3>Strategy &amp; Finance</h3>
             <ul class="skill-terms" role="list"><li>Market research</li><li>Competitive analysis</li><li>Financial modeling</li></ul>
-            <a href="writing/optum-revenue/">Trace the gap in Optum’s revenue →</a>
+            <a class="skill-task" href="writing/optum-revenue/#reconcile">Why is there a $5.48B gap at Optum? →</a>
           </div>
         </article>
         <article>
           <button type="button" class="wild play" data-resident="1"><canvas aria-hidden="true"></canvas></button>
           <div>
-            <span class="trait play"></span>
+            <span class="trait play"></span><span class="skill-xp" hidden>✦ 1 XP</span>
             <h3>Data Analytics</h3>
-            <ul class="skill-terms" role="list"><li>Python</li><li>SQL</li><li>Power BI</li><li>Forecasting</li><li>Optimization</li></ul>
-            <a href="how-i-work/#check-a-file">Find the duplicate order →</a>
+            <ul class="skill-terms" role="list"><li>Python</li><li>SQL</li><li>Power BI</li></ul>
+            <a class="skill-task" href="how-i-work/#check-a-file">Find the extra CAD 305 in sales →</a>
           </div>
         </article>
-        <article>
-          <button type="button" class="wild play" data-resident="2"><canvas aria-hidden="true"></canvas></button>
-          <div>
-            <span class="trait play"></span>
-            <h3>Artificial Intelligence</h3>
-            <ul class="skill-terms" role="list"><li>AI agents</li><li>MCP</li><li>LLM workflows</li><li>Automation</li></ul>
-            <a href="how-i-work/#challenge-an-idea">See which agents get a vote →</a>
-          </div>
-        </article>
+      </div>
+      <div class="radar-col" hidden>
+        <div class="radar-overview">
+          <h3>Skill radar</h3>
+          <button type="button" aria-controls="radarChips" aria-expanded="false">Compare roles</button>
+        </div>
+        <div class="radar-chips" id="radarChips" role="group" aria-label="Compare with a role" hidden></div>
+        <svg id="radar" viewBox="0 0 460 304" role="group" aria-label="Projects by skill" aria-describedby="radarNote"></svg>
+        <div class="radar-legend">
+          <span class="item"><span class="k"></span>Project count</span>
+          <span class="item" id="roleLegend" hidden><span class="k arch"></span><span id="roleLabel"></span></span>
+        </div>
+        <p class="radar-note" id="radarNote" aria-live="polite">Select a skill to explore the projects behind it.</p>
+        <div class="skill-projects"></div>
       </div>
     </div>
   </section>

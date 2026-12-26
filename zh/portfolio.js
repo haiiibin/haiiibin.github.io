@@ -136,115 +136,14 @@
     });
   });
 
-  // Skills radar and role comparisons
-  (function buildRadar(){
-    const svg = document.getElementById("radar");
-    if(!svg) return;
-    const NS = "http://www.w3.org/2000/svg";
-    // Self-assessment on a five-point scale with illustrative role profiles.
-    const AX = [
-      {k:"编程",  full:"编程与数据科学"},
-      {k:"可视化",     full:"可视化与商业智能"},
-      {k:"机器学习",  full:"机器学习与优化"},
-      {k:"AI 工具",   full:"AI 与自动化"},
-      {k:"金融",      full:"金融与量化分析"},
-      {k:"研究", full:"研究与沟通"},
-      {k:"数据工程",    full:"数据工程与云计算"}
-    ];
-    const ME = [5,5,4,4,4,4,3.5];
-    const ARCH = {
-      "数据分析师":     [4,5,2,2,3,4,2],
-      "数据科学家":   [5,3,5,3,2,3,4],
-      "商业分析师": [3,4,1,2,4,5,1]
-    };
-    const CX=230, CY=165, R=110, LR=130, MAX=5, N=AX.length;
-    const ang = i => -Math.PI/2 + i*2*Math.PI/N;
-    const pt = (i,v) => [CX + Math.cos(ang(i))*R*(v/MAX), CY + Math.sin(ang(i))*R*(v/MAX)];
-    const poly = vals => vals.map((v,i)=>pt(i,v).join(",")).join(" ");
-    let activeArch = null;
-    const note = document.getElementById("radarNote");
-    const hint = note.textContent;
-    const legend = document.getElementById("roleLegend");
-    const roleLabel = document.getElementById("roleLabel");
-    const examples = [
-      ["查看机场能耗预测","yvr_energy"],
-      ["对比销售总额","how-i-work/index.html#check-a-file"],
-      ["试试校车路线模型","school_bus_optimization"],
-      ["查看五个 AI 智能体如何投票","how-i-work/index.html#challenge-an-idea"],
-      ["核对 Optum 的收入","writing/optum-revenue/index.html"],
-      ["比较医疗企业","health_service_10k"],
-      ["检查销售数据","how-i-work/index.html#check-a-file"]
-    ];
-    function pointToExample(i){
-      const box=document.querySelector(".skill-path"),link=box.querySelector("a");
-      box.hidden=i===undefined;
-      if(box.hidden)return;
-      const [label,to]=examples[i], project=document.getElementById(to);
-      link.textContent=label;
-      link.href=project?"#project-map":window.portfolioLink(to);
-      link.onclick=project?e=>{e.preventDefault();selectNode(to,link)}:null;
-    }
-    function describeAxis(i){
-      const comparison = activeArch ? " · "+activeArch+" "+ARCH[activeArch][i]+"/5" : "";
-      return AX[i].full+" · 我的评分 "+ME[i]+"/5"+comparison;
-    }
-
-    function render(){
-      let s = "";
-      for(let r=1;r<=MAX;r++) s += '<polygon class="rdr-ring" points="'+AX.map((_,i)=>pt(i,r).join(",")).join(" ")+'"/>';
-      AX.forEach((a,i)=>{
-        const [x,y]=pt(i,MAX);
-        s += '<line class="rdr-spoke" x1="'+CX+'" y1="'+CY+'" x2="'+x+'" y2="'+y+'"/>';
-        const lx=CX+Math.cos(ang(i))*LR, ly=CY+Math.sin(ang(i))*LR;
-        const c=Math.cos(ang(i)), sn=Math.sin(ang(i));
-        const anchor = c>0.3 ? "start" : (c<-0.3 ? "end" : "middle");
-        const dy = sn>0.3 ? "0.85em" : (sn<-0.3 ? "-0.35em" : "0.32em");
-        s += '<text class="rdr-axis-label" x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+anchor+'" dy="'+dy+'">'+esc(a.k)+'</text>';
-      });
-      if(activeArch) s += '<polygon class="rdr-arch" points="'+poly(ARCH[activeArch])+'"/>';
-      s += '<polygon class="rdr-me-fill" points="'+poly(ME)+'"/>';
-      AX.forEach((a,i)=>{ const [x,y]=pt(i,ME[i]); s += '<circle class="rdr-me-dot" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.5"/>'; });
-      svg.innerHTML = s;
-      legend.hidden = !activeArch;
-      roleLabel.textContent = activeArch ? activeArch + "（示例）" : "";
-      note.textContent = activeArch ? "点选节点比较分数，再次选择同一岗位可取消对比。" : hint;
-      pointToExample({"数据分析师":1,"数据科学家":0,"商业分析师":4}[activeArch]);
-      AX.forEach((a,i)=>{
-        const [x,y]=pt(i,ME[i]);
-        const hit=document.createElementNS(NS,"circle");
-        hit.setAttribute("cx",x); hit.setAttribute("cy",y); hit.setAttribute("r",16);
-        hit.setAttribute("fill","transparent"); hit.setAttribute("class","rdr-hit");
-        hit.setAttribute("role","button"); hit.setAttribute("tabindex","0");
-        hit.setAttribute("aria-label",describeAxis(i));
-        const show = () => { note.textContent = describeAxis(i);pointToExample(i); };
-        hit.addEventListener("pointerenter",show);
-        hit.addEventListener("focus",show);
-        hit.addEventListener("click",show);
-        hit.addEventListener("keydown",e => {
-          if(e.key === "Enter" || e.key === " "){ e.preventDefault(); show(); }
-        });
-        svg.appendChild(hit);
-      });
-    }
-    render();
-
-    const wrap = document.getElementById("radarChips");
-    const chips=[];
-    Object.keys(ARCH).forEach(name=>{
-      const c=document.createElement("button");
-      c.className="tl-chip"; c.type="button";
-      c.setAttribute("aria-pressed","false");
-      c.innerHTML="<b>"+name+"</b>";
-      c.addEventListener("click",()=>{
-        const off = activeArch===name;
-        chips.forEach(x=>{ x.classList.remove("，样本文件为"); x.setAttribute("aria-pressed","false"); });
-        activeArch = off ? null : name;
-        if(!off){ c.classList.add("，样本文件为"); c.setAttribute("aria-pressed","true"); }
-        render();
-      });
-      wrap.appendChild(c); chips.push(c);
-    });
-  })();
+  // Radar links are created after a visitor picks a skill.
+  document.querySelector(".skill-projects")?.addEventListener("click", event => {
+    const link = event.target.closest("a[data-project]");
+    if (!link || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    if (!projects.some(project => project.id === link.dataset.project)) return;
+    event.preventDefault();
+    selectNode(link.dataset.project,link);
+  });
 
   // ---- Accessible live announcements ----
   const srRegion = document.getElementById("sr");

@@ -87,7 +87,7 @@
           <button type="button" class="erase">清除进度</button>
         </div>
         <div class="confirm-erase" hidden>
-          <span>清除这台设备上的印章、贝壳、精灵、进化记录、职业徽章和同行伙伴吗？</span>
+          <span>清除这台设备上的印章、贝壳、技能经验、精灵、进化记录、职业徽章和同行伙伴吗？</span>
           <button type="button" class="erase-yes">全部清除</button>
           <button type="button" class="erase-no">保留进度</button>
         </div>
@@ -98,7 +98,7 @@
           <span class="type guide-tally"></span>
         </div>
         <h2>进化图鉴</h2>
-        <p class="story">先结识伙伴，再在探索笔记里获得对应的贝壳。昼夜伙伴共用一枚贝壳。</p>
+        <p class="story">先结识精灵，再获得对应贝壳或完成技能挑战拿到 1 XP。昼夜伙伴共享贝壳和经验。</p>
         <div class="lineages"></div>
       </div>
       <div class="encounter" hidden>
@@ -153,7 +153,7 @@
   let index=localCase, view="notes", selected=0, hint=false, timer, opener, fromGuide=false;
   let canSave=true, frameId, frameTime=0, previousWidth;
   const habitat=id=>Math.floor(id/2);
-  const empty=()=>({shells:[false,false,false],friends:Array(6).fill(false),buddy:-1,
+  const empty=()=>({skills:[false,false,false],shells:[false,false,false],friends:Array(6).fill(false),buddy:-1,
     lab:false,stamps:Array(6).fill(false),evolved:Array(6).fill(false),original:Array(6).fill(false)});
   function read(){
     let raw;
@@ -164,11 +164,12 @@
       // Existing notebooks have no form fields. Unlocking and wearing a form are independent.
       if(s&&valid(s.shells,3)&&valid(s.friends,6)){
         const {shells,friends}=s;
+        const skills=valid(s.skills,3)?s.skills:[false,false,false];
         const buddy=Number.isInteger(s.buddy)&&friends[s.buddy]?s.buddy:-1;
-        const evolved=friends.map((met,j)=>met&&shells[habitat(j)]&&s.evolved?.[j]===true);
+        const evolved=friends.map((met,j)=>met&&(shells[habitat(j)]||skills[habitat(j)])&&s.evolved?.[j]===true);
         const original=evolved.map((unlocked,j)=>unlocked&&s.original?.[j]===true);
         const stamps=valid(s.stamps,6)?s.stamps:Array(6).fill(false);
-        return {shells,friends,buddy,evolved,original,stamps,lab:s.lab===true};
+        return {skills,shells,friends,buddy,evolved,original,stamps,lab:s.lab===true};
       }
     } catch { /* A damaged record should not disable future saves. */ }
     return empty();
@@ -184,7 +185,7 @@
   const complete=()=>progress.evolved.every(Boolean);
   const visitor=()=>index*2+Number(night());
   const grown=id=>progress.evolved[id]&&!progress.original[id];
-  const ready=id=>progress.friends[id]&&progress.shells[habitat(id)]&&!progress.evolved[id];
+  const ready=id=>progress.friends[id]&&(progress.shells[habitat(id)]||progress.skills[habitat(id)])&&!progress.evolved[id];
   const displayName=id=>(grown(id)?forms:friends)[id][0];
   const drawFriend=(canvas,id)=>art.creature(canvas,id,false,grown(id));
   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
@@ -318,7 +319,8 @@
     const path=$(".shell-path");
     path.hidden=target===undefined;
     if(!path.hidden){
-      path.textContent="✦ "+shellNames[index]+"贝壳已就绪 · 进化 "+friends[target][0]+" →";
+      const reward=got[index]?shellNames[index]+"贝壳已就绪 · 进化 ":"1 XP · 进化 ";
+      path.textContent="✦ "+reward+friends[target][0]+" →";
       path.onclick=()=>meet(target);
     }
     $(".tip span").textContent=view==="notes"?item.tip:"每个栖息地都去两次。切换太阳和月亮，就会遇到不同的访客。";
@@ -354,7 +356,7 @@
       art.creature(first,j);
       art.creature(second,j,false,true);
       const state=el.querySelector(".pair-status");
-      state.textContent=progress.evolved[j]?"✓ 已进化":ready(j)?"✦ 可进化":progress.friends[j]?"寻找贝壳":"去认识 ↗";
+      state.textContent=progress.evolved[j]?"✓ 已进化":ready(j)?"✦ 可进化":progress.friends[j]?"贝壳或经验":"去认识 ↗";
       state.classList.toggle("unlocked",progress.evolved[j]||ready(j));
     });
   }
@@ -389,7 +391,7 @@
       $(".local-note").textContent=canSave?"已保存在这台设备上":"进度只在本页有效";
       $(".show-guide span").textContent=count(progress.evolved)+"/6";
       $(".guide-list h2").textContent=complete()?"六位伙伴都进化了！":crown()?"Dot 获得了海港王冠！":count(progress.friends)===6?"六位伙伴都找到了！":"这里住着谁？";
-      $(".guide-list .story").textContent=complete()?"白天看看山上的彩虹，夜里找找六颗星星组成的王冠。":progress.friends.some((_,j)=>ready(j))?"点选标有“✦ 可进化”的伙伴即可进化，随时可以切换形态。":"每篇笔记都有白天和夜间的访客。先和它交朋友，再收集对应贝壳，就能解锁新形态。";
+      $(".guide-list .story").textContent=complete()?"白天看看山上的彩虹，夜里找找六颗星星组成的王冠。":progress.friends.some((_,j)=>ready(j))?"点选标有“✦ 可进化”的伙伴即可进化，随时可以切换形态。":"结识精灵后，获得对应贝壳或在技能挑战中拿到 1 XP 即可进化。";
       slots.forEach((el,j)=>{
         const known=progress.friends[j], on=progress.buddy===j;
         el.classList.toggle("chosen",on);
@@ -417,7 +419,7 @@
       const icon=$(".growth canvas").getContext("2d");
       icon.clearRect(0,0,15,13);icon.drawImage(shells[place],0,0);
       $(".growth").classList.toggle("ready",ready(selected));
-      $(".growth span").textContent=evolved?(grown(selected)?"进化形态":"初始形态"):ready(selected)?shell+"已就绪":"还需要"+shell;
+      $(".growth span").textContent=evolved?(grown(selected)?"进化形态":"初始形态"):ready(selected)?(progress.skills[place]?"✦ 1 XP":shell+"已就绪"):"还需要"+shell+"或 1 XP";
       $(".evolve").textContent=evolved?"切换为 "+(grown(selected)?name:next):ready(selected)?"进化为 "+next:"去看看 "+title[place]+" →";
     }
     drawFriend($(".portrait canvas"),selected);
@@ -509,7 +511,7 @@
   $(".evolve").onclick=()=>{
     if(view!=="meet"||!progress.friends[selected])return;
     index=habitat(selected);
-    if(!progress.shells[index]){
+    if(!progress.shells[index]&&!progress.skills[index]){
       switchTo("notes");actions[0].focus();
       return;
     }
@@ -554,7 +556,7 @@
     paintOutside();switchTo("list");$(".dex").focus();
   };
   window.addEventListener("storage",e=>{
-    if(e.key!==key)return;
+    if(e.key!==key&&e.key!==null)return;
     progress=read();if(!e.newValue)cases.reset();paintOutside();
     if(book.open)paint();
   });
@@ -603,6 +605,13 @@
   window.harbourGuide={
     state:()=>({...structuredClone(progress),canSave,night:night(),names:friends.map((_,id)=>displayName(id))}),
     draw:drawFriend,
+    // One completion per habitat. Shells and career badges keep their own rules.
+    train(id){
+      if(!Number.isInteger(id)||id<0||id>=progress.skills.length||progress.skills[id])return false;
+      progress.skills[id]=true;
+      save();
+      return true;
+    },
     stamp(id){
       if(!Number.isInteger(id)||id<0||id>=friends.length||progress.stamps[id])return;
       progress.stamps[id]=true;save();
