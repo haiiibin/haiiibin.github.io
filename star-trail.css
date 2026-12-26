@@ -1,0 +1,154 @@
+/* Star trail sits inside the three existing panoramas. */
+.st-star {width:23px;height:23px;flex:none;shape-rendering:crispEdges;vertical-align:middle}
+.st-invite,.st-next,.st-replay,.st-game button {font:700 15px/1.35 system-ui,sans-serif;cursor:pointer;color:#18353b}
+.st-invite {position:absolute;right:27.75%;bottom:10%;z-index:2;display:flex;align-items:center;gap:7px;background:#fff9de;border:2px solid #16363c;padding:8px 12px 8px 9px;box-shadow:0 3px #16363c, inset 0 -3px #f4db8e;border-radius:10px;white-space:nowrap}
+.st-invite:after {content:"";position:absolute;width:10px;height:10px;background:#fff9de;border:solid #16363c;border-width:2px 2px 0 0;right:-7px;top:42%;transform:rotate(45deg)}
+.st-invite:hover,.st-invite:hover:after {background:#ffdf71}
+.st-invite:hover {translate:0 -2px}
+.st-invite:focus-visible,.st-game :focus-visible,.st-finale button:focus-visible {outline:3px solid #fff;box-shadow:0 0 0 6px #2863b4}
+.st-sky {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.st-sky .st-star {position:absolute;filter:drop-shadow(0 0 7px #ffed94);width:clamp(17px,2.6vw,40px);height:auto}
+.st-sky .st-star:nth-child(1) {left:42%;top:12%}
+.st-sky .st-star:nth-child(2) {left:56%;top:18%;animation-delay:-1s}
+.st-sky .st-star:nth-child(3) {left:64%;top:6%;animation-delay:-1.6s}
+.st-fleck {display:block;position:absolute;z-index:6;pointer-events:none;width:5px;height:5px;box-shadow:0 0 6px #fff9a1}
+.st-meteor {display:block;position:absolute;width:18%;min-width:62px;height:3px;background:linear-gradient(90deg,#fff,#ffecacaa 40%,transparent);filter:drop-shadow(0 0 5px #fff4ac)}
+.st-meteor:before {position:absolute;content:"";left:0;top:-2px;width:7px;height:7px;background:#fff}
+.st-finale {margin-top:19px;color:inherit;font:650 15px/1.6 system-ui;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.st-replay {border:0;background:none;color:inherit;padding:6px 0;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.st-game {width:100%;grid-column:1/-1;isolation:isolate;position:relative;margin:0 0 26px;padding:0;min-width:0;background:var(--paper);border:2px solid var(--edge);box-shadow:0 4px var(--edge),0 10px 25px #132e3c19;border-radius:16px;overflow:hidden;color:var(--ink);text-align:left}
+#how-i-work .st-game {margin:0}
+.st-stage {position:relative;height:clamp(320px,32vw,390px);background:#11223c;overflow:hidden;isolation:isolate}
+.st-field,.st-tools {position:absolute;inset:0}
+.st-tools {z-index:5;display:flex;align-items:center;bottom:auto;gap:14px;padding:16px 19px;pointer-events:none}
+.st-location,.st-meter,.st-game .st-exit {background:#0c2437eb;border:1px solid #d9efd377;color:#fff9db;display:flex;align-items:center;justify-content:center;box-shadow:0 2px #07203480;border-radius:9px;height:40px;gap:12px;padding:0 13px}
+.st-location strong {font:700 16px/1.35 system-ui}
+.st-location small {font:800 13px/1.3 var(--game-font);color:#ffdc82;white-space:nowrap}
+.st-meter {margin-left:auto;gap:5px;padding:0 10px}
+.st-meter .st-star:not(.on) {filter:grayscale(1) brightness(1.6);opacity:.39}
+.st-meter .on {filter:drop-shadow(0 0 3px #ffcb62)}
+.st-game .st-exit {padding:0;font-size:24px;font-weight:450;width:40px;pointer-events:auto}
+.st-game .st-exit:hover {background:#204869}
+.st-speech {display:flex;align-items:center;min-height:102px;padding:12px clamp(15px,2vw,28px);gap:clamp(12px,1.8vw,25px);border-top:2px solid var(--edge)}
+.st-speech canvas {width:75px;height:75px;flex:none;filter:drop-shadow(0 3px 0 #18343822)}
+.st-copy {display:grid;gap:5px;flex:1;text-align:left}
+.st-copy b {font:800 14px/1.2 var(--game-font);color:var(--exp-strong)}
+.st-copy span {font:560 16px/1.55 system-ui;text-wrap:pretty;letter-spacing:.005em;color:var(--ink)}
+.st-game .st-next {min-height:44px;padding:9px 17px;border-radius:8px;background:var(--sand);border:2px solid #13393b;box-shadow:0 2px #13393b}
+.st-game .st-next:hover {background:#ffe69f}
+.st-pickup {position:absolute;left:0;top:0;pointer-events:none;z-index:3}
+.st-pickup svg {width:50px;height:50px;filter:drop-shadow(0 0 12px #ffdf66)}
+/* Aiming the lantern. The background anchors at the lens regardless of aspect ratio. */
+.st-pan {position:absolute;left:82.6%;top:38%;transform:translate(-45.3%,-40%);width:max(184%,830px);height:116%;background:var(--bay) center / 100% 100% no-repeat;filter:saturate(.9) brightness(.74)}
+.st-game[data-step="0"] .st-field {background:#112c46}
+.st-game[data-step="0"] .st-field:before {content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(180deg,#102a4836,transparent 58%,#0a2b5333 76%,#06172d9e)}
+.st-beam {width:100%;height:100%;position:absolute;inset:0;pointer-events:auto;touch-action:pan-y;cursor:ew-resize;z-index:2;filter:drop-shadow(0 0 9px #fff09b)}
+.st-lens {position:absolute;left:82.6%;top:38%;z-index:2;background:#fffbbe;transform:translate(-50%,-50%);border-radius:50%;width:clamp(8px,1.4vw,17px);aspect-ratio:1;box-shadow:0 0 10px 3px #fff5a3,0 0 26px 8px #ffb53c}
+.st-sail {width:clamp(56px,7.5vw,87px);position:absolute;bottom:21%;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 3px 2px #09233b55)}
+.st-sail svg:not(.st-star) {width:100%;display:block}
+.st-sail.lit {filter:drop-shadow(0 0 7px #fff4ab) drop-shadow(0 0 9px #ffc247)}
+.st-rail {position:absolute;bottom:1.6%;left:calc(11% - 16px);width:calc(54% + 32px);height:13%;min-height:38px;z-index:4;display:flex;align-items:center}
+.st-aim {width:100%;height:42px;margin:0;padding:0;cursor:ew-resize;border:0;appearance:none;background:none;outline-offset:1px;touch-action:pan-y}
+.st-aim::-webkit-slider-runnable-track {height:9px;border:2px solid #09243d;border-radius:5px;background:#fff9d6;box-shadow:0 1px 3px #05162880}
+.st-aim::-webkit-slider-thumb {appearance:none;width:32px;height:32px;border-radius:50%;border:3px solid #122843;box-shadow:inset 0 0 0 3px #fff0b8,0 2px 0 #083349;background:radial-gradient(#fff8d8 0 18%,#de8026 20% 27%,#ffc346 31%);margin-top:-14px}
+.st-aim::-moz-range-track {height:6px;border:2px solid #09243d;border-radius:5px;background:#fff9d6}
+.st-aim::-moz-range-thumb {width:28px;height:28px;border:3px solid #122843;border-radius:50%;background:#ffc346;box-shadow:inset 0 0 0 3px #fff0b8}
+.st-rail.aligned .st-aim {filter:drop-shadow(0 0 6px #fff4b4)}
+.st-won .st-rail {visibility:hidden}
+/* Open crates. */
+.st-shed,.st-dome {position:absolute;inset:0;background:linear-gradient(0deg,#06182ec2,transparent 69%),url("/chapters.webp") 69% 33.48% / auto 408% no-repeat}
+.st-crates {position:absolute;inset:22% 7% 6%;display:grid;grid-template-columns:repeat(3,minmax(0,123px));gap:6px 3%;justify-content:center;align-content:center;justify-items:center}
+.st-game .st-box {position:relative;min-width:0;width:min(100%,13vw,123px);aspect-ratio:40/34;border:0;padding:0;background:none;filter:drop-shadow(0 4px 0 #081927a1);font:900 22px/1 var(--game-font)}
+.st-box svg {display:block;width:100%}
+.st-box span {position:absolute;inset:38% 13% 29%;display:grid;place-items:center;color:#79401b}
+.st-box:not(.open):hover {filter:drop-shadow(0 0 8px #ffe189);transform:translateY(-4px)}
+.st-game .st-box.open {filter:drop-shadow(0 0 6px #ffe296);transform:translateY(-4px)}
+.st-box.open span {background:#ffffe2;border:2px solid #673c21;color:#452d20;border-radius:4px;font-size:clamp(13px,2.2vw,21px)}
+.st-won .st-box:not(.open) {opacity:.46}
+.st-won .st-box.open {filter:drop-shadow(0 0 12px #ffec78)}
+/* A trace can be made with a finger, click by click, or with the keyboard. */
+.st-dome {background:radial-gradient(ellipse at center,#071735d9 1%,#0e2047aa 30%,#11275033 64%,transparent),url("/chapters.webp") 67% 99.7% / auto 408% no-repeat}
+.st-chart {position:absolute;left:50%;top:16%;height:80%;aspect-ratio:1.07;max-width:98%;transform:translateX(-50%);touch-action:none;user-select:none}
+.st-chart>svg {position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 7px #ffe876);pointer-events:none}
+.st-game .st-node {position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);height:48px;width:48px;border:0;background:none;padding:0;border-radius:50%}
+.st-node svg {opacity:.8;width:24px;height:24px;filter:grayscale(1) brightness(1.8) drop-shadow(0 0 4px #95dfff)}
+.st-node.now {outline:2px solid #ffed94;background:#ffb24138;box-shadow:0 0 22px #ffd563}
+.st-node.now svg,.st-node.lit svg {opacity:1;width:34px;height:34px;filter:drop-shadow(0 0 8px #ffc22b)}
+.st-won .st-chart>svg {filter:drop-shadow(0 0 6px #fff5a6) drop-shadow(0 0 19px #ffb539)}
+@media(prefers-reduced-motion:no-preference) {
+  .st-invite .st-star,.st-sky .st-star,.st-node.now svg {animation:st-glint 2.2s ease-in-out infinite}
+  .st-sail svg:not(.st-star) {animation:st-bob 2.8s ease-in-out infinite}
+  .st-game .st-box.open {animation:st-check .22s ease-out}
+  .st-won canvas {animation:st-cheer .5s steps(6) 2}
+  @keyframes st-glint {0%,100%{scale:1;rotate:-9deg}50%{scale:1.13;rotate:6deg;filter:drop-shadow(0 0 6px #ffcb50)}}
+  @keyframes st-bob {50%{transform:translateY(-5px) rotate(-3deg)}}
+  @keyframes st-check {from{translate:0 9px;scale:.94}60%{translate:0 -3px;scale:1.04}}
+  @keyframes st-cheer {50%{translate:0 -12px;rotate:5deg}}
+}
+@media(max-width:850px){
+  .st-crates {inset-inline:5%}
+  .st-game .st-box {width:min(100%,112px)}
+}
+@media(max-width:720px){
+  .st-invite {bottom:8.5%;right:46%;padding:7px 8px;min-height:38px;font-size:12px;gap:4px}
+  .st-invite .st-star {width:18px;height:18px}
+  .st-finale {margin-top:10px;justify-content:center;font-size:13px;gap:10px}
+  .st-sky .st-star:nth-child(1){left:20%;top:16%}
+  .st-sky .st-star:nth-child(2){left:37%;top:10%}
+  .st-sky .st-star:nth-child(3){left:68%;top:12%}
+  .st-tools {padding:11px 10px;gap:8px}
+  .st-location,.st-meter,.st-game .st-exit {height:36px;gap:6px;padding:0 9px}
+  .st-game .st-exit {width:36px;flex:none}
+  .st-location small {font-size:11px}
+  .st-location strong {font-size:14px}
+  .st-meter {gap:3px;padding:0 8px}
+  .st-meter svg {width:19px;height:19px}
+  .st-speech {padding:16px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 13px}
+  .st-speech canvas {width:57px;height:57px}
+  .st-copy span {font-size:15px}
+  .st-copy b {font-size:13px}
+  .st-next {grid-column:2;justify-self:start}
+  .st-stage {height:clamp(265px,38svh,345px)}
+  .st-crates {inset:20% 5% 3%;gap:12px 3%}
+  .st-shed {background-position:0 0,73% 33.48%}
+  .st-dome {background-position:0 0,65% 99.7%}
+  .st-game .st-box {width:min(100%,13svh,102px)}
+  .st-game .st-box.open span {font-size:clamp(13px,4vw,18px)}
+  .st-sail {width:52px}
+  .st-chart {top:18%;height:77%}
+  .st-game {margin-bottom:22px}
+}
+@media(max-width:380px){
+  .st-location small {display:none}
+  .st-meter {padding:0 6px}
+  .st-box.open span {inset-inline:8%}
+  .st-invite {padding:6px 5px;gap:3px}
+  html[lang=en] .st-invite .st-star {display:none}
+}
+@media(max-height:620px){
+  .st-stage {height:245px}
+  .st-chart {height:73%;top:22%}
+  .st-speech {padding-block:10px;min-height:80px}
+  .st-game .st-box {max-width:90px}
+}
+@media print {.st-invite,.st-game,.st-sky,.st-finale {display:none!important}}
+
+.st-game .st-help {position:relative;align-self:center;flex:none;padding:0;border:0;background:none;border-radius:9px}
+.st-help canvas {display:block}
+.st-help i {font:800 14px/1 var(--game-font);display:grid;place-items:center;width:23px;height:23px;position:absolute;right:-4px;bottom:-2px;background:#ffda71;border:2px solid #18363e;border-radius:50%;color:#133444}
+.st-won .st-help i {color:#962d39;background:#fff8d9}
+.st-help:hover i {scale:1.12}
+.st-lens,.st-sail {pointer-events:none}
+.st-sail .st-star {width:clamp(20px,2.1vw,30px);height:auto;position:absolute;left:50%;bottom:107%;transform:translateX(-50%);filter:drop-shadow(0 0 7px #ffef88)}
+.st-won .st-sail .st-star {display:none}
+.st-won .st-beam {pointer-events:none}
+.st-won .st-preview {display:none}
+@media(prefers-reduced-motion:no-preference){
+ .st-sail .st-star {animation:st-signal 1.5s ease-in-out infinite}
+ @keyframes st-signal {50%{translate:0 -5px;filter:drop-shadow(0 0 12px #ffeb7a)}}
+}
+
+/* A newly mounted puzzle is the scroll target, even before the chapter fades in. */
+.fx:has(> .st-game) {transform:none;opacity:1;transition:none}
+html:has(.st-game) {overflow-anchor:none}
+.hero-copy:has(.welcome:not([hidden])) .st-finale {display:none}
