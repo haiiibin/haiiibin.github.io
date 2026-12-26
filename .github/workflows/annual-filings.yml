@@ -1,0 +1,41 @@
+name: Research library annual filings
+on:
+  schedule:
+    # 09:15 in Asia/Shanghai
+    - cron: '15 1 * * *'
+  workflow_dispatch:
+    inputs:
+      verify_pages:
+        description: Audit all reports and rebuild Pages even when nothing changed
+        type: boolean
+        default: false
+
+permissions: {}
+concurrency:
+  group: research-annual-filings
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'haiiibin/haiiibin.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check SEC submissions and publish validated annual reports
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SEC_CONTACT: haibiny123@gmail.com
+          VERIFY_PAGES: ${{ inputs.verify_pages }}
+        shell: bash
+        run: |
+          args=(--publish)
+          if [[ "$VERIFY_PAGES" == "true" ]]; then
+            args+=(--full --rebuild)
+          fi
+          python3 -B .github/scripts/filings_cloud.py "${args[@]}"
