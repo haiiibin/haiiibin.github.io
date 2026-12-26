@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+
+<!-- Hand-coded static pages. No build step. -->
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="在 Allen Yu 的海港岛认识六只原创精灵，探索温哥华的学习与工作经历，动手试试数据分析与 AI 开源项目。" name="description"/>
+<link href="https://haiiibin.github.io/zh/" rel="canonical"/>
+<meta content="Allen Yu" name="author"/>
+<meta content="Allen Yu" property="og:site_name"/>
+<meta content="Allen Yu | 海港岛 · 战略、数据分析与 AI" property="og:title"/>
+<meta content="在 Allen Yu 的海港岛认识六只原创精灵，探索温哥华的学习与工作经历，动手试试数据分析与 AI 开源项目。" property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://haiiibin.github.io/zh/" property="og:url"/>
+<meta content="https://haiiibin.github.io/images/share-island.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Allen Yu | 海港岛 · 战略、数据分析与 AI" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Allen Yu | 海港岛 · 战略、数据分析与 AI" name="twitter:title"/>
+<meta content="在 Allen Yu 的海港岛认识六只原创精灵，探索温哥华的学习与工作经历，动手试试数据分析与 AI 开源项目。" name="twitter:description"/>
+<meta content="https://haiiibin.github.io/images/share-island.png" name="twitter:image"/>
+<meta content="Allen Yu | 海港岛 · 战略、数据分析与 AI" name="twitter:image:alt"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "name": "Allen Yu | 海港岛 · 战略、数据分析与 AI",
+  "url": "https://haiiibin.github.io/zh/",
+  "description": "在 Allen Yu 的海港岛认识六只原创精灵，探索温哥华的学习与工作经历，动手试试数据分析与 AI 开源项目。",
+  "inLanguage": "zh-Hans",
+  "image": "https://haiiibin.github.io/images/share-island.png",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Allen Yu",
+    "alternateName": "Haibin Yu",
+    "jobTitle": "Data & AI Analyst",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Vancouver",
+      "addressCountry": "CA",
+      "addressRegion": "BC"
+    },
+    "url": "https://haiiibin.github.io/",
+    "sameAs": [
+      "https://github.com/haiiibin",
+      "https://www.linkedin.com/in/haiiibin"
+    ],
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "University of British Columbia"
+    },
+    "knowsAbout": [
+      "Business Strategy",
+      "Data Analytics",
+      "Financial Research",
+      "Time Series Forecasting",
+      "Optimization",
+      "Model Context Protocol",
+      "AI Agents"
+    ],
+    "@id": "https://haiiibin.github.io/#allen"
+  }
+}
+</script>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='17' height='6' rx='2' fill='%232a78d6'/%3E%3Crect x='9' y='16' width='20' height='6' rx='2' fill='%231baf7a'/%3E%3Crect x='5' y='25' width='12' height='5' rx='2' fill='%23eda100'/%3E%3C/svg%3E" rel="icon"/>
+<title>Allen Yu | 海港岛 · 战略、数据分析与 AI</title>
+<script>
+document.documentElement.classList.add("js");
+/* Paint the saved (or OS-preferred) theme before first render to avoid a flash */
+(function(){
+  try {
+    var t = localStorage.getItem("theme");
+    if(t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch(e){ document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
+<link href="/site.css?v=lab1" rel="stylesheet"/>
+<link href="/chat.css" rel="stylesheet"/>
+<link href="/field-notes.css?v=lab1" rel="stylesheet"/>
+<link href="/world.css?v=lab1" rel="stylesheet"/>
+<script defer="" src="site.js?v=lab1"></script>
+<script defer="" src="portfolio.js?v=skills"></script>
+<script defer="" src="chat.js?v=lab1"></script>
+<script defer="" src="coast.js"></script>
+<script defer="" src="field-notes.js?v=lab1"></script>
+<script defer="" src="world.js?v=lab1"></script>
+<link href="/discovery.css?v=lab1" rel="stylesheet"/>
+<script defer="" src="discovery.js?v=lab1"></script>
+<!-- languages -->
+<link rel="alternate" hreflang="en" href="https://haiiibin.github.io/">
+<link rel="alternate" hreflang="zh-Hans" href="https://haiiibin.github.io/zh/">
+<link rel="alternate" hreflang="x-default" href="https://haiiibin.github.io/">
+<link rel="alternate" type="application/rss+xml" title="Allen Yu · 中文" href="https://haiiibin.github.io/zh/feed.xml">
+<link rel="stylesheet" href="/language.css?v=1">
+<script defer src="/language.js?v=1"></script>
+<!-- /languages -->
+</head>
+<body class="home-world">
+<nav aria-label="主导航" class="topbar">
+<div class="tb-in">
+<a class="brand" href="#top"><span aria-hidden="true" class="mark"><canvas height="36" width="40"></canvas></span>Allen Yu</a>
+<button aria-controls="navlinks" aria-expanded="false" class="menu-btn" type="button">菜单</button>
+<div class="navlinks" id="navlinks">
+<a href="#career">经历</a>
+<a href="#writing">文章</a>
+<a href="#how-i-work">工作方法</a>
+<a href="#open-source">项目</a>
+<a href="#skills">技能</a>
+<a class="profile-link" href="professional/"><i data-icon="briefcase"></i>职业履历</a>
+</div>
+<button aria-label="打开精灵与进化图鉴" class="guide-key play" data-book="list" type="button"><i data-icon="book"></i> <span>精灵图鉴</span> <b>0/6</b></button>
+<a class="locale" hreflang="en" lang="en" href="/" aria-label="Read in English">EN</a>
+    <button aria-label="切换到深色主题" class="theme-btn" id="themeBtn" type="button">☾</button>
+</div>
+</nav>
+<main class="wrap">
+<header id="top">
+<div aria-label="海港岛" class="vista">
+<div aria-label="岛上地标" class="island-nav">
+<a class="map-tag lamp" href="#writing">文章</a>
+<a class="map-tag academy" href="#career">旅程</a>
+<a class="map-tag dome" href="#skills">技能</a>
+<a class="map-tag works" href="#open-source">项目</a>
+</div>
+<button class="wild fly play" data-resident="1" type="button"><canvas></canvas></button>
+<button class="wild leader play" data-resident="0" type="button"><canvas></canvas></button>
+<button class="wild ridge play" data-resident="2" type="button"><canvas></canvas></button>
+</div>
+<div class="hero-inner">
+<div class="hero-copy">
+<p class="eyebrow">战略、数据分析与 AI · 加拿大温哥华</p>
+<h1 class="title">Allen Yu</h1>
+<p class="subtitle">我做了些 <a class="hero-lab" href="lab/">小工具</a>，用来核对商业决策背后的数字。</p>
+<div aria-labelledby="welcome-question" class="welcome" hidden="" role="group">
+<div class="welcome-line">
+<canvas aria-hidden="true" height="36" width="40"></canvas>
+<p id="welcome-question">想先看看什么？</p>
+</div>
+<div class="hero-actions">
+<button class="explore" type="button"><i data-icon="compass"></i><span>随便看看</span></button>
+<a class="view-resume" href="professional/"><i data-icon="briefcase"></i><span>看职业履历</span></a>
+</div>
+</div>
+<div class="hero-actions">
+<a class="start" href="#career"><i data-icon="compass"></i><span>开始探索</span></a>
+<button class="field-island play" data-book="notes" type="button"><i data-icon="bag"></i>探索笔记</button>
+</div>
+</div>
+</div>
+</header>
+<div class="harbour-belt">
+<div class="belt-inner">
+<div class="expedition play">
+<button aria-label="认识六只海港精灵" data-book="list" type="button"><span class="party"></span><span class="party-count">伙伴 0/6</span></button>
+<button class="shell-count" data-book="notes" type="button"><canvas height="13" width="15"></canvas><span>贝壳 0/3</span></button>
+</div>
+<div class="contact">
+<a class="copy-email" href="mailto:haibiny123@gmail.com">haibiny123@gmail.com</a>
+<a href="https://www.linkedin.com/in/haiiibin" rel="noopener" target="_blank">LinkedIn</a>
+<a href="https://github.com/haiiibin" rel="noopener" target="_blank">GitHub</a>
+</div>
+</div>
+</div>
+<section id="career">
+<div class="world-head">
+<h2 class="world-title">工作与教育经历</h2>
+<button aria-controls="island-map" aria-expanded="false" class="map-toggle play" type="button">
+<i data-icon="compass"></i><span>地图</span>
+</button>
+</div>
+<div class="trail-layout">
+<div class="map-page play" hidden="" id="island-map">
+<button aria-haspopup="dialog" class="passport" type="button"><i data-icon="stamp"></i><span>护照</span><b>0/6</b></button>
+<div aria-label="海港岛的六站旅程" class="trail-map" role="group"></div>
+<div class="map-caption">
+<div aria-live="polite"><span class="stop-label"></span><strong class="stop-at"></strong></div>
+<button class="next-port" type="button"></button>
+</div>
+<div class="stop-preview" hidden="">
+<div><b></b><span></span></div>
+<button type="button"><canvas aria-hidden="true"></canvas><span></span></button>
+</div>
+</div>
+<ol class="career">
+<li>
+<div class="c-head"><span class="c-role">人力数据分析师 <span class="employer">@ Electronic Arts</span></span>
+<span class="c-date">2026 年 5 月至 12 月</span></div>
+<p class="c-gist">人力数据报告与内部 AI 工具</p>
+</li>
+<li>
+<div class="c-head"><span class="c-role">市场业务分析师 <span class="employer">@ Norsat International</span></span>
+<span class="c-date">2025 年 12 月至 2026 年 5 月</span></div>
+<p class="c-gist">市场分析与 AI 流程自动化</p>
+</li>
+<li class="edu">
+<div class="c-head"><span class="c-role">MBAN <span class="school">· UBC Sauder<span class="school-full"> 商学院</span></span></span>
+<span class="c-date"><span class="sr-only">毕业于 </span>2025 年 11 月</span></div>
+<p class="c-gist">商业分析硕士</p>
+</li>
+<li>
+<div class="c-head"><span class="c-role">研究生助理 <span class="employer">@ UBC</span></span>
+<span class="c-date">2025 年 6 月至 8 月</span></div>
+<p class="c-gist">为两部大学出版社的著作提供研究数据支持</p>
+</li>
+<li>
+<div class="c-head"><span class="c-role">商业咨询分析师 <span class="employer">@ Redteam Projects</span></span>
+<span class="c-date">2025 年 5 月至 7 月</span></div>
+<p class="c-gist">为咨询公司开展商业分析与财务建模</p>
+</li>
+<li class="edu">
+<div class="c-head"><span class="c-role">经济学学士 <span class="school">· UBC<span class="school-full"> 温哥华经济学院</span></span></span>
+<span class="c-date"><span class="sr-only">毕业于 </span>2024 年 5 月</span></div>
+<p class="c-gist">辅修商科，以优异成绩毕业</p>
+</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="writing-heading" id="writing">
+<div class="region light">
+<button class="wild play" data-resident="0" type="button"><canvas></canvas></button>
+<span>灯塔</span>
+<button class="quest play" data-book="0" type="button"><canvas height="13" width="15"></canvas><span></span></button>
+</div>
+<div class="cover">
+<div>
+<h2 class="section-title" id="writing-heading">文章</h2>
+<h3><a href="writing/optum-revenue/">Optum 的收入为什么相差 54.8 亿美元？</a></h3>
+<p>三项业务的收入加起来，和联合健康集团披露的数字不一样。两边都算对了。</p>
+<a class="read" href="writing/optum-revenue/">跟着算一遍 <span aria-hidden="true">→</span></a>
+</div>
+<figure class="ledger">
+<figcaption>Optum · 2025 财年 · 十亿美元</figcaption>
+<div>三项业务合计 <b>276.10</b></div>
+<div>披露收入 <b>270.62</b></div>
+<div class="sum">差额 <b>5.48</b></div>
+<small>联合健康集团 · 2025 年 10-K 年报</small>
+</figure>
+</div>
+<p class="more-work"><span>数据质量</span><a href="writing/sales-cleanup/">一笔重复订单、一个空格，销售额怎么变了？ →</a></p>
+</section>
+<section aria-labelledby="method-heading" id="how-i-work">
+<div class="region mill">
+<button class="wild play" data-resident="1" type="button"><canvas></canvas></button>
+<span>水磨坊</span>
+<button class="quest play" data-book="1" type="button"><canvas height="13" width="15"></canvas><span></span></button>
+</div>
+<div>
+<h2 class="section-title" id="method-heading">工作方法</h2>
+<h3><a href="how-i-work/#challenge-an-idea">五个 AI 智能体，谁有投票权？ <span aria-hidden="true">→</span></a></h3>
+<p>其中两个事先分好了正反方，这对投票有什么影响？</p>
+</div>
+<div class="method-links">
+<a href="how-i-work/#check-a-filing">我怎么核对 10-K 年报 <span>→</span></a>
+<a href="how-i-work/#check-a-file">我怎么检查销售数据 <span>→</span></a>
+</div>
+</section>
+<section id="open-source">
+<span class="kicker"><i data-icon="bag"></i> 小岛工坊</span><h2 class="section-title world-title">开源项目</h2>
+<p class="more-work"><a href="lab/">动手试试 →</a> 四个浏览器演示</p>
+<div class="demo">
+<div class="demo-copy" id="trCap0">
+<h3>这份销售数据可靠吗？</h3>
+<p>一笔订单出现了两次。一个多余的空格让系统把 East 当成了两个地区。还没开始画图，报表就可能已经出错了。</p>
+<a href="https://github.com/haiiibin/data-profiler-mcp/blob/main/examples/sample.csv">查看 CSV 样本 ↗</a>
+</div>
+<div class="demo-copy" hidden="" id="trCap1">
+<h3>什么证据会改变投资判断？</h3>
+<p>三个智能体独立判断，另外两个分别为正反方辩护。研究报告把论点和投票分开列出，并说明哪些证据会改变结论。</p>
+<a href="https://github.com/haiiibin/claude-multi-agent-investing/blob/main/.claude/commands/research.md">查看研究流程 ↗</a>
+</div>
+<div class="transcript">
+<div class="tr-bar">
+<span aria-hidden="true" class="tr-dots"><i></i><i></i><i></i></span>
+<div aria-label="项目示例" class="tr-tabs" role="tablist">
+<button aria-controls="trPanel0" aria-selected="true" class="tr-tab" id="trTab0" role="tab" type="button">数据质量</button>
+<button aria-controls="trPanel1" aria-selected="false" class="tr-tab" id="trTab1" role="tab" tabindex="-1" type="button">投资研究</button>
+</div>
+</div>
+<div aria-labelledby="trTab0" id="trPanel0" role="tabpanel">
+<pre><span class="c-prompt">&gt;</span> <span class="c-cmd">检查 examples/sample.csv</span>
+<span class="c-mut">21 行 · 8 列 · 5 项异常</span>
+
+<span class="c-agent">coupon</span>       缺失率 85.7%
+<span class="c-agent">orders</span>       1 行重复
+<span class="c-agent">order_date</span>   日期以文本存储
+<span class="c-agent">currency</span>     只有一个取值
+<span class="c-agent">region</span>       1 个多余空格</pre>
+</div>
+<div aria-labelledby="trTab1" hidden="" id="trPanel1" role="tabpanel">
+<pre><span class="c-prompt">&gt;</span> <span class="c-cmd">/research NVDA</span>
+<span class="c-mut">流程示例 · 五种视角</span>
+
+<span class="c-agent">Buffett</span>   竞争优势
+<span class="c-agent">Munger</span>    放弃投资的理由
+<span class="c-agent">Burry</span>     价值与催化因素
+<span class="c-agent">Bull</span>      最有力的看多论据
+<span class="c-agent">Bear</span>      最有力的看空论据</pre>
+</div>
+</div>
+</div>
+<div class="os-grid">
+<article class="os-card">
+<h3><a href="https://github.com/haiiibin/data-profiler-mcp">Data Profiler <span aria-hidden="true">↗</span></a></h3>
+<p>检查文件里的缺失值和重复行，比较两份数据，找出占用过多内存的列。</p>
+<p class="os-stack">Python · pandas · MCP · <a href="https://pypi.org/project/data-profiler-mcp/">PyPI</a></p>
+</article>
+<article class="os-card">
+<h3><a href="https://github.com/haiiibin/claude-multi-agent-investing">Claude Multi-Agent Investing <span aria-hidden="true">↗</span></a></h3>
+<p>分析单只股票，或汇总多个加拿大账户的持仓。13 条指令可调用 12 个智能体进行分析，工具不执行交易。</p>
+<p class="os-stack">Claude Code · Python · MCP</p>
+</article>
+<article class="os-card">
+<h3><a href="https://github.com/haiiibin/acb-tax-mcp">Canadian Cost Base Calculator <span aria-hidden="true">↗</span></a></h3>
+<p>从券商导出记录计算调整后成本基数和资本利得，标记可能触发加拿大表面亏损规则的交易，供人工复核。</p>
+<p class="os-stack">Python · Decimal · MCP · <a href="https://pypi.org/project/acb-tax-mcp/">PyPI</a></p>
+</article>
+<article class="os-card">
+<h3><a href="https://github.com/haiiibin/vlog-pipeline">Vlog Pipeline <span aria-hidden="true">↗</span></a></h3>
+<p>从手机视频中挑选镜头，按需添加中文字幕，生成竖屏初稿。在本地网页中就能决定保留哪些片段。</p>
+<p class="os-stack">Python · FastAPI · ffmpeg</p>
+</article>
+</div>
+<p class="contributions" id="contributions">我给 <a href="https://github.com/dgunning/edgartools/pull/2218">EdgarTools</a> 加了一个工具，用来核对各业务分部的收入与公司 10-K 年报总额。 <a href="writing/optum-revenue/">看看 Optum 的案例</a>。我还参与了 <a href="https://github.com/unit8co/darts/pull/3167">Darts</a>、<a href="https://github.com/coin-or/pulp/pull/936">PuLP</a> 和 <a href="https://github.com/Alex2Yang97/yahoo-finance-mcp/pull/17">yahoo-finance-mcp</a> 的开发，帮助用户用更短的时间序列训练模型、复现优化结果，以及查找不同股份类别的股票代码。</p>
+</section>
+<section aria-labelledby="map-title" id="project-map">
+<div class="region peak">
+<button class="wild play" data-resident="2" type="button"><canvas></canvas></button>
+<span>雪峰山口</span>
+<button class="quest play" data-book="2" type="button"><canvas height="13" width="15"></canvas><span></span></button>
+</div>
+<h2 class="section-title" id="map-title"><span id="projects">项目地图</span></h2>
+<div aria-label="按主题筛选项目" class="tl-chips" id="pmChips" role="group"></div>
+<div class="pm-years" id="pmYears">
+<div class="pm-year">
+<div class="pm-y">2025</div>
+<div class="pm-items">
+<article class="proj" data-date="2025 年 1 月至 2 月" data-topic="forecasting" id="yvr_energy">
+<h3><b>温哥华国际机场能耗预测</b><small>预测误差 1.7%（MAPE）</small></h3>
+<div class="proj-body">
+<p>我用温哥华国际机场 14 年的月度能耗数据预测未来三年的需求。季节性 ARIMA 模型在留出的测试月份上，平均绝对百分比误差为 1.7%。</p>
+<a href="https://github.com/haiiibin/Vancouver-International-Airport-Energy-Consumption-Forecasting" rel="noopener" target="_blank">查看 GitHub ↗</a>
+<a href="https://haiiibin.github.io/Vancouver-International-Airport-Energy-Consumption-Forecasting/analysis/yvr_forecasting_analysis.html" rel="noopener" target="_blank">查看在线分析 ↗</a>
+</div>
+</article>
+</div>
+</div>
+<div class="pm-year">
+<div class="pm-y">2024</div>
+<div class="pm-items">
+<article class="proj" data-date="2024 年 10 月至 12 月" data-topic="optimization" id="school_bus_optimization">
+<h3><b>校车路线优化</b><small>2,000 名学生 · 29 辆校车</small></h3>
+<div class="proj-body">
+<p>在模拟学校关闭的情境中，我用混合整数规划为 2,000 名学生重新分配学校，同时满足容量、年级均衡和通勤限制。冬季可步行上学的学生减少后，预计年成本从 $1,728,000 升至 $2,112,500。</p>
+<a href="https://github.com/haiiibin/school-bus-route-optimization" rel="noopener" target="_blank">查看 GitHub ↗</a>
+</div>
+</article>
+<article class="proj" data-date="2024 年 9 月至 10 月" data-topic="research" id="health_service_10k">
+<h3><b>医疗行业竞争格局</b><small>5,481 份 10-K 年报 · 358 家公司</small></h3>
+<div class="proj-body">
+<p>我比较了美国医疗企业 27 年的公开报告，通过 TF-IDF、Word2Vec 和余弦相似度找到服务描述相近的公司，识别 HCA Healthcare 的潜在竞争对手。</p>
+<a href="https://github.com/haiiibin/health-service-industry-analysis" rel="noopener" target="_blank">查看 GitHub ↗</a>
+</div>
+</article>
+</div>
+</div>
+</div>
+</section>
+<section id="skills">
+<div class="region sky">
+<button class="wild play" data-resident="2" type="button"><canvas></canvas></button>
+<span>天文台</span>
+</div>
+<h2 class="section-title world-title">技能</h2>
+<div class="skills-grid">
+<div class="radar-col">
+<div aria-label="选择对比岗位" class="radar-chips" id="radarChips" role="group"></div>
+<svg aria-label="七项技能自评，满分五分" id="radar" role="group" viewBox="0 0 460 330"></svg>
+<div class="radar-legend">
+<span class="item"><span class="k"></span>技能自评</span>
+<span class="item" hidden="" id="roleLegend"><span class="k arch"></span><span id="roleLabel"></span></span>
+</div>
+<p aria-live="polite" class="radar-note" id="radarNote">选择岗位对比技能分布，或点选图上的节点查看分数。</p>
+<p class="skill-path" hidden=""><i data-icon="star"></i><a></a></p>
+</div>
+<div class="skill-party">
+<article>
+<button class="wild play" data-resident="0" type="button"><canvas aria-hidden="true"></canvas></button>
+<div>
+<span class="trait play"></span>
+<h3>战略与财务</h3>
+<ul class="skill-terms" role="list"><li>市场研究</li><li>竞争分析</li><li>财务建模</li></ul>
+<a href="writing/optum-revenue/">追溯 Optum 的收入差额 →</a>
+</div>
+</article>
+<article>
+<button class="wild play" data-resident="1" type="button"><canvas aria-hidden="true"></canvas></button>
+<div>
+<span class="trait play"></span>
+<h3>数据分析</h3>
+<ul class="skill-terms" role="list"><li>Python</li><li>SQL</li><li>Power BI</li><li>预测</li><li>优化</li></ul>
+<a href="how-i-work/#check-a-file">找出重复订单 →</a>
+</div>
+</article>
+<article>
+<button class="wild play" data-resident="2" type="button"><canvas aria-hidden="true"></canvas></button>
+<div>
+<span class="trait play"></span>
+<h3>人工智能</h3>
+<ul class="skill-terms" role="list"><li>AI 智能体</li><li>MCP</li><li>大模型工作流</li><li>自动化</li></ul>
+<a href="how-i-work/#challenge-an-idea">看看哪些智能体有投票权 →</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+<div class="post-office play">
+<canvas aria-hidden="true" height="36" width="40"></canvas>
+<div><span class="kicker">海港邮局</span><h2 class="world-title">联系我</h2></div>
+<button class="write-letter" type="button"><i data-icon="letter"></i>给 Allen 留言</button>
+</div>
+<div class="contact">
+<a class="copy-email" href="mailto:haibiny123@gmail.com">haibiny123@gmail.com</a>
+<a href="https://www.linkedin.com/in/haiiibin" rel="noopener" target="_blank">LinkedIn</a>
+<a href="https://github.com/haiiibin" rel="noopener" target="_blank">GitHub</a>
+</div>
+<p class="fineprint">© 2026 Allen Yu · 加拿大温哥华 · <a href="https://github.com/haiiibin/haiiibin.github.io/blob/main/zh/index.html">查看源码 ↗</a><span class="feed-links"><a href="/zh/feed.xml" type="application/rss+xml">订阅 RSS</a><a href="https://github.com/haiiibin/harbour-island">使用小岛模板 ↗</a></span></p>
+</footer>
+</main>
+<div aria-live="polite" id="tip" role="status"></div>
+<aside aria-hidden="true" aria-label="项目详情" aria-modal="true" id="panel" role="dialog"></aside>
+<span aria-live="polite" class="sr-only" id="sr"></span>
+<script>
+(function(){
+  "use strict";
+
+  const REDUCE = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---- Transcript typewriter: panels replay line-by-line when first seen ----
+  const typePanel = panel => {
+    const pre = panel.querySelector("pre");
+    if(!pre || panel.dataset.typed) return;
+    panel.dataset.typed = "run";
+    const full = pre.innerHTML;
+    const done = () => {
+      pre.innerHTML = full;
+      pre.style.minHeight = "";
+      panel.dataset.typed = "done";
+    };
+    if(REDUCE){ done(); return; }
+    const lines = full.split("\n");
+    pre.style.minHeight = pre.offsetHeight + "px";   // reserve room: no layout jump while typing
+    let i = 0;
+    pre.innerHTML = '<span class="type-cursor"></span>';
+    const tick = setInterval(() => {
+      i++;
+      if(i >= lines.length){ clearInterval(tick); done(); return; }
+      pre.innerHTML = lines.slice(0, i).join("\n") + '\n<span class="type-cursor"></span>';
+    }, 65);
+  };
+  let transcriptSeen = false;
+  const typeVisiblePanel = () => {
+    const p = [...document.querySelectorAll('[id^="trPanel"]')].find(x => !x.hidden);
+    if(p) typePanel(p);
+  };
+
+  // ---- Transcript tabs: one card, two tool runs ----
+  (function trTabs(){
+    const tabs = [...document.querySelectorAll(".tr-tab")];
+    if(!tabs.length) return;
+    const select = i => {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute("aria-controls"));
+        if(panel) panel.hidden = !on;
+        const cap = document.getElementById("trCap" + j);
+        if(cap) cap.hidden = !on;
+      });
+      if(transcriptSeen) typeVisiblePanel();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(i));
+      t.addEventListener("keydown", e => {
+        if(e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        const n = (i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+        tabs[n].focus(); select(n);
+      });
+    });
+    // start the replay only once HALF the card is on screen: on tall viewports the
+    // card peeks above the fold and a lower threshold would self-play before anyone looks
+    const card = document.querySelector(".transcript");
+    if(card && "IntersectionObserver" in window){
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if(e.isIntersecting){ transcriptSeen = true; typeVisiblePanel(); io.disconnect(); }
+      }), { threshold: 0.5 });
+      io.observe(card);
+    } else { transcriptSeen = true; typeVisiblePanel(); }
+  })();
+
+  // ---- Hero eyebrow typewriter (enhancement only; no-JS shows plain text) ----
+  (function eyebrowType(){
+    if(REDUCE) return;
+    const el = document.querySelector(".eyebrow");
+    if(!el) return;
+    const text = el.textContent;
+    el.textContent = "";
+    const cur = document.createElement("span");
+    cur.className = "type-cursor";
+    el.appendChild(cur);
+    let i = 0;
+    const tick = setInterval(() => {
+      i++;
+      el.firstChild ? el.insertBefore(document.createTextNode(text[i-1]), cur) : null;
+      if(i >= text.length){
+        clearInterval(tick);
+        setTimeout(() => cur.remove(), 1600);
+      }
+    }, 26);
+  })();
+
+  // ---- Particle constellation backdrop (light-tuned, pauses when tab hidden) ----
+  (function particles(){
+    if(REDUCE || !document.createElement("canvas").getContext) return;
+    const cv = document.createElement("canvas");
+    cv.id = "bg"; cv.setAttribute("aria-hidden", "true");
+    document.body.prepend(cv);
+    const ctx = cv.getContext("2d");
+    let W, H, pts = [];
+    const DPR = Math.min(window.devicePixelRatio || 1, 2);
+    // theme-aware colors: brighter steps on the dark ground
+    let C;
+    const recolor = () => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      C = dark
+        ? { link:"116,166,235", linkA:.2,  dot:"rgba(116,166,235,.5)", dotG:"rgba(52,204,150,.5)"  }
+        : { link:"42,120,214",  linkA:.26, dot:"rgba(42,120,214,.5)",  dotG:"rgba(27,175,122,.55)" };
+    };
+    recolor();
+    window.__particlesRecolor = recolor;
+    function resize(){
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = W * DPR; cv.height = H * DPR;
+      cv.style.width = W + "px"; cv.style.height = H + "px";
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      const n = Math.max(34, Math.min(110, Math.round(W * H / 17000)));
+      pts = Array.from({length: n}, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4,
+        g: Math.random() < .22                        // some green, mostly blue
+      }));
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    const LINK = 130;
+    let running = true;
+    document.addEventListener("visibilitychange", () => {
+      running = !document.hidden;
+      if(running) requestAnimationFrame(frame);
+    });
+    function frame(){
+      if(!running) return;
+      ctx.clearRect(0, 0, W, H);
+      for(const p of pts){
+        p.x += p.vx; p.y += p.vy;
+        if(p.x < 0) p.x = W; else if(p.x > W) p.x = 0;
+        if(p.y < 0) p.y = H; else if(p.y > H) p.y = 0;
+      }
+      ctx.lineWidth = 1;
+      for(let a = 0; a < pts.length; a++){
+        for(let b = a + 1; b < pts.length; b++){
+          const dx = pts[a].x - pts[b].x, dy = pts[a].y - pts[b].y;
+          const d = Math.hypot(dx, dy);
+          if(d < LINK){
+            ctx.strokeStyle = "rgba(" + C.link + "," + ((1 - d / LINK) * C.linkA).toFixed(3) + ")";
+            ctx.beginPath(); ctx.moveTo(pts[a].x, pts[a].y); ctx.lineTo(pts[b].x, pts[b].y); ctx.stroke();
+          }
+        }
+      }
+      for(const p of pts){
+        ctx.fillStyle = p.g ? C.dotG : C.dot;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2.1, 0, Math.PI * 2); ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  // ---- Scroll entrance: gentle one-time fade-up per section (JS-added, so
+  //      no-JS visitors and reduced-motion users always see everything) ----
+  (function fadeUp(){
+    if(!("IntersectionObserver" in window)) return;
+    const els = ["writing","how-i-work","open-source","career","project-map","skills"]
+      .map(id => document.getElementById(id)).filter(Boolean);
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -6% 0px", threshold: 0 });
+    const vh = window.innerHeight;
+    els.forEach(el => {
+      el.classList.add("fx");
+      if(el.getBoundingClientRect().top < vh * 0.92) el.classList.add("in"); // in view at load: no entrance
+      else io.observe(el);
+    });
+  })();
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+.topbar .locale {flex:none;font:600 13px/1.2 system-ui,sans-serif;white-space:nowrap;letter-spacing:0;color:var(--ink);padding:10px 2px;text-decoration:none}
+.topbar .locale:hover,.topbar .locale:focus-visible,.locale-hint:hover {text-decoration:underline;text-underline-offset:4px}
+.welcome .locale-hint {display:inline-block;color:inherit;font:600 13px/1.6 system-ui,sans-serif;margin-top:10px}
+.feed-links {display:inline-flex;align-items:center;gap:16px;flex-wrap:wrap}
+.fineprint .feed-links {margin-inline-start:16px}
+:lang(zh-Hans):is(h1,h2,h3,p,.kicker,.category,.eyebrow,.discipline,.world-title,.section-title) {letter-spacing:normal;text-wrap:pretty}
+html[lang=zh-Hans] .reading :is(p,li) {line-height:1.85}
+html[lang=zh-Hans] .reading h1 {line-height:1.24}
+html[lang=zh-Hans] :is(.welcome,.hero-inner,.region,.site-footer) {text-transform:none}
+@media (min-width:661px) and (max-width:1060px) {
+  .topbar .tb-in {gap:clamp(8px,1.32vw,14px)}
+  .topbar .tb-in .navlinks {gap:clamp(8px,1.44vw,16px)}
+}
+@media (min-width:661px) and (max-width:870px) {
+  .topbar .tb-in .navlinks a,.topbar .locale {font-size:12px}
+  .topbar .guide-key span,.topbar .island-link::before,.topbar .island-link canvas {display:none}
+}
+@media (max-width:660px) {
+  .topbar .tb-in {column-gap:9px}
+  .fineprint .feed-links {display:flex;margin:10px 0 0}
+  .topbar .locale {font-size:12px}
+}
+@media (max-width:390px) {
+  .topbar .tb-in {column-gap:6px}
+  .topbar .tb-in .island-link canvas,.topbar .guide-key span {display:none}
+}
+@media print {.locale,.locale-hint,.feed-links {display:none!important}}
+@media (max-width:350px) {
+  html:not(.professional) .topbar .tb-in {gap:5px;width:calc(100% - 24px)}
+  html:not(.professional) .topbar .brand {font-size:17px;gap:4px}
+  html:not(.professional) .topbar .guide-key b {display:none}
+  html:not(.professional) .topbar .guide-key {padding-inline:4px;min-width:32px}
+}

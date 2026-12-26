@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<!-- Hand-coded static pages. No build step. -->
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="用 21 行销售数据试试去重和清理空格。看看哪一项会改变销售总额，哪一项只会影响地区分组。" name="description"/>
+<link href="https://haiiibin.github.io/zh/writing/sales-cleanup/" rel="canonical"/>
+<meta content="Allen Yu" name="author"/>
+<meta content="Allen Yu" property="og:site_name"/>
+<meta content="一笔重复订单、一个空格，销售额怎么变了？ | Allen Yu" property="og:title"/>
+<meta content="用 21 行销售数据试试去重和清理空格。看看哪一项会改变销售总额，哪一项只会影响地区分组。" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://haiiibin.github.io/zh/writing/sales-cleanup/" property="og:url"/>
+<meta content="https://haiiibin.github.io/images/share-sales.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="一笔重复订单、一个空格，销售额怎么变了？ | Allen Yu" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="一笔重复订单、一个空格，销售额怎么变了？ | Allen Yu" name="twitter:title"/>
+<meta content="用 21 行销售数据试试去重和清理空格。看看哪一项会改变销售总额，哪一项只会影响地区分组。" name="twitter:description"/>
+<meta content="https://haiiibin.github.io/images/share-sales.png" name="twitter:image"/>
+<meta content="一笔重复订单、一个空格，销售额怎么变了？ | Allen Yu" name="twitter:image:alt"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "name": "一笔重复订单、一个空格，销售额怎么变了？ | Allen Yu",
+  "url": "https://haiiibin.github.io/zh/writing/sales-cleanup/",
+  "description": "用 21 行销售数据试试去重和清理空格。看看哪一项会改变销售总额，哪一项只会影响地区分组。",
+  "inLanguage": "zh-Hans",
+  "image": "https://haiiibin.github.io/images/share-sales.png",
+  "author": {
+    "@type": "Person",
+    "name": "Allen Yu",
+    "alternateName": "Haibin Yu",
+    "@id": "https://haiiibin.github.io/#allen",
+    "url": "https://haiiibin.github.io/"
+  },
+  "headline": "一笔重复订单、一个空格，销售额怎么变了？",
+  "mainEntityOfPage": "https://haiiibin.github.io/zh/writing/sales-cleanup/",
+  "dateModified": "2026-12-26",
+  "datePublished": "2026-12-26"
+}
+</script>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='17' height='6' rx='2' fill='%232a78d6'/%3E%3Crect x='9' y='16' width='20' height='6' rx='2' fill='%231baf7a'/%3E%3Crect x='5' y='25' width='12' height='5' rx='2' fill='%23eda100'/%3E%3C/svg%3E" rel="icon"/>
+<title>一笔重复订单、一个空格，销售额怎么变了？ | Allen Yu</title>
+<script>
+document.documentElement.classList.add("js");
+/* Paint the saved (or OS-preferred) theme before first render to avoid a flash */
+(function(){
+  try {
+    var t = localStorage.getItem("theme");
+    if(t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch(e){ document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
+<link href="/site.css?v=lab1" rel="stylesheet"/>
+<link href="/chat.css" rel="stylesheet"/>
+<link data-island="" href="/field-notes.css?v=lab1" rel="stylesheet"/>
+<link data-island="" href="/world.css?v=lab1" rel="stylesheet"/>
+<script src="../../reading.js?v=lab1"></script>
+<script defer="" src="../../site.js?v=lab1"></script>
+<script defer="" src="../../chat.js?v=lab1"></script>
+<script defer="" src="../../coast.js"></script>
+<script defer="" src="../../field-notes.js?v=lab1"></script>
+<script defer="" src="../../world.js?v=lab1"></script>
+<link href="/discovery.css?v=lab1" rel="stylesheet"/>
+<script defer="" src="../../discovery.js?v=lab1"></script>
+<!-- languages -->
+<link rel="alternate" hreflang="en" href="https://haiiibin.github.io/writing/sales-cleanup/">
+<link rel="alternate" hreflang="zh-Hans" href="https://haiiibin.github.io/zh/writing/sales-cleanup/">
+<link rel="alternate" hreflang="x-default" href="https://haiiibin.github.io/writing/sales-cleanup/">
+<link rel="alternate" type="application/rss+xml" title="Allen Yu · 中文" href="https://haiiibin.github.io/zh/feed.xml">
+<link rel="stylesheet" href="/language.css?v=1">
+<script defer src="/language.js?v=1"></script>
+<!-- /languages -->
+</head>
+<body class="article-world">
+<nav aria-label="主导航" class="topbar">
+<div class="tb-in">
+<a class="brand" href="../../index.html#top"><span aria-hidden="true" class="mark"><canvas height="36" width="40"></canvas></span>Allen Yu</a>
+<button aria-controls="navlinks" aria-expanded="false" class="menu-btn" type="button">菜单</button>
+<div class="navlinks" id="navlinks">
+<a href="../../index.html#career">经历</a>
+<a href="../../index.html#writing">文章</a>
+<a href="../../index.html#how-i-work">工作方法</a>
+<a href="../../index.html#open-source">项目</a>
+<a href="../../index.html#skills">技能</a>
+</div>
+<button aria-label="打开精灵与进化图鉴" class="guide-key play" data-book="list" type="button"><i data-icon="book"></i> <span>精灵图鉴</span> <b>0/6</b></button>
+<a class="locale" hreflang="en" lang="en" href="/writing/sales-cleanup/" aria-label="Read in English">EN</a>
+    <button aria-label="切换到深色主题" class="theme-btn" id="themeBtn" type="button">☾</button>
+</div>
+</nav>
+<main class="wrap reading">
+<header>
+<div class="journal-cover mill">
+<div><a href="../../index.html#top">海港岛</a><b>水磨坊</b></div>
+<button class="wild play" data-resident="1" type="button"><canvas height="28" width="28"></canvas></button>
+</div>
+<p class="eyebrow">数据质量 · Allen Yu · 2026 年 12 月 26 日</p>
+<h1>一笔重复订单、一个空格，销售额怎么变了？</h1>
+<p>一笔重复订单让销售总额多了 305 加元。East 后面的空格让这个地区少算了 66.30 加元。只有一项修正会改变总额。</p>
+<button class="quest play" data-book="1" type="button"><canvas height="13" width="15"></canvas><span></span></button>
+</header>
+<section>
+<h2>把两项修正分开试</h2>
+<p>我把两个错误都放进了一份 21 行的 <a href="https://github.com/haiiibin/data-profiler-mcp/blob/main/examples/sample.csv">销售样本</a>。在动手之前，猜猜哪些数字会变？</p>
+<figure class="ledger" id="sales-demo">
+<figcaption>销售样本 · 加元</figcaption>
+<div>销售总额 <b id="sales-total">3,523.74</b></div>
+<div>精确匹配 East <b id="east-total">354.90</b></div>
+<button aria-pressed="false" hidden="" type="button"><span>移除重复订单</span><span>−305.00</span></button>
+<button aria-pressed="false" hidden="" type="button"><span>去掉地区名首尾空格</span><span>East 增加 66.30</span></button>
+<small aria-live="polite" id="sales-result">原始样本 · 21 行</small>
+</figure>
+<p>订单 1015 的两条记录在八列数据上完全一致，都来自 West，金额都是 305 加元。删掉其中一条，总额从 3,523.74 降到 3,218.74 加元，East 的数字没变。</p>
+<p>如果拿到真实的导出文件，我会先核实每一行代表什么。同一笔订单里可能有两条一模一样的明细。看到明细编号或收据后，我才会决定是否删除。</p>
+</section>
+<section>
+<h2>另外 66.30 加元去了哪里？</h2>
+<p>订单 1010 已经计入总额。但精确匹配 <code>East</code> 时会漏掉它，因为它的地区名末尾多了一个空格。去掉空格后，East 的销售额从 354.90 增至 421.20 加元。</p>
+<figure class="ledger">
+<figcaption>订单 1010 · 地区字段</figcaption>
+<div>导入时 <b>East<span aria-label="末尾空格">␣</span></b></div>
+<div>去掉空格后 <b>East</b></div>
+<div class="sum">销售总额变化 <b>CAD 0.00</b></div>
+</figure>
+<p>还有四行完全没有地区信息。它们仍然计入总额。我会把它们归到“未知”一组，这样各地区加总和总额能对上，也不用猜测地点。</p>
+</section>
+<section>
+<h2>看图表之前，我先检查什么？</h2>
+<p>每次修改前后，我会比较行数、销售总额和一个受影响分组的合计。如果去掉标签末尾的空格后总额也变了，我会检查是不是筛选或关联操作丢了记录。</p>
+<p class="caption">复核时，请运行 <code>profile_dataset</code> 和 <code>detect_quality_issues</code>，样本文件为 <code>examples/sample.csv</code>，工具见 <a href="https://github.com/haiiibin/data-profiler-mcp">Data Profiler MCP ↗</a>。页面上的开关使用公开样本的汇总值，无需上传文件。</p>
+</section>
+<div class="story-nav"><button class="card-action copy-story" type="button">复制链接</button><a href="../../lab/index.html">去实验室试试 →</a><small role="status"></small></div>
+<aside class="return-path play"><i data-icon="compass"></i><a href="../../index.html#career">回到小岛路线</a><button data-book="list" type="button">查看我的伙伴</button></aside>
+<footer class="site-footer"><a href="../../index.html#top">← Allen Yu</a><a href="../../index.html#open-source">探索项目 →</a><span class="feed-links"><a href="/zh/feed.xml" type="application/rss+xml">订阅 RSS</a></span></footer>
+</main>
+</body>
+</html>

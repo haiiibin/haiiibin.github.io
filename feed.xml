@@ -1,0 +1,154 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Allen Yu · Research notes</title>
+    <link>https://haiiibin.github.io/#writing</link>
+    <description>Field notes on financial analysis, data quality and AI research.</description>
+    <language>en</language>
+    <atom:link href="https://haiiibin.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>One duplicate, one space, two different sales totals</title>
+      <link>https://haiiibin.github.io/writing/sales-cleanup/</link>
+      <guid isPermaLink="true">https://haiiibin.github.io/writing/sales-cleanup/</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0800</pubDate>
+      <description>A duplicate order inflated sales by CAD 305. A space after “East” hid CAD 66.30 from the region. Only one fix changes the grand total.</description>
+      <content:encoded>&lt;header&gt;
+
+
+
+&lt;p&gt;A duplicate order inflated sales by CAD 305. A space after “East” hid CAD 66.30 from the region. Only one fix changes the grand total.&lt;/p&gt;
+
+&lt;/header&gt;
+&lt;section&gt;
+&lt;h2&gt;Try each fix separately&lt;/h2&gt;
+&lt;p&gt;I put both errors in a 21-row &lt;a href="https://github.com/haiiibin/data-profiler-mcp/blob/main/examples/sample.csv"&gt;sample sales file&lt;/a&gt;. Before you touch either switch, which number would you expect to move?&lt;/p&gt;
+&lt;figure&gt;
+&lt;h3&gt;Sample sales · CAD&lt;/h3&gt;
+&lt;p&gt;All sales &lt;b&gt;3,523.74&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Exact match for East &lt;b&gt;354.90&lt;/b&gt;&lt;/p&gt;
+
+
+&lt;small&gt;Original sample · 21 rows&lt;/small&gt;
+&lt;/figure&gt;
+&lt;p&gt;The two copies of order 1015 match across all eight columns. Both show a sale of CAD 305 in the West. Remove one copy and the total drops from CAD 3,523.74 to CAD 3,218.74. East stays put.&lt;/p&gt;
+&lt;p&gt;With a live export, I’d check what each row represents first. A single order can legitimately have two identical line items. I’d want the line IDs or a receipt before dropping a row.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;Where did the other CAD 66.30 go?&lt;/h2&gt;
+&lt;p&gt;Order 1010 is already in the grand total. An exact match for &lt;code&gt;East&lt;/code&gt; misses it because its region ends with a space. Trim that label and East moves from CAD 354.90 to CAD 421.20.&lt;/p&gt;
+&lt;figure&gt;
+&lt;h3&gt;Order 1010 · region field&lt;/h3&gt;
+&lt;p&gt;As imported &lt;b&gt;East&lt;span&gt;␣&lt;/span&gt;&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;After trimming &lt;b&gt;East&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Change in total sales &lt;b&gt;CAD 0.00&lt;/b&gt;&lt;/p&gt;
+&lt;/figure&gt;
+&lt;p&gt;Four more rows have no region at all. They still count toward total sales. I’d keep them in an “Unknown” group so the regional report adds up without inventing a location.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;What I check before trusting the chart&lt;/h2&gt;
+&lt;p&gt;I compare row counts, the grand total and the total for one affected group before and after each edit. If trimming a label moves the grand total, I look for a filter or a join that dropped rows.&lt;/p&gt;
+&lt;p&gt;To reproduce the checks, run &lt;code&gt;profile_dataset&lt;/code&gt; and &lt;code&gt;detect_quality_issues&lt;/code&gt; on &lt;code&gt;examples/sample.csv&lt;/code&gt; in &lt;a href="https://github.com/haiiibin/data-profiler-mcp"&gt;Data Profiler MCP ↗&lt;/a&gt;. The switches here use the published sample totals. No file upload is needed.&lt;/p&gt;
+&lt;/section&gt;&lt;p&gt;&lt;a href="https://haiiibin.github.io/writing/sales-cleanup/"&gt;Try the interactive example →&lt;/a&gt;&lt;/p&gt;</content:encoded>
+    </item>
+    <item>
+      <title>How I work</title>
+      <link>https://haiiibin.github.io/how-i-work/</link>
+      <guid isPermaLink="true">https://haiiibin.github.io/how-i-work/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0800</pubDate>
+      <description>Three checks I use when an AI assistant helps with research. Each starts with a question I want to be able to answer myself.</description>
+      <content:encoded>&lt;header&gt;
+
+
+
+&lt;p&gt;Three checks I use when an AI assistant helps with research. Each starts with a question I want to be able to answer myself.&lt;/p&gt;
+
+
+&lt;/header&gt;
+&lt;section&gt;
+&lt;h2&gt;Five AI agents weigh in. Who gets a vote?&lt;/h2&gt;
+&lt;p&gt;When I ask one agent to argue for an investment and another to argue against it, I already know which side each will take. Counting both responses as independent opinions would tell me very little.&lt;/p&gt;
+&lt;p&gt;My research workflow gives the other three agents a different job. One looks for a competitive advantage, one works backwards from what could go wrong, and one looks for a gap between price and value and a reason it might close. Each can come out positive, negative or neutral.&lt;/p&gt;
+&lt;details&gt;
+&lt;summary&gt;What if one side has no case?&lt;/summary&gt;
+&lt;p&gt;The two advocates usually contribute arguments only. If the assigned optimist can’t make a credible case, the workflow counts a negative signal. The reverse applies when the skeptic has no case. If all three independent views are neutral, the report flags insufficient evidence and asks what would change each view.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;Imagine a supplier whose biggest customer is about to renew a contract. This is a hypothetical example. The strongest argument against the investment might be that the customer can switch vendors easily. I’d want to see contract terms and renewal history before I trusted that claim.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/haiiibin/claude-multi-agent-investing/blob/main/.claude/commands/research.md"&gt;Read the five roles and voting rules ↗&lt;/a&gt;&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;Does the breakdown match the filing?&lt;/h2&gt;
+&lt;p&gt;I keep the company, reporting period, unit and row label beside each figure. When the table contains a subtotal I check its components first, then use the subtotal once in the group calculation.&lt;/p&gt;
+&lt;p&gt;For Optum, the same table has two rows of eliminations at different levels. A flat list of numbers loses the distinction. Knowing which adjustment belongs to which subtotal makes the calculation reproducible.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://haiiibin.github.io/writing/optum-revenue/"&gt;Try the Optum reconciliation →&lt;/a&gt;&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;Did the cleanup change sales or just the grouping?&lt;/h2&gt;
+&lt;p&gt;In my sample sales file, order 1015 appears twice. Another row has a space after “East”. Try the two corrections separately and watch which total moves.&lt;/p&gt;
+&lt;figure&gt;
+&lt;h3&gt;Sample sales · CAD&lt;/h3&gt;
+&lt;p&gt;All sales &lt;b&gt;3,523.74&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Exact match for East &lt;b&gt;354.90&lt;/b&gt;&lt;/p&gt;
+
+
+&lt;small&gt;Original sample · 21 rows&lt;/small&gt;
+&lt;/figure&gt;
+&lt;p&gt;The duplicate changes the grand total. Trimming the space puts CAD 66.30 back under East without adding a dollar to the file. In real data I’d check the order’s line items before removing a row. The same order ID can legitimately appear more than once.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://haiiibin.github.io/writing/sales-cleanup/"&gt;Read the full sales case →&lt;/a&gt; · &lt;a href="https://github.com/haiiibin/data-profiler-mcp/blob/main/examples/sample.csv"&gt;Inspect the sample CSV ↗&lt;/a&gt; · &lt;a href="https://github.com/haiiibin/data-profiler-mcp"&gt;Data Profiler ↗&lt;/a&gt;&lt;/p&gt;
+&lt;/section&gt;&lt;p&gt;&lt;a href="https://haiiibin.github.io/how-i-work/"&gt;Try the interactive example →&lt;/a&gt;&lt;/p&gt;</content:encoded>
+    </item>
+    <item>
+      <title>What explains the $5.48B gap in Optum’s revenue?</title>
+      <link>https://haiiibin.github.io/writing/optum-revenue/</link>
+      <guid isPermaLink="true">https://haiiibin.github.io/writing/optum-revenue/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0800</pubDate>
+      <description>Three businesses add up to $276.10 billion. Their parent reports $270.62 billion for Optum. Both numbers are right.</description>
+      <content:encoded>&lt;article&gt;
+&lt;header&gt;
+
+
+
+&lt;p&gt;Three businesses add up to $276.10 billion. Their parent reports $270.62 billion for Optum. Both numbers are right.&lt;/p&gt;
+
+&lt;/header&gt;
+&lt;section&gt;
+&lt;h2&gt;Start with the three businesses&lt;/h2&gt;
+&lt;p&gt;If you’re pulling revenue out of UnitedHealth Group’s 2025 annual report, the tempting shortcut is to take the three rows with Optum in their names and add them up. Try it below. All figures in the tables are in millions of US dollars.&lt;/p&gt;
+&lt;figure&gt;
+&lt;h3&gt;Optum revenue · FY2025 · USD millions&lt;/h3&gt;
+&lt;p&gt;Optum Health &lt;b&gt;101,957&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Optum Insight &lt;b&gt;19,417&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Optum Rx &lt;b&gt;154,726&lt;/b&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;span&gt;Before eliminations&lt;/span&gt;&lt;b&gt;276,100&lt;/b&gt;&lt;/p&gt;
+&lt;small&gt;Reported Optum revenue was 270,620.&lt;/small&gt;
+&lt;/figure&gt;
+&lt;p&gt;The filing includes a line called “Optum eliminations.” A sale from one Optum business to another is revenue for the seller. At the Optum level the transaction is internal, so the company takes out $5.48 billion. That leaves $270.62 billion.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;Move up one level&lt;/h2&gt;
+&lt;p&gt;Optum also sells services to UnitedHealthcare. Add the two businesses together and you need another adjustment, this time at the UnitedHealth Group level.&lt;/p&gt;
+&lt;figure&gt;
+&lt;h3&gt;UnitedHealth Group · FY2025 · USD millions&lt;/h3&gt;
+&lt;p&gt;UnitedHealthcare &lt;b&gt;344,903&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Optum after eliminations &lt;b&gt;270,620&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Group eliminations &lt;b&gt;−167,956&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Consolidated revenue &lt;b&gt;447,567&lt;/b&gt;&lt;/p&gt;
+&lt;/figure&gt;
+&lt;p&gt;The first adjustment is already inside the Optum subtotal. Subtract it again here and the group total comes out $5.48 billion too low.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;Which number belongs in a market estimate?&lt;/h2&gt;
+&lt;p&gt;Suppose you want to know what customers outside the group spent with Optum. Even the reconciled $270.62 billion is too broad. The segment note breaks it into $100.917 billion from unaffiliated customers, $167.956 billion from affiliated customers and $1.747 billion in investment and other income.&lt;/p&gt;
+&lt;p&gt;I’d start with the $100.917 billion, then check which services and regions belong in the market. Getting the arithmetic right still leaves a judgment about what to count.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;Reproduce the check&lt;/h2&gt;
+&lt;p&gt;I added &lt;code&gt;edgar_breakdown&lt;/code&gt; to EdgarTools. It keeps the parent and role of each row, so you can distinguish a business from its subtotal and see which adjustment belongs where.&lt;/p&gt;
+&lt;p&gt;For this example, open &lt;a href="https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm"&gt;UnitedHealth Group’s 2025 Form 10-K&lt;/a&gt; and find “Optum eliminations” and “unaffiliated customers.” The figures here are fixed to that filing. The live tool reads the latest 10-K.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/dgunning/edgartools/pull/2218"&gt;Merged contribution ↗&lt;/a&gt; · &lt;a href="https://github.com/dgunning/edgartools/blob/d9727544fe7fcfeddf68f70346a54e6639f0bd0f/tests/ai/test_mcp_breakdown.py"&gt;Tests for this filing ↗&lt;/a&gt;&lt;/p&gt;
+
+&lt;/section&gt;
+&lt;/article&gt;&lt;p&gt;&lt;a href="https://haiiibin.github.io/writing/optum-revenue/"&gt;Try the interactive example →&lt;/a&gt;&lt;/p&gt;</content:encoded>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<!-- Hand-coded static pages. No build step. -->
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="我怎样让 AI 智能体检验同一个想法，核对 10-K 年报里的抵销项，并判断数据清洗对销售额的影响。" name="description"/>
+<link href="https://haiiibin.github.io/zh/how-i-work/" rel="canonical"/>
+<meta content="Allen Yu" name="author"/>
+<meta content="Allen Yu" property="og:site_name"/>
+<meta content="我的研究方法 | AI、财报与销售数据 · Allen Yu" property="og:title"/>
+<meta content="我怎样让 AI 智能体检验同一个想法，核对 10-K 年报里的抵销项，并判断数据清洗对销售额的影响。" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://haiiibin.github.io/zh/how-i-work/" property="og:url"/>
+<meta content="https://haiiibin.github.io/images/share-methods.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="我的研究方法 | AI、财报与销售数据 · Allen Yu" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="我的研究方法 | AI、财报与销售数据 · Allen Yu" name="twitter:title"/>
+<meta content="我怎样让 AI 智能体检验同一个想法，核对 10-K 年报里的抵销项，并判断数据清洗对销售额的影响。" name="twitter:description"/>
+<meta content="https://haiiibin.github.io/images/share-methods.png" name="twitter:image"/>
+<meta content="我的研究方法 | AI、财报与销售数据 · Allen Yu" name="twitter:image:alt"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "name": "我的研究方法 | AI、财报与销售数据 · Allen Yu",
+  "url": "https://haiiibin.github.io/zh/how-i-work/",
+  "description": "我怎样让 AI 智能体检验同一个想法，核对 10-K 年报里的抵销项，并判断数据清洗对销售额的影响。",
+  "inLanguage": "zh-Hans",
+  "image": "https://haiiibin.github.io/images/share-methods.png",
+  "author": {
+    "@type": "Person",
+    "name": "Allen Yu",
+    "alternateName": "Haibin Yu",
+    "@id": "https://haiiibin.github.io/#allen",
+    "url": "https://haiiibin.github.io/"
+  },
+  "headline": "我的研究方法",
+  "mainEntityOfPage": "https://haiiibin.github.io/zh/how-i-work/",
+  "dateModified": "2026-12-26"
+}
+</script>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='17' height='6' rx='2' fill='%232a78d6'/%3E%3Crect x='9' y='16' width='20' height='6' rx='2' fill='%231baf7a'/%3E%3Crect x='5' y='25' width='12' height='5' rx='2' fill='%23eda100'/%3E%3C/svg%3E" rel="icon"/>
+<title>我的研究方法 | AI、财报与销售数据 · Allen Yu</title>
+<script>
+document.documentElement.classList.add("js");
+/* Paint the saved (or OS-preferred) theme before first render to avoid a flash */
+(function(){
+  try {
+    var t = localStorage.getItem("theme");
+    if(t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch(e){ document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
+<link href="/site.css?v=lab1" rel="stylesheet"/>
+<link href="/chat.css" rel="stylesheet"/>
+<link data-island="" href="/field-notes.css?v=lab1" rel="stylesheet"/>
+<link data-island="" href="/world.css?v=lab1" rel="stylesheet"/>
+<script src="../reading.js?v=lab1"></script>
+<script defer="" src="../site.js?v=lab1"></script>
+<script defer="" src="../chat.js?v=lab1"></script>
+<script defer="" src="../coast.js"></script>
+<script defer="" src="../field-notes.js?v=lab1"></script>
+<script defer="" src="../world.js?v=lab1"></script>
+<link href="/discovery.css?v=lab1" rel="stylesheet"/>
+<script defer="" src="../discovery.js?v=lab1"></script>
+<!-- languages -->
+<link rel="alternate" hreflang="en" href="https://haiiibin.github.io/how-i-work/">
+<link rel="alternate" hreflang="zh-Hans" href="https://haiiibin.github.io/zh/how-i-work/">
+<link rel="alternate" hreflang="x-default" href="https://haiiibin.github.io/how-i-work/">
+<link rel="alternate" type="application/rss+xml" title="Allen Yu · 中文" href="https://haiiibin.github.io/zh/feed.xml">
+<link rel="stylesheet" href="/language.css?v=1">
+<script defer src="/language.js?v=1"></script>
+<!-- /languages -->
+</head>
+<body class="article-world">
+<nav aria-label="主导航" class="topbar">
+<div class="tb-in">
+<a class="brand" href="../index.html#top"><span aria-hidden="true" class="mark"><canvas height="36" width="40"></canvas></span>Allen Yu</a>
+<button aria-controls="navlinks" aria-expanded="false" class="menu-btn" type="button">菜单</button>
+<div class="navlinks" id="navlinks">
+<a href="../index.html#career">经历</a>
+<a href="../index.html#writing">文章</a>
+<a href="../index.html#how-i-work">工作方法</a>
+<a href="../index.html#open-source">项目</a>
+<a href="../index.html#skills">技能</a>
+</div>
+<button aria-label="打开精灵与进化图鉴" class="guide-key play" data-book="list" type="button"><i data-icon="book"></i> <span>精灵图鉴</span> <b>0/6</b></button>
+<a class="locale" hreflang="en" lang="en" href="/how-i-work/" aria-label="Read in English">EN</a>
+    <button aria-label="切换到深色主题" class="theme-btn" id="themeBtn" type="button">☾</button>
+</div>
+</nav>
+<main class="wrap reading">
+<header>
+<div class="journal-cover mill">
+<div><a href="../index.html#top">海港岛</a><b>水磨坊</b></div>
+<button class="wild play" data-resident="1" type="button"><canvas height="28" width="28"></canvas></button>
+</div>
+<p class="eyebrow">研究方法 · Allen Yu · 2026 年 12 月 26 日</p>
+<h1>工作方法</h1>
+<p>我用 AI 辅助研究时，会做下面三项检查。每一项都从一个我想亲自回答的问题开始。</p>
+<nav aria-label="本页目录" class="contents">
+<a href="#challenge-an-idea">检验一个想法</a>
+<a href="#check-a-filing">读一份 10-K 年报</a>
+<a href="#check-a-file">检查销售数据</a>
+</nav>
+<button class="quest play" data-book="1" type="button"><canvas height="13" width="15"></canvas><span></span></button>
+</header>
+<section id="challenge-an-idea">
+<h2>五个 AI 智能体，谁有投票权？</h2>
+<p>如果我指定一个智能体看多、另一个看空，在它们回答之前我就知道各自会站在哪边。把这两份回答当成独立意见来统计，能得到的信息很有限。</p>
+<p>另外三个智能体各自做判断。一个寻找竞争优势，一个从可能出错的地方倒推，一个寻找价格和价值的差距，判断什么会让差距缩小。每一个都可以看多、看空或保持中立。</p>
+<details>
+<summary>如果有一方提不出有力论据呢？</summary>
+<p>通常，正反方只提供论据。如果指定的多方找不到可信的上涨理由，流程就计入一个负面信号。反过来，空方找不到理由则计入一个正面信号。如果三个独立判断都中立，报告就标记为证据不足，并追问什么会改变各自的判断。</p>
+</details>
+<p>举个假设的例子，一家供应商即将与最大客户续约。最有力的看空理由可能是客户很容易换掉它。要相信这种说法，我会先看合同条款和过往续约记录。</p>
+<p class="caption"><a href="https://github.com/haiiibin/claude-multi-agent-investing/blob/main/.claude/commands/research.md">查看五个角色与投票规则 ↗</a></p>
+</section>
+<section id="check-a-filing">
+<h2>分项加总和年报对得上吗？</h2>
+<p>我会在每个数字旁记录公司、报告期、单位和原表行名。遇到小计，先核对组成部分，汇总集团数据时只用一次小计。</p>
+<p>以 Optum 为例，同一张表里有两个层级的抵销项。把数字抄成一列就会丢掉这个区别。只有知道每个调整对应哪一层小计，别人才能复现计算。</p>
+<p class="caption"><a href="../writing/optum-revenue/index.html">试着核对 Optum 的收入 →</a></p>
+</section>
+<section id="check-a-file">
+<h2>清洗数据改变了销售总额，还是只改变了分组？</h2>
+<p>样本里的订单 1015 出现了两次，另一行的 East 后面多了一个空格。分别试试两项修正，看看哪个数字会变化。</p>
+<figure class="ledger" id="sales-demo">
+<figcaption>销售样本 · 加元</figcaption>
+<div>销售总额 <b id="sales-total">3,523.74</b></div>
+<div>精确匹配 East <b id="east-total">354.90</b></div>
+<button aria-pressed="false" hidden="" type="button"><span>移除重复订单</span><span>−305.00</span></button>
+<button aria-pressed="false" hidden="" type="button"><span>去掉地区名首尾空格</span><span>East 增加 66.30</span></button>
+<small aria-live="polite" id="sales-result">原始样本 · 21 行</small>
+</figure>
+<p>重复记录会改变总额。去掉空格后，66.30 加元会重新计入 East，整份文件的总额分文不变。处理真实数据时，我会先核对订单明细，同一个订单号出现多次也可能完全合理。</p>
+<p class="caption"><a href="../writing/sales-cleanup/index.html">阅读完整销售案例 →</a> · <a href="https://github.com/haiiibin/data-profiler-mcp/blob/main/examples/sample.csv">查看 CSV 样本 ↗</a> · <a href="https://github.com/haiiibin/data-profiler-mcp">Data Profiler ↗</a></p>
+</section>
+<div class="story-nav"><button class="card-action copy-story" type="button">复制链接</button><a href="../lab/index.html">去实验室试试 →</a><small role="status"></small></div>
+<aside class="return-path play"><i data-icon="compass"></i><a href="../index.html#career">回到小岛路线</a><button data-book="list" type="button">查看我的伙伴</button></aside>
+<footer class="site-footer"><a href="../index.html#top">← Allen Yu</a><a href="../index.html#open-source">探索项目 →</a><span class="feed-links"><a href="/zh/feed.xml" type="application/rss+xml">订阅 RSS</a></span></footer>
+</main>
+</body>
+</html>

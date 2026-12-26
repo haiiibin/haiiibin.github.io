@@ -1,0 +1,154 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Allen Yu · 研究笔记</title>
+    <link>https://haiiibin.github.io/zh/#writing</link>
+    <description>财务分析、数据质量与 AI 研究方法。</description>
+    <language>zh-CN</language>
+    <atom:link href="https://haiiibin.github.io/zh/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>一笔重复订单、一个空格，销售额怎么变了？</title>
+      <link>https://haiiibin.github.io/zh/writing/sales-cleanup/</link>
+      <guid isPermaLink="true">https://haiiibin.github.io/zh/writing/sales-cleanup/</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0800</pubDate>
+      <description>一笔重复订单让销售总额多了 305 加元。East 后面的空格让这个地区少算了 66.30 加元。只有一项修正会改变总额。</description>
+      <content:encoded>&lt;header&gt;
+
+
+
+&lt;p&gt;一笔重复订单让销售总额多了 305 加元。East 后面的空格让这个地区少算了 66.30 加元。只有一项修正会改变总额。&lt;/p&gt;
+
+&lt;/header&gt;
+&lt;section&gt;
+&lt;h2&gt;把两项修正分开试&lt;/h2&gt;
+&lt;p&gt;我把两个错误都放进了一份 21 行的 &lt;a href="https://github.com/haiiibin/data-profiler-mcp/blob/main/examples/sample.csv"&gt;销售样本&lt;/a&gt;。在动手之前，猜猜哪些数字会变？&lt;/p&gt;
+&lt;figure&gt;
+&lt;h3&gt;销售样本 · 加元&lt;/h3&gt;
+&lt;p&gt;销售总额 &lt;b&gt;3,523.74&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;精确匹配 East &lt;b&gt;354.90&lt;/b&gt;&lt;/p&gt;
+
+
+&lt;small&gt;原始样本 · 21 行&lt;/small&gt;
+&lt;/figure&gt;
+&lt;p&gt;订单 1015 的两条记录在八列数据上完全一致，都来自 West，金额都是 305 加元。删掉其中一条，总额从 3,523.74 降到 3,218.74 加元，East 的数字没变。&lt;/p&gt;
+&lt;p&gt;如果拿到真实的导出文件，我会先核实每一行代表什么。同一笔订单里可能有两条一模一样的明细。看到明细编号或收据后，我才会决定是否删除。&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;另外 66.30 加元去了哪里？&lt;/h2&gt;
+&lt;p&gt;订单 1010 已经计入总额。但精确匹配 &lt;code&gt;East&lt;/code&gt; 时会漏掉它，因为它的地区名末尾多了一个空格。去掉空格后，East 的销售额从 354.90 增至 421.20 加元。&lt;/p&gt;
+&lt;figure&gt;
+&lt;h3&gt;订单 1010 · 地区字段&lt;/h3&gt;
+&lt;p&gt;导入时 &lt;b&gt;East&lt;span&gt;␣&lt;/span&gt;&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;去掉空格后 &lt;b&gt;East&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;销售总额变化 &lt;b&gt;CAD 0.00&lt;/b&gt;&lt;/p&gt;
+&lt;/figure&gt;
+&lt;p&gt;还有四行完全没有地区信息。它们仍然计入总额。我会把它们归到“未知”一组，这样各地区加总和总额能对上，也不用猜测地点。&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;看图表之前，我先检查什么？&lt;/h2&gt;
+&lt;p&gt;每次修改前后，我会比较行数、销售总额和一个受影响分组的合计。如果去掉标签末尾的空格后总额也变了，我会检查是不是筛选或关联操作丢了记录。&lt;/p&gt;
+&lt;p&gt;复核时，请运行 &lt;code&gt;profile_dataset&lt;/code&gt; 和 &lt;code&gt;detect_quality_issues&lt;/code&gt;，样本文件为 &lt;code&gt;examples/sample.csv&lt;/code&gt;，工具见 &lt;a href="https://github.com/haiiibin/data-profiler-mcp"&gt;Data Profiler MCP ↗&lt;/a&gt;。页面上的开关使用公开样本的汇总值，无需上传文件。&lt;/p&gt;
+&lt;/section&gt;&lt;p&gt;&lt;a href="https://haiiibin.github.io/zh/writing/sales-cleanup/"&gt;回到原文，动手试试 →&lt;/a&gt;&lt;/p&gt;</content:encoded>
+    </item>
+    <item>
+      <title>工作方法</title>
+      <link>https://haiiibin.github.io/zh/how-i-work/</link>
+      <guid isPermaLink="true">https://haiiibin.github.io/zh/how-i-work/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0800</pubDate>
+      <description>我用 AI 辅助研究时，会做下面三项检查。每一项都从一个我想亲自回答的问题开始。</description>
+      <content:encoded>&lt;header&gt;
+
+
+
+&lt;p&gt;我用 AI 辅助研究时，会做下面三项检查。每一项都从一个我想亲自回答的问题开始。&lt;/p&gt;
+
+
+&lt;/header&gt;
+&lt;section&gt;
+&lt;h2&gt;五个 AI 智能体，谁有投票权？&lt;/h2&gt;
+&lt;p&gt;如果我指定一个智能体看多、另一个看空，在它们回答之前我就知道各自会站在哪边。把这两份回答当成独立意见来统计，能得到的信息很有限。&lt;/p&gt;
+&lt;p&gt;另外三个智能体各自做判断。一个寻找竞争优势，一个从可能出错的地方倒推，一个寻找价格和价值的差距，判断什么会让差距缩小。每一个都可以看多、看空或保持中立。&lt;/p&gt;
+&lt;details&gt;
+&lt;summary&gt;如果有一方提不出有力论据呢？&lt;/summary&gt;
+&lt;p&gt;通常，正反方只提供论据。如果指定的多方找不到可信的上涨理由，流程就计入一个负面信号。反过来，空方找不到理由则计入一个正面信号。如果三个独立判断都中立，报告就标记为证据不足，并追问什么会改变各自的判断。&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;举个假设的例子，一家供应商即将与最大客户续约。最有力的看空理由可能是客户很容易换掉它。要相信这种说法，我会先看合同条款和过往续约记录。&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/haiiibin/claude-multi-agent-investing/blob/main/.claude/commands/research.md"&gt;查看五个角色与投票规则 ↗&lt;/a&gt;&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;分项加总和年报对得上吗？&lt;/h2&gt;
+&lt;p&gt;我会在每个数字旁记录公司、报告期、单位和原表行名。遇到小计，先核对组成部分，汇总集团数据时只用一次小计。&lt;/p&gt;
+&lt;p&gt;以 Optum 为例，同一张表里有两个层级的抵销项。把数字抄成一列就会丢掉这个区别。只有知道每个调整对应哪一层小计，别人才能复现计算。&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://haiiibin.github.io/zh/writing/optum-revenue/"&gt;试着核对 Optum 的收入 →&lt;/a&gt;&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;清洗数据改变了销售总额，还是只改变了分组？&lt;/h2&gt;
+&lt;p&gt;样本里的订单 1015 出现了两次，另一行的 East 后面多了一个空格。分别试试两项修正，看看哪个数字会变化。&lt;/p&gt;
+&lt;figure&gt;
+&lt;h3&gt;销售样本 · 加元&lt;/h3&gt;
+&lt;p&gt;销售总额 &lt;b&gt;3,523.74&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;精确匹配 East &lt;b&gt;354.90&lt;/b&gt;&lt;/p&gt;
+
+
+&lt;small&gt;原始样本 · 21 行&lt;/small&gt;
+&lt;/figure&gt;
+&lt;p&gt;重复记录会改变总额。去掉空格后，66.30 加元会重新计入 East，整份文件的总额分文不变。处理真实数据时，我会先核对订单明细，同一个订单号出现多次也可能完全合理。&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://haiiibin.github.io/zh/writing/sales-cleanup/"&gt;阅读完整销售案例 →&lt;/a&gt; · &lt;a href="https://github.com/haiiibin/data-profiler-mcp/blob/main/examples/sample.csv"&gt;查看 CSV 样本 ↗&lt;/a&gt; · &lt;a href="https://github.com/haiiibin/data-profiler-mcp"&gt;Data Profiler ↗&lt;/a&gt;&lt;/p&gt;
+&lt;/section&gt;&lt;p&gt;&lt;a href="https://haiiibin.github.io/zh/how-i-work/"&gt;回到原文，动手试试 →&lt;/a&gt;&lt;/p&gt;</content:encoded>
+    </item>
+    <item>
+      <title>Optum 的收入为什么相差 54.8 亿美元？</title>
+      <link>https://haiiibin.github.io/zh/writing/optum-revenue/</link>
+      <guid isPermaLink="true">https://haiiibin.github.io/zh/writing/optum-revenue/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0800</pubDate>
+      <description>三项业务合计 2,761 亿美元，母公司披露的 Optum 收入却是 2,706.2 亿美元。两个数字都对。</description>
+      <content:encoded>&lt;article&gt;
+&lt;header&gt;
+
+
+
+&lt;p&gt;三项业务合计 2,761 亿美元，母公司披露的 Optum 收入却是 2,706.2 亿美元。两个数字都对。&lt;/p&gt;
+
+&lt;/header&gt;
+&lt;section&gt;
+&lt;h2&gt;先把三项业务加起来&lt;/h2&gt;
+&lt;p&gt;从联合健康集团 2025 年年报里查 Optum 的收入，最顺手的做法是找到名称里带 Optum 的三行，然后相加。你可以在下面试试。表中金额均以百万美元计。&lt;/p&gt;
+&lt;figure&gt;
+&lt;h3&gt;Optum 收入 · 2025 财年 · 百万美元&lt;/h3&gt;
+&lt;p&gt;Optum Health &lt;b&gt;101,957&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Optum Insight &lt;b&gt;19,417&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Optum Rx &lt;b&gt;154,726&lt;/b&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;span&gt;抵销前&lt;/span&gt;&lt;b&gt;276,100&lt;/b&gt;&lt;/p&gt;
+&lt;small&gt;Optum 披露的收入为 270,620 百万美元。&lt;/small&gt;
+&lt;/figure&gt;
+&lt;p&gt;年报里还有一行叫“Optum eliminations”。一个业务部门向另一个部门销售服务，卖方会记一笔收入。对整个 Optum 而言，这是内部交易，合并时需要抵销 54.8 亿美元。抵销后就剩下 2,706.2 亿美元。&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;再往上看一层&lt;/h2&gt;
+&lt;p&gt;Optum 也向 UnitedHealthcare 提供服务。合并两者的收入时，还要在联合健康集团层面再做一次抵销。&lt;/p&gt;
+&lt;figure&gt;
+&lt;h3&gt;联合健康集团 · 2025 财年 · 百万美元&lt;/h3&gt;
+&lt;p&gt;UnitedHealthcare &lt;b&gt;344,903&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Optum 抵销后收入 &lt;b&gt;270,620&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;集团内部抵销 &lt;b&gt;−167,956&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;合并收入 &lt;b&gt;447,567&lt;/b&gt;&lt;/p&gt;
+&lt;/figure&gt;
+&lt;p&gt;第一次抵销已经计入 Optum 小计。如果在集团层面再扣一遍，总收入就会少算 54.8 亿美元。&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;估算市场规模，该用哪个数？&lt;/h2&gt;
+&lt;p&gt;假设想知道集团外部客户在 Optum 花了多少钱。即使核对过，2,706.2 亿美元这个口径仍然偏宽。分部附注把它分成了三块，非关联客户收入 1,009.17 亿美元，关联客户收入 1,679.56 亿美元，投资及其他收入 17.47 亿美元。&lt;/p&gt;
+&lt;p&gt;我会从 1,009.17 亿美元开始，再判断哪些服务和地区属于目标市场。算术核对完了，统计范围还得自己判断。&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;自己复核一遍&lt;/h2&gt;
+&lt;p&gt;我开发的 &lt;code&gt;edgar_breakdown&lt;/code&gt; 已合入 EdgarTools。它保留每行的上级项目和用途，便于区分业务收入与小计，并判断每笔调整应该计入哪一层。&lt;/p&gt;
+&lt;p&gt;打开 &lt;a href="https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm"&gt;联合健康集团 2025 年 10-K 年报&lt;/a&gt;，搜索“Optum eliminations”和“unaffiliated customers”即可复查。本文固定使用这份年报的数据，在线工具则会读取最新的 10-K。&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/dgunning/edgartools/pull/2218"&gt;已合入的代码 ↗&lt;/a&gt; · &lt;a href="https://github.com/dgunning/edgartools/blob/d9727544fe7fcfeddf68f70346a54e6639f0bd0f/tests/ai/test_mcp_breakdown.py"&gt;这份年报的测试用例 ↗&lt;/a&gt;&lt;/p&gt;
+
+&lt;/section&gt;
+&lt;/article&gt;&lt;p&gt;&lt;a href="https://haiiibin.github.io/zh/writing/optum-revenue/"&gt;回到原文，动手试试 →&lt;/a&gt;&lt;/p&gt;</content:encoded>
+    </item>
+  </channel>
+</rss>
