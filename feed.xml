@@ -103,16 +103,41 @@
       <link>https://haiiibin.github.io/writing/optum-revenue/</link>
       <guid isPermaLink="true">https://haiiibin.github.io/writing/optum-revenue/</guid>
       <pubDate>Fri, 25 Dec 2026 00:00:00 +0800</pubDate>
-      <description>Three businesses add up to $276.10 billion. Their parent reports $270.62 billion for Optum. Both numbers are right.</description>
+      <description>The three businesses add up to $276.10B. Optum reported $270.62B. Try removing the sales they made to each other.</description>
       <content:encoded>&lt;article&gt;
 &lt;header&gt;
 
 
 
-&lt;p&gt;Three businesses add up to $276.10 billion. Their parent reports $270.62 billion for Optum. Both numbers are right.&lt;/p&gt;
-
+&lt;p&gt;The three businesses add up to $276.10B. Optum reported $270.62B. Try removing the sales they made to each other.&lt;/p&gt;
 
 &lt;/header&gt;
+&lt;section&gt;
+&lt;figure&gt;
+&lt;h3&gt;Optum revenue · FY2025 · USD millions&lt;/h3&gt;
+&lt;p&gt;Optum Health &lt;b&gt;101,957&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Optum Insight &lt;b&gt;19,417&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Optum Rx &lt;b&gt;154,726&lt;/b&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;span&gt;Before eliminations&lt;/span&gt;&lt;b&gt;276,100&lt;/b&gt;&lt;/p&gt;
+&lt;small&gt;Reported Optum revenue was 270,620.&lt;/small&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;The filing includes a line called “Optum eliminations.” A sale from one Optum business to another is revenue for the seller. At the Optum level the transaction is internal, so the company takes out $5.48 billion. That leaves $270.62 billion.&lt;/p&gt;
+
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;Move up one level&lt;/h2&gt;
+&lt;p&gt;Optum also sells services to UnitedHealthcare. Add the two businesses together and you need another adjustment, this time at the UnitedHealth Group level.&lt;/p&gt;
+&lt;figure&gt;
+&lt;h3&gt;UnitedHealth Group · FY2025 · USD millions&lt;/h3&gt;
+&lt;p&gt;UnitedHealthcare &lt;b&gt;344,903&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Optum after eliminations &lt;b&gt;270,620&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Group eliminations &lt;b&gt;−167,956&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Consolidated revenue &lt;b&gt;447,567&lt;/b&gt;&lt;/p&gt;
+&lt;/figure&gt;
+&lt;p&gt;The first adjustment is already inside the Optum subtotal. Subtract it again here and the group total comes out $5.48 billion too low.&lt;/p&gt;
+&lt;/section&gt;
 &lt;section&gt;
 
 &lt;h2&gt;Of the $17.663B increase in revenue, how much came from unaffiliated customers?&lt;/h2&gt;
@@ -135,32 +160,6 @@
 &lt;/div&gt;
 &lt;/section&gt;
 &lt;section&gt;
-&lt;h2&gt;Start with the three businesses&lt;/h2&gt;
-&lt;p&gt;If you’re pulling revenue out of UnitedHealth Group’s 2025 annual report, the tempting shortcut is to take the three rows with Optum in their names and add them up. Try it below. All figures in the tables are in millions of US dollars.&lt;/p&gt;
-&lt;figure&gt;
-&lt;h3&gt;Optum revenue · FY2025 · USD millions&lt;/h3&gt;
-&lt;p&gt;Optum Health &lt;b&gt;101,957&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;Optum Insight &lt;b&gt;19,417&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;Optum Rx &lt;b&gt;154,726&lt;/b&gt;&lt;/p&gt;
-
-&lt;p&gt;&lt;span&gt;Before eliminations&lt;/span&gt;&lt;b&gt;276,100&lt;/b&gt;&lt;/p&gt;
-&lt;small&gt;Reported Optum revenue was 270,620.&lt;/small&gt;
-&lt;/figure&gt;
-&lt;p&gt;The filing includes a line called “Optum eliminations.” A sale from one Optum business to another is revenue for the seller. At the Optum level the transaction is internal, so the company takes out $5.48 billion. That leaves $270.62 billion.&lt;/p&gt;
-&lt;/section&gt;
-&lt;section&gt;
-&lt;h2&gt;Move up one level&lt;/h2&gt;
-&lt;p&gt;Optum also sells services to UnitedHealthcare. Add the two businesses together and you need another adjustment, this time at the UnitedHealth Group level.&lt;/p&gt;
-&lt;figure&gt;
-&lt;h3&gt;UnitedHealth Group · FY2025 · USD millions&lt;/h3&gt;
-&lt;p&gt;UnitedHealthcare &lt;b&gt;344,903&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;Optum after eliminations &lt;b&gt;270,620&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;Group eliminations &lt;b&gt;−167,956&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;Consolidated revenue &lt;b&gt;447,567&lt;/b&gt;&lt;/p&gt;
-&lt;/figure&gt;
-&lt;p&gt;The first adjustment is already inside the Optum subtotal. Subtract it again here and the group total comes out $5.48 billion too low.&lt;/p&gt;
-&lt;/section&gt;
-&lt;section&gt;
 &lt;h2&gt;Which number belongs in a market estimate?&lt;/h2&gt;
 &lt;p&gt;Suppose you want to know what customers outside the group spent with Optum. Even the reconciled $270.62 billion is too broad. The segment note breaks it into $100.917 billion from unaffiliated customers, $167.956 billion from affiliated customers and $1.747 billion in investment and other income.&lt;/p&gt;
 &lt;p&gt;I’d start with the $100.917 billion, then check which services and regions belong in the market. Getting the arithmetic right still leaves a judgment about what to count.&lt;/p&gt;
@@ -170,7 +169,7 @@
 &lt;h2&gt;Reproduce the check&lt;/h2&gt;
 &lt;p&gt;I added &lt;code&gt;edgar_breakdown&lt;/code&gt; to EdgarTools. It keeps the parent and role of each row, so you can distinguish a business from its subtotal and see which adjustment belongs where.&lt;/p&gt;
 &lt;p&gt;For this example, open &lt;a href="https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm"&gt;UnitedHealth Group’s 2025 Form 10-K&lt;/a&gt; and find “Optum eliminations” and “unaffiliated customers.” The figures here are fixed to that filing. The live tool reads the latest 10-K.&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://github.com/dgunning/edgartools/pull/2218"&gt;Merged contribution ↗&lt;/a&gt; · &lt;a href="https://github.com/dgunning/edgartools/blob/d9727544fe7fcfeddf68f70346a54e6639f0bd0f/tests/ai/test_mcp_breakdown.py"&gt;Tests for this filing ↗&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/dgunning/edgartools/blob/d9727544fe7fcfeddf68f70346a54e6639f0bd0f/tests/ai/test_mcp_breakdown.py"&gt;Tests for this filing ↗&lt;/a&gt;&lt;/p&gt;
 
 &lt;/section&gt;
 &lt;/article&gt;&lt;p&gt;&lt;a href="https://haiiibin.github.io/writing/optum-revenue/"&gt;Try the interactive example →&lt;/a&gt;&lt;/p&gt;</content:encoded>

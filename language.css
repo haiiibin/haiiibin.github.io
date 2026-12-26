@@ -31,3 +31,7 @@ html[lang=zh-Hans] :is(.welcome,.hero-inner,.region,.site-footer) {text-transfor
   html:not(.professional) .topbar .guide-key b {display:none}
   html:not(.professional) .topbar .guide-key {padding-inline:4px;min-width:32px}
 }
+@media(max-width:350px){
+ html.professional .topbar .tb-in{width:calc(100% - 20px);column-gap:4px}
+ html.professional .topbar .brand{font-size:25px}
+}

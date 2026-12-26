@@ -62,20 +62,20 @@ document.documentElement.classList.add("js");
 <link data-island="" href="/world.css?v=lab1" rel="stylesheet"/>
 <script src="../../reading.js?v=lab1"></script>
 <script defer="" src="../../site.js?v=results1"></script>
-<script defer="" src="../../chat.js?v=results1"></script>
+<script defer="" src="../../chat.js?v=reader2"></script>
 <script defer="" src="../../coast.js"></script>
 <script defer="" src="../../field-notes.js?v=lab1"></script>
 <script defer="" src="../../world.js?v=lab1"></script>
 <link href="/discovery.css?v=lab1" rel="stylesheet"/>
 <script defer="" src="../../discovery.js?v=results1"></script>
-<link href="/results.css?v=1" rel="stylesheet"/>
-<script defer="" src="/results.js?v=1"></script>
+<link href="/results.css?v=reader2" rel="stylesheet"/>
+<script defer="" src="/results.js?v=reader2"></script>
 <!-- languages -->
 <link rel="alternate" hreflang="en" href="https://haiiibin.github.io/writing/optum-revenue/">
 <link rel="alternate" hreflang="zh-Hans" href="https://haiiibin.github.io/zh/writing/optum-revenue/">
 <link rel="alternate" hreflang="x-default" href="https://haiiibin.github.io/writing/optum-revenue/">
 <link rel="alternate" type="application/rss+xml" title="Allen Yu · 中文" href="https://haiiibin.github.io/zh/feed.xml">
-<link rel="stylesheet" href="/language.css?v=1">
+<link rel="stylesheet" href="/language.css?v=reader2">
 <script defer src="/language.js?v=2"></script>
 <!-- /languages -->
 </head>
@@ -105,10 +105,35 @@ document.documentElement.classList.add("js");
 </div>
 <p class="eyebrow">文章 · 财务分析 · Allen Yu</p>
 <h1>Optum 的收入为什么相差 54.8 亿美元？</h1>
-<p>三项业务合计 2,761 亿美元，母公司披露的 Optum 收入却是 2,706.2 亿美元。两个数字都对。</p>
-<nav aria-label="案例目录" class="contents"><a href="#growth">拆解增长</a><a href="#reconcile">核对差额</a><a href="#scope">选择收入口径</a></nav>
-<button class="quest play" data-book="0" type="button"><canvas height="13" width="15"></canvas><span></span></button>
+<p>三项业务合计 2,761 亿美元，年报披露 2,706.2 亿美元。试试把它们之间的交易扣掉。</p>
+<nav aria-label="案例目录" class="contents"><a href="#reconcile">核对差额</a><a href="#growth">拆解增长</a><a href="#scope">选择收入口径</a></nav>
 </header>
+<section aria-label="核对差额" id="reconcile">
+<figure class="ledger">
+<figcaption>Optum 收入 · 2025 财年 · 百万美元</figcaption>
+<div>Optum Health <b>101,957</b></div>
+<div>Optum Insight <b>19,417</b></div>
+<div>Optum Rx <b>154,726</b></div>
+<button aria-controls="optum-result" aria-pressed="false" hidden="" id="include-eliminations" type="button"><span>计入抵销项</span><span>−5,480</span></button>
+<div aria-live="polite" class="sum" id="optum-result"><span id="calc-label">抵销前</span><b id="calc-total">276,100</b></div>
+<small id="check-result">Optum 披露的收入为 270,620 百万美元。</small>
+</figure>
+<div class="result-row"><button class="card-action" data-result="reconcile" type="button">分享当前结果</button><a href="https://github.com/dgunning/edgartools/pull/2218">我给 EdgarTools 写的代码 ↗</a></div>
+<p>年报里还有一行叫“Optum eliminations”。一个业务部门向另一个部门销售服务，卖方会记一笔收入。对整个 Optum 而言，这是内部交易，合并时需要抵销 54.8 亿美元。抵销后就剩下 2,706.2 亿美元。</p>
+<button class="quest play" data-book="0" type="button"><canvas height="13" width="15"></canvas><span></span></button>
+</section>
+<section>
+<h2>再往上看一层</h2>
+<p>Optum 也向 UnitedHealthcare 提供服务。合并两者的收入时，还要在联合健康集团层面再做一次抵销。</p>
+<figure class="ledger">
+<figcaption>联合健康集团 · 2025 财年 · 百万美元</figcaption>
+<div>UnitedHealthcare <b>344,903</b></div>
+<div>Optum 抵销后收入 <b>270,620</b></div>
+<div>集团内部抵销 <b>−167,956</b></div>
+<div class="sum">合并收入 <b>447,567</b></div>
+</figure>
+<p>第一次抵销已经计入 Optum 小计。如果在集团层面再扣一遍，总收入就会少算 54.8 亿美元。</p>
+</section>
 <section class="growth-case" id="growth">
 <p class="eyebrow">增长从哪里来 · 2025 财年</p>
 <h2>收入增加了 176.63 亿美元，其中有多少来自集团外部的客户？</h2>
@@ -143,32 +168,6 @@ document.documentElement.classList.add("js");
 <div class="result-row"><button class="card-action" data-result="growth" type="button">分享这次分析</button><a download="" href="/writing/optum-revenue/growth.csv">下载原始数字 · CSV</a></div>
 </div>
 </section>
-<section id="reconcile">
-<h2>先把三项业务加起来</h2>
-<p>从联合健康集团 2025 年年报里查 Optum 的收入，最顺手的做法是找到名称里带 Optum 的三行，然后相加。你可以在下面试试。表中金额均以百万美元计。</p>
-<figure class="ledger">
-<figcaption>Optum 收入 · 2025 财年 · 百万美元</figcaption>
-<div>Optum Health <b>101,957</b></div>
-<div>Optum Insight <b>19,417</b></div>
-<div>Optum Rx <b>154,726</b></div>
-<button aria-controls="optum-result" aria-pressed="false" hidden="" id="include-eliminations" type="button"><span>计入抵销项</span><span>−5,480</span></button>
-<div aria-live="polite" class="sum" id="optum-result"><span id="calc-label">抵销前</span><b id="calc-total">276,100</b></div>
-<small id="check-result">Optum 披露的收入为 270,620 百万美元。</small>
-</figure>
-<p>年报里还有一行叫“Optum eliminations”。一个业务部门向另一个部门销售服务，卖方会记一笔收入。对整个 Optum 而言，这是内部交易，合并时需要抵销 54.8 亿美元。抵销后就剩下 2,706.2 亿美元。</p>
-</section>
-<section>
-<h2>再往上看一层</h2>
-<p>Optum 也向 UnitedHealthcare 提供服务。合并两者的收入时，还要在联合健康集团层面再做一次抵销。</p>
-<figure class="ledger">
-<figcaption>联合健康集团 · 2025 财年 · 百万美元</figcaption>
-<div>UnitedHealthcare <b>344,903</b></div>
-<div>Optum 抵销后收入 <b>270,620</b></div>
-<div>集团内部抵销 <b>−167,956</b></div>
-<div class="sum">合并收入 <b>447,567</b></div>
-</figure>
-<p>第一次抵销已经计入 Optum 小计。如果在集团层面再扣一遍，总收入就会少算 54.8 亿美元。</p>
-</section>
 <section id="market">
 <h2>估算市场规模，该用哪个数？</h2>
 <p>假设想知道集团外部客户在 Optum 花了多少钱。即使核对过，2,706.2 亿美元这个口径仍然偏宽。分部附注把它分成了三块，非关联客户收入 1,009.17 亿美元，关联客户收入 1,679.56 亿美元，投资及其他收入 17.47 亿美元。</p>
@@ -187,7 +186,7 @@ document.documentElement.classList.add("js");
 <h2>自己复核一遍</h2>
 <p>我开发的 <code>edgar_breakdown</code> 已合入 EdgarTools。它保留每行的上级项目和用途，便于区分业务收入与小计，并判断每笔调整应该计入哪一层。</p>
 <p class="caption">打开 <a href="https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm">联合健康集团 2025 年 10-K 年报</a>，搜索“Optum eliminations”和“unaffiliated customers”即可复查。本文固定使用这份年报的数据，在线工具则会读取最新的 10-K。</p>
-<p class="caption"><a href="https://github.com/dgunning/edgartools/pull/2218">已合入的代码 ↗</a> · <a href="https://github.com/dgunning/edgartools/blob/d9727544fe7fcfeddf68f70346a54e6639f0bd0f/tests/ai/test_mcp_breakdown.py">这份年报的测试用例 ↗</a></p>
+<p class="caption"><a href="https://github.com/dgunning/edgartools/blob/d9727544fe7fcfeddf68f70346a54e6639f0bd0f/tests/ai/test_mcp_breakdown.py">这份年报的测试用例 ↗</a></p>
 <a class="read" href="../../how-i-work/index.html#check-a-filing">我怎么核对 10-K 年报 →</a>
 </section>
 </article>

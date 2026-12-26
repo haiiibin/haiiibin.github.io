@@ -85,6 +85,9 @@
   });
 
   function summary(kind){
+    if(kind==="reconcile")return [0,t("Optum · FY2025","Optum · 2025 财年"),"$"+cases.results().billions+"B",
+      cases.checks[0]?t("Reported revenue after eliminations","抵销内部交易后的披露收入"):t("Sum of the three businesses","三项业务的收入合计"),
+      t("$276.10B less $5.48B in internal sales = $270.62B","三项合计 2,761 亿，减去内部销售 54.8 亿美元")];
     if(kind==="growth")return [0,t("Optum · FY2025","Optum · 2025 财年"),"9.3%",
       t("of revenue growth came from external customers","新增收入来自集团外部客户"),
       t("$1.636B of $17.663B net growth · UHG 10-K","净增 176.63 亿美元，外部客户贡献 16.36 亿 · 集团年报")];
@@ -147,7 +150,7 @@
     write(line,60,241,"600 30px system-ui",ink);
     write(sub,60,293,"500 26px system-ui",ink);
     write("Allen Yu   /   haiiibin.github.io",60,362,"600 24px system-ui",accent);
-    art.creature(sprite,kind==="csv"||kind==="sales"?(dark?3:2):kind==="growth"||kind==="scope"?(dark?1:0):id,false,true);
+    art.creature(sprite,kind==="csv"||kind==="sales"?(dark?3:2):kind==="growth"||kind==="scope"||kind==="reconcile"?(dark?1:0):id,false,true);
     c.imageSmoothingEnabled=sprite.width>28;
     c.imageSmoothingQuality="high";
     c.drawImage(sprite,818,26,348,348);

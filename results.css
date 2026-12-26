@@ -107,3 +107,31 @@ html:not(.js) :is(#growth-quiz,.result-row,#scope,.file-studio .dropzone,.file-s
   .before-after{font-size:13px}
   .reading .contents{gap:10px 15px}
 }
+
+.ask-compact{display:none}
+.reading:has(#reconcile) header{padding-bottom:0;border-bottom:0}
+.reading #reconcile{margin-top:16px}
+.reading #reconcile .ledger{margin:12px 0 16px}
+.reading #reconcile:has(.field-saved:not([hidden])) .quest{display:none}
+.reading .example-story:not([hidden]){display:block;width:fit-content;margin:0 0 18px;font:600 14px/1.6 system-ui}
+@media(max-width:660px){
+ html:not(.professional) body:has(.reading)::after{display:none}
+ .tb-in .ask-compact{display:grid;flex:none;width:36px;height:36px;place-items:center;color:var(--surface);background:var(--ink);border-radius:50%;border:0;cursor:pointer;padding:0}
+ .ask-compact svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .reading .chat-dock{position:static;inset:auto;margin:24px auto 4px;width:100%;box-shadow:0 3px 0 var(--edge)}
+ .reading .chat-dock .chat-ask{font-size:13px}
+ .reading .chat-dock .chat-mail{padding-inline:9px}
+ html:not(.professional) body:has(.reading) .guide-key b{display:none}
+ html:not(.professional) .reading:has(#reconcile) header .journal-cover{min-height:102px;margin-bottom:16px}
+ .reading:has(#reconcile) header h1{margin:7px 0 8px;font-size:clamp(27px,7.8vw,33px)}
+ .reading:has(#reconcile) header p:not(.eyebrow){margin:8px 0}
+ .reading:has(#reconcile) .contents{margin-top:12px;gap:7px 13px;font-size:13px}
+ .reading #reconcile .ledger{padding:14px 16px}
+ .reading #reconcile .ledger div{padding:5px 0}
+ .reading #reconcile .result-row{gap:7px 12px;font-size:13px}
+ html:not(.professional) body:has(.reading) .tb-in{column-gap:6px}
+}
+@media(max-width:365px){
+ html:not(.professional) body:has(.reading) .brand .mark{display:none}
+ .reading .chat-dock .chat-ask{font-size:12px}
+}

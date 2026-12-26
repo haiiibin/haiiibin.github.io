@@ -82,6 +82,7 @@
       for(const k of issues)item.append(element("div",labels[k]+" · "+where(f.examples[k])));
       $("column-report").append(item);
     }
+    document.querySelector(".example-story").hidden=!isSample();
     $("report").hidden=false;
     window.dispatchEvent(new Event("portfolio:file"));
     if(!$("settings").open || isSample())$("report").scrollIntoView({block:"start"});

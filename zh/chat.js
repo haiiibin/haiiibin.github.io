@@ -233,6 +233,18 @@
       scrollToReply();
     }
   }
+  if(!professional && document.querySelector("main.reading")){
+    const trigger=document.createElement("button");
+    trigger.className="ask-compact";
+    trigger.type="button";
+    trigger.setAttribute("aria-label","问问 Allen 或留言");
+    trigger.setAttribute("aria-haspopup","dialog");
+    trigger.setAttribute("aria-controls","conversation");
+    trigger.innerHTML=icon.ask;
+    trigger.onclick=()=>open(false,trigger);
+    document.querySelector("#themeBtn").before(trigger);
+    document.querySelector(".reading .site-footer").before(dock);
+  }
   reset();
   dock.querySelector(".chat-ask").onclick=e=>open(false,e.currentTarget);
   dock.querySelector(".chat-mail").onclick=e=>open(true,e.currentTarget);
