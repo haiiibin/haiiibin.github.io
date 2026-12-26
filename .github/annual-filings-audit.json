@@ -1,0 +1,60 @@
+{
+  "verifiedOn": "2026-12-26",
+  "nextDue": "2027-01-23",
+  "run": "https://github.com/haiiibin/haiiibin.github.io/actions/runs/51941073244",
+  "snapshot": {
+    "url": "https://haiiibin.github.io/research/data.json",
+    "gitBlob": "d633031010d70f3a77da9a7081a40afb60f86c3e",
+    "asOf": "2026-12-26"
+  },
+  "checks": [
+    "SEC 10-K submission dates, periods and accession numbers",
+    "SEC Company Facts annual revenue and operating income",
+    "Published Pages snapshot matches the repository"
+  ],
+  "filings": 51,
+  "companies": {
+    "AAPL": {
+      "count": 9,
+      "firstFY": 2018,
+      "latestFY": 2026,
+      "latestFiled": "2026-11-03",
+      "latestFiling": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+    },
+    "AMZN": {
+      "count": 8,
+      "firstFY": 2018,
+      "latestFY": 2025,
+      "latestFiled": "2026-02-06",
+      "latestFiling": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/0001018724-26-000004-index.html"
+    },
+    "GOOGL": {
+      "count": 8,
+      "firstFY": 2018,
+      "latestFY": 2025,
+      "latestFiled": "2026-02-05",
+      "latestFiling": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.html"
+    },
+    "META": {
+      "count": 8,
+      "firstFY": 2018,
+      "latestFY": 2025,
+      "latestFiled": "2026-01-29",
+      "latestFiling": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/0001628280-26-003942-index.html"
+    },
+    "MSFT": {
+      "count": 9,
+      "firstFY": 2018,
+      "latestFY": 2026,
+      "latestFiled": "2026-07-29",
+      "latestFiling": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+    },
+    "NVDA": {
+      "count": 9,
+      "firstFY": 2018,
+      "latestFY": 2026,
+      "latestFiled": "2026-02-25",
+      "latestFiling": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html"
+    }
+  }
+}
