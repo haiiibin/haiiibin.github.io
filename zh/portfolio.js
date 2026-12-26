@@ -124,7 +124,7 @@
   }
 
   // Keep the project links usable without JavaScript and across map filters.
-  document.querySelectorAll("#skills a[data-project]").forEach(link => {
+  document.querySelectorAll("#skills a[data-project], .selected-work a[data-project]").forEach(link => {
     const id = link.dataset.project;
     if (!projects.some(project => project.id === id)) return;
     link.setAttribute("aria-haspopup","dialog");

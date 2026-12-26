@@ -78,14 +78,12 @@ document.documentElement.classList.add("js");
 </script>
 <link rel="stylesheet" href="../site.css?v=lab1">
 <link rel="stylesheet" href="../chat.css">
-<link rel="stylesheet" href="../professional.css?v=lab1">
-<script defer src="../coast.js"></script>
+<link rel="stylesheet" href="../professional.css?v=edge1">
 <script defer src="../site.js?v=lab1"></script>
 <script defer src="../chat.js?v=atlas1"></script>
-<script defer src="../portfolio.js?v=skills"></script>
-<script defer src="winter.js"></script>
+<script defer src="../portfolio.js?v=slope1"></script>
+<script defer src="winter.js?v=slope1"></script>
 <link rel="stylesheet" href="../discovery.css?v=lab1">
-<script defer src="../discovery.js?v=lab1"></script>
 <!-- languages -->
 <link rel="alternate" hreflang="en" href="https://haiiibin.github.io/professional/">
 <link rel="alternate" hreflang="zh-Hans" href="https://haiiibin.github.io/zh/professional/">
@@ -107,7 +105,7 @@ document.documentElement.classList.add("js");
       <a href="#open-source">Projects</a>
       <a href="#skills">Skills</a>
     </div>
-    <a class="island-link" href="../#top"><canvas width="40" height="36" aria-hidden="true"></canvas>Harbour Island</a>
+    <a class="island-link" href="../#top">Harbour Island</a>
     <a class="locale" hreflang="zh-Hans" lang="zh-Hans" href="/zh/professional/" aria-label="阅读中文版">中文</a>
     <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch to dark theme">☾</button>
   </div>
@@ -115,16 +113,12 @@ document.documentElement.classList.add("js");
 <main class="wrap profile">
   <header id="top">
     <div class="intro">
-        <div class="place">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Vancouver, Canada
-          <button class="weather" type="button" aria-controls="snow" hidden>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20m-3-18 3 3 3-3M9 20l3-3 3 3M3.34 7l17.32 10M3.57 10.6l4.1-1.1-1.1-4.1m10.86 13.2-1.1-4.1 4.1-1.1M3.34 17 20.66 7M3.57 13.4l4.1 1.1-1.1 4.1m10.86-13.2-1.1 4.1 4.1 1.1"/></svg>
-            <span>Let it snow</span>
-          </button>
-        </div>
+      <div class="place">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Vancouver, Canada
+      </div>
       <h1>Allen Yu<span>.</span></h1>
       <p class="discipline">Strategy, Data Analytics &amp; AI</p>
-        <p class="summary">I build tools to <a href="../writing/optum-revenue/?view=professional">check annual reports</a> and <a href="../tools/csv-health-check/?view=professional">spot data errors</a>. I use <a href="../how-i-work/?view=professional#challenge-an-idea">AI agents</a> to test investment ideas. I studied economics and business analytics at <a href="#education">UBC</a>.</p>
+      <p class="summary">I build tools to check financial statements and use <a href="../how-i-work/?view=professional#challenge-an-idea">five AI agents</a> to test investment ideas. <span class="academic">I studied economics and business analytics at <a href="#education">UBC</a>.</span></p>
       <div class="networks">
         <a href="mailto:haibiny123@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
         <a href="https://www.linkedin.com/in/haiiibin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="2.5"/><path d="M7.5 10v7m4-7v7m0-3.7c0-4.3 5.7-4.3 5.7-.3v4M7.5 6.8v.4" stroke-width="2.2"/></svg>LinkedIn</a>
@@ -132,24 +126,18 @@ document.documentElement.classList.add("js");
       </div>
     </div>
     <div class="panorama">
-      <img class="coastline" src="snowboard-yellow.webp" width="1774" height="887" alt="UBC’s clock tower and library, Vancouver Harbour and a snowboarder in a yellow jacket carving a turn below the North Shore mountains." fetchpriority="high">
+      <img class="coastline" src="vancouver-kit.webp" width="1839" height="855" alt="A snowboarder in a yellow jacket above Vancouver’s harbour and skyline." fetchpriority="high">
       <canvas id="snow" aria-hidden="true" hidden></canvas>
-      <a class="campus" href="#education" aria-label="Education at UBC"><span>UBC education</span></a>
-      <a class="agents" href="../how-i-work/?view=professional#challenge-an-idea" aria-label="How I weigh five AI agents’ opinions">
-        <svg viewBox="0 0 178 60" aria-hidden="true">
-          <path d="M6 48 44 16 91 36 132 8 172 24M44 16 132 8M91 36 172 24M6 48 91 36"/>
-          <path class="signal" d="M6 48 44 16 91 36 132 8 172 24" pathLength="100"/>
-          <circle cx="6" cy="48" r="3.2"/><circle cx="44" cy="16" r="3.6"/>
-          <circle cx="91" cy="36" r="4"/><circle cx="132" cy="8" r="3.3"/><circle cx="172" cy="24" r="3.2"/>
-        </svg>
-        <span>Five AI agents. Who gets a vote?</span>
-      </a>
       <button class="snowboarder" type="button" aria-label="Snowboarder, toggle snowfall" aria-pressed="false" aria-controls="snow" hidden><span>Let it snow</span></button>
-      <button class="visitor tower" type="button" aria-haspopup="dialog" aria-controls="sighting" hidden><canvas aria-hidden="true"></canvas><span></span></button>
-      <button class="visitor shore" type="button" aria-haspopup="dialog" aria-controls="sighting" hidden><canvas aria-hidden="true"></canvas><span></span></button>
-      <button class="visitor powder" type="button" aria-haspopup="dialog" aria-controls="sighting" hidden><canvas aria-hidden="true"></canvas><span></span></button>
     </div>
   </header>
+
+  <div class="selected-work">
+    <h2>Selected work</h2>
+    <a href="../writing/optum-revenue/?view=professional">Optum’s $5.48B revenue gap</a>
+    <a href="#health_service_10k" data-project="health_service_10k">5,481 filings across 358 healthcare firms</a>
+    <a href="#yvr_energy" data-project="yvr_energy">YVR energy forecast · 1.7% MAPE</a>
+  </div>
 
   <section id="career" aria-labelledby="experience-title">
     <div>
@@ -315,21 +303,6 @@ document.documentElement.classList.add("js");
     <p class="fineprint">© 2026 Allen Yu · Vancouver, Canada<span class="feed-links"><a href="/feed.xml" type="application/rss+xml">RSS</a></span></p>
   </footer>
 </main>
-<dialog id="sighting" aria-labelledby="friend-name" aria-describedby="friend-note">
-  <div class="sighting-head">
-    <span class="field-number"></span>
-    <button type="button" class="dismiss" aria-label="Close portrait" autofocus>×</button>
-  </div>
-  <div class="specimen" aria-hidden="true">
-    <canvas width="320" height="320"></canvas>
-  </div>
-  <div aria-live="polite">
-    <h2 id="friend-name"></h2>
-    <p id="friend-note"></p>
-  </div>
-  <button type="button" class="preview-form"></button>
-  <a class="meet-friend" href="../#top">Meet on Harbour Island <span aria-hidden="true">→</span></a>
-</dialog>
 <div id="tip" role="status" aria-live="polite"></div>
 <aside id="panel" role="dialog" aria-modal="true" aria-label="Details" aria-hidden="true"></aside>
 <span id="sr" class="sr-only" aria-live="polite"></span>
