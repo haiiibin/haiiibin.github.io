@@ -64,6 +64,15 @@
 
   // The guide matches public topics locally. Only the separate contact form uses a network request.
   const facts = [
+    ["sensitivity",/sensitivity|what[ -]if|敏感性|情景分析|敏感度/,
+      "Choose two assumptions to compare 25 possible annual revenue outcomes. Select any cell to see the change from the base case.",
+      "选择两个变量，对比 25 种年收入结果。点选任一格就能查看与基准的差额。","tools/sensitivity-analysis/","做敏感性分析"],
+    ["sizing",/market siz|addressable market|\btam\b|市场规模|市场估算|市场测算/,
+      "Start with customer spending or an annual market total. Adjust reach, market share and growth to estimate TAM, SAM and SOM.",
+      "可以从客户消费或市场年总额起算，调整覆盖率、预计份额和增长率，估算 TAM、SAM 和 SOM。","tools/market-sizing/","估算市场规模"],
+    ["toolbox",/business tools|toolbox|tool library|工具箱|工具库|商业工具/,
+      "Estimate a market, test assumptions in a sensitivity table, or check a spreadsheet in this browser.",
+      "可以在浏览器里估算市场、做敏感性分析，或检查自己的表格。","tools/","打开工具箱"],
     ["lab",/\blab\b|interactive demo|playground|实验室|互动演示|在线体验/,
       "Try the voting rules, change a weighted average, cut a short storyboard or check the sales file. All four demos run in your browser.",
       "你可以试试智能体投票、加权平均成本、剪辑分镜和销售数据清洗。四个演示都直接在浏览器里运行。","lab/","Open the lab"],

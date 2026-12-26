@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<!-- Hand-coded static pages. No build step. -->
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="在浏览器中估算市场规模、做双变量敏感性分析，或检查 CSV 和 Excel 数据。可直接试用示例、修改假设并导出结果。" name="description"/>
+<link href="https://haiiibin.github.io/zh/tools/" rel="canonical"/>
+<meta content="Allen Yu" name="author"/>
+<meta content="Allen Yu" property="og:site_name"/>
+<meta content="商业分析工具箱 | Allen Yu" property="og:title"/>
+<meta content="在浏览器中估算市场规模、做双变量敏感性分析，或检查 CSV 和 Excel 数据。可直接试用示例、修改假设并导出结果。" property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://haiiibin.github.io/zh/tools/" property="og:url"/>
+<meta content="https://haiiibin.github.io/images/share-tools.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="商业分析工具箱 | Allen Yu" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="商业分析工具箱 | Allen Yu" name="twitter:title"/>
+<meta content="在浏览器中估算市场规模、做双变量敏感性分析，或检查 CSV 和 Excel 数据。可直接试用示例、修改假设并导出结果。" name="twitter:description"/>
+<meta content="https://haiiibin.github.io/images/share-tools.png" name="twitter:image"/>
+<meta content="商业分析工具箱 | Allen Yu" name="twitter:image:alt"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "商业分析工具箱 | Allen Yu",
+  "url": "https://haiiibin.github.io/zh/tools/",
+  "description": "在浏览器中估算市场规模、做双变量敏感性分析，或检查 CSV 和 Excel 数据。可直接试用示例、修改假设并导出结果。",
+  "inLanguage": "zh-Hans",
+  "image": "https://haiiibin.github.io/images/share-tools.png",
+  "author": {
+    "@type": "Person",
+    "name": "Allen Yu",
+    "alternateName": "Haibin Yu",
+    "@id": "https://haiiibin.github.io/#allen",
+    "url": "https://haiiibin.github.io/"
+  },
+  "dateModified": "2026-12-26",
+  "isAccessibleForFree": true,
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://haiiibin.github.io/zh/tools/market-sizing/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://haiiibin.github.io/zh/tools/sensitivity-analysis/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://haiiibin.github.io/zh/tools/csv-health-check/"
+      }
+    ]
+  }
+}
+</script>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='17' height='6' rx='2' fill='%232a78d6'/%3E%3Crect x='9' y='16' width='20' height='6' rx='2' fill='%231baf7a'/%3E%3Crect x='5' y='25' width='12' height='5' rx='2' fill='%23eda100'/%3E%3C/svg%3E" rel="icon"/>
+<title>商业分析工具箱 | Allen Yu</title>
+<script>
+document.documentElement.classList.add("js");
+/* Paint the saved (or OS-preferred) theme before first render to avoid a flash */
+(function(){
+  try {
+    var t = localStorage.getItem("theme");
+    if(t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch(e){ document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
+<link href="/site.css?v=lab1" rel="stylesheet"/>
+<link href="/chat.css" rel="stylesheet"/>
+<link data-island="" href="/field-notes.css?v=lab1" rel="stylesheet"/>
+<link data-island="" href="/world.css?v=lab1" rel="stylesheet"/>
+<script src="../reading.js?v=lab1"></script>
+<script defer="" src="../site.js?v=pier1"></script>
+<script defer="" src="../chat.js?v=pier1"></script>
+<script defer="" src="../coast.js"></script>
+<script defer="" src="../field-notes.js?v=lab1"></script>
+<script defer="" src="../world.js?v=lab1"></script>
+<link href="/discovery.css?v=lab1" rel="stylesheet"/>
+<script defer="" src="../discovery.js?v=results1"></script>
+<link href="/results.css?v=reader2" rel="stylesheet"/>
+<link href="/tools/market.css?v=pier1" rel="stylesheet"/>
+<script defer="" src="/results.js?v=pier1"></script>
+<!-- languages -->
+<link rel="alternate" hreflang="en" href="https://haiiibin.github.io/tools/">
+<link rel="alternate" hreflang="zh-Hans" href="https://haiiibin.github.io/zh/tools/">
+<link rel="alternate" hreflang="x-default" href="https://haiiibin.github.io/tools/">
+<link rel="alternate" type="application/rss+xml" title="Allen Yu · 中文" href="https://haiiibin.github.io/zh/feed.xml">
+<link rel="stylesheet" href="/language.css?v=reader2">
+<script defer src="/language.js?v=2"></script>
+<!-- /languages -->
+</head>
+<body class="article-world">
+<nav aria-label="主导航" class="topbar">
+<div class="tb-in">
+<a class="brand" href="../index.html#top"><span aria-hidden="true" class="mark"><canvas height="36" width="40"></canvas></span>Allen Yu</a>
+<button aria-controls="navlinks" aria-expanded="false" class="menu-btn" type="button">菜单</button>
+<div class="navlinks" id="navlinks">
+<a href="../index.html#career">经历</a>
+<a href="../index.html#writing">文章</a>
+<a href="../index.html#how-i-work">工作方法</a>
+<a href="../index.html#open-source">项目</a>
+<a href="../index.html#skills">技能</a>
+</div>
+<button aria-label="打开精灵与进化图鉴" class="guide-key play" data-book="list" type="button"><i data-icon="book"></i> <span>精灵图鉴</span> <b>0/6</b></button>
+<a class="locale" hreflang="en" lang="en" href="/tools/" aria-label="Read in English">EN</a>
+    <button aria-label="切换到深色主题" class="theme-btn" id="themeBtn" type="button">☾</button>
+</div>
+</nav>
+<main class="wrap reading">
+<header class="shop-head">
+<div class="journal-cover trading">
+<div><a href="../index.html#top">海港岛</a><b>海港集市</b></div>
+<button class="wild play" data-resident="2" type="button"><canvas height="28" width="28"></canvas></button>
+</div>
+<p class="eyebrow">商业工具 · Allen Yu</p>
+<h1>商业分析工具箱</h1>
+<p>检查表格，估算市场规模，看看两个假设如何影响年收入。</p>
+</header>
+<div class="tool-list">
+<a class="tool-item" href="market-sizing/">
+<span aria-hidden="true" class="mini size"><i></i><i></i><i></i></span>
+<span><small>TAM · SAM · SOM</small><strong>市场规模计算器</strong><span>输入客户数或市场总额，看看有多少市场可以覆盖、其中又能争取多少。</span></span><b aria-hidden="true">↗</b>
+</a>
+<a class="tool-item" href="sensitivity-analysis/">
+<span aria-hidden="true" class="mini heat"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+<span><small>5 × 5 · CSV</small><strong>敏感性分析矩阵</strong><span>同时调整两个假设，找出哪些组合能超过基准情景。</span></span><b aria-hidden="true">↗</b>
+</a>
+<a class="tool-item" href="csv-health-check/">
+<span aria-hidden="true" class="mini file"><i></i><i></i><i></i></span>
+<span><small>CSV · XLSX · TSV</small><strong>CSV 数据体检</strong><span>找出缺失值、重复行和异常数字，文件全程留在浏览器里。</span></span><b aria-hidden="true">↗</b>
+</a>
+</div>
+<p class="caption">三个工具都在浏览器本地运行，无需登录。</p>
+<div class="story-nav"><a href="../lab/index.html">动手试试 →</a><a href="../writing/optum-revenue/index.html#scope">估算市场规模该用哪个收入数字？ →</a></div>
+<aside class="return-path play"><i data-icon="compass"></i><a href="../index.html#career">回到小岛路线</a><button data-book="list" type="button">查看我的伙伴</button></aside>
+<footer class="site-footer"><a href="../index.html#top">← Allen Yu</a><a href="../index.html#open-source">探索项目 →</a><span class="feed-links"><a href="/zh/feed.xml" type="application/rss+xml">订阅 RSS</a></span></footer>
+</main>
+</body>
+</html>

@@ -51,7 +51,7 @@
     brand.textContent = "AY";
     brand.setAttribute("aria-label","Allen Yu，返回作品集");
     nav.querySelector('.navlinks a[href$="#career"]').textContent = "经历";
-    document.querySelectorAll('a[href*="index.html"]:not(.island-link)').forEach(link => {
+    document.querySelectorAll('a[href*="index.html"]:not(.island-link),.tool-item').forEach(link => {
       link.href = window.portfolioLink(link.href);
     });
   }

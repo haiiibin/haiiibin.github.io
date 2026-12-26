@@ -69,6 +69,7 @@
       put("clips",clips.map(el=>Number(selected(el))).join(""),"111");
     }
     if($("pick-file"))url.hash=window.csvTotals?.sample?"sample":"";
+    window.marketModel?.apply(url);
     return url;
   };
   function resultLink(kind){
@@ -85,6 +86,7 @@
   });
 
   function summary(kind){
+    if(window.marketModel)return window.marketModel.summary();
     if(kind==="reconcile")return [0,t("Optum · FY2025","Optum · 2025 财年"),"$"+cases.results().billions+"B",
       cases.checks[0]?t("Reported revenue after eliminations","抵销内部交易后的披露收入"):t("Sum of the three businesses","三项业务的收入合计"),
       t("$276.10B less $5.48B in internal sales = $270.62B","三项合计 2,761 亿，减去内部销售 54.8 亿美元")];
@@ -156,7 +158,7 @@
     c.drawImage(sprite,818,26,348,348);
     card.setAttribute("aria-label",[title,metric,line,sub].join(". "));
     $("result-title").textContent=title;
-    q("p").textContent=local?t("The image shows totals only. The link opens an empty checker.","图片只含汇总数字。链接打开的是空白检查器。"):t("The link restores this example and its settings.","打开链接即可还原当前示例和设置。");
+    q("p").textContent=window.marketModel?t("Anyone with the link can see all active assumptions.","收到链接的人可以看到全部生效的假设。"):local?t("The image shows totals only. The link opens an empty checker.","图片只含汇总数字。链接打开的是空白检查器。"):t("The link restores this example and its settings.","打开链接即可还原当前示例和设置。");
     save.download="allen-yu-"+kind+".png";save.href=card.toDataURL("image/png");
     q(".copy").textContent=local?t("Copy tool link","复制工具链接"):t("Copy result link","复制结果链接");
     q(".copy").onclick=async()=>{

@@ -51,7 +51,7 @@
     brand.textContent = "AY";
     brand.setAttribute("aria-label","Allen Yu, back to portfolio");
     nav.querySelector('.navlinks a[href$="#career"]').textContent = "Experience";
-    document.querySelectorAll('a[href*="index.html"]:not(.island-link)').forEach(link => {
+    document.querySelectorAll('a[href*="index.html"]:not(.island-link),.tool-item').forEach(link => {
       link.href = window.portfolioLink(link.href);
     });
   }

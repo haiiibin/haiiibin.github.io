@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+
+<!-- Hand-coded static pages. No build step. -->
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="从客户数量与年均消费或已知市场总额出发，估算 TAM、SAM 和 SOM。调整增长率，查看逐年变化并导出 CSV。" name="description"/>
+<link href="https://haiiibin.github.io/zh/tools/market-sizing/" rel="canonical"/>
+<meta content="Allen Yu" name="author"/>
+<meta content="Allen Yu" property="og:site_name"/>
+<meta content="市场规模计算器 · TAM、SAM 和 SOM | Allen Yu" property="og:title"/>
+<meta content="从客户数量与年均消费或已知市场总额出发，估算 TAM、SAM 和 SOM。调整增长率，查看逐年变化并导出 CSV。" property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://haiiibin.github.io/zh/tools/market-sizing/" property="og:url"/>
+<meta content="https://haiiibin.github.io/images/share-market.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="市场规模计算器 · TAM、SAM 和 SOM | Allen Yu" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="市场规模计算器 · TAM、SAM 和 SOM | Allen Yu" name="twitter:title"/>
+<meta content="从客户数量与年均消费或已知市场总额出发，估算 TAM、SAM 和 SOM。调整增长率，查看逐年变化并导出 CSV。" name="twitter:description"/>
+<meta content="https://haiiibin.github.io/images/share-market.png" name="twitter:image"/>
+<meta content="市场规模计算器 · TAM、SAM 和 SOM | Allen Yu" name="twitter:image:alt"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "市场规模计算器 · TAM、SAM 和 SOM | Allen Yu",
+  "url": "https://haiiibin.github.io/zh/tools/market-sizing/",
+  "description": "从客户数量与年均消费或已知市场总额出发，估算 TAM、SAM 和 SOM。调整增长率，查看逐年变化并导出 CSV。",
+  "inLanguage": "zh-Hans",
+  "image": "https://haiiibin.github.io/images/share-market.png",
+  "author": {
+    "@type": "Person",
+    "name": "Allen Yu",
+    "alternateName": "Haibin Yu",
+    "@id": "https://haiiibin.github.io/#allen",
+    "url": "https://haiiibin.github.io/"
+  },
+  "dateModified": "2026-12-26",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='17' height='6' rx='2' fill='%232a78d6'/%3E%3Crect x='9' y='16' width='20' height='6' rx='2' fill='%231baf7a'/%3E%3Crect x='5' y='25' width='12' height='5' rx='2' fill='%23eda100'/%3E%3C/svg%3E" rel="icon"/>
+<title>市场规模计算器 · TAM、SAM 和 SOM | Allen Yu</title>
+<script>
+document.documentElement.classList.add("js");
+/* Paint the saved (or OS-preferred) theme before first render to avoid a flash */
+(function(){
+  try {
+    var t = localStorage.getItem("theme");
+    if(t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch(e){ document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
+<link href="/site.css?v=lab1" rel="stylesheet"/>
+<link href="/chat.css" rel="stylesheet"/>
+<link data-island="" href="/field-notes.css?v=lab1" rel="stylesheet"/>
+<link data-island="" href="/world.css?v=lab1" rel="stylesheet"/>
+<script src="../../reading.js?v=lab1"></script>
+<script defer="" src="../../site.js?v=results1"></script>
+<script defer="" src="../../chat.js?v=pier1"></script>
+<script defer="" src="../../coast.js"></script>
+<script defer="" src="../../field-notes.js?v=lab1"></script>
+<script defer="" src="../../world.js?v=lab1"></script>
+<link href="/discovery.css?v=lab1" rel="stylesheet"/>
+<script defer="" src="../../discovery.js?v=results1"></script>
+<link href="/results.css?v=reader2" rel="stylesheet"/>
+<link href="/tools/market.css?v=pier1" rel="stylesheet"/>
+<script defer="" src="/tools/model.js?v=pier1"></script>
+<script defer="" src="/results.js?v=pier1"></script>
+<!-- languages -->
+<link rel="alternate" hreflang="en" href="https://haiiibin.github.io/tools/market-sizing/">
+<link rel="alternate" hreflang="zh-Hans" href="https://haiiibin.github.io/zh/tools/market-sizing/">
+<link rel="alternate" hreflang="x-default" href="https://haiiibin.github.io/tools/market-sizing/">
+<link rel="alternate" type="application/rss+xml" title="Allen Yu · 中文" href="https://haiiibin.github.io/zh/feed.xml">
+<link rel="stylesheet" href="/language.css?v=reader2">
+<script defer src="/language.js?v=2"></script>
+<!-- /languages -->
+</head>
+<body class="article-world">
+<nav aria-label="主导航" class="topbar">
+<div class="tb-in">
+<a class="brand" href="../../index.html#top"><span aria-hidden="true" class="mark"><canvas height="36" width="40"></canvas></span>Allen Yu</a>
+<button aria-controls="navlinks" aria-expanded="false" class="menu-btn" type="button">菜单</button>
+<div class="navlinks" id="navlinks">
+<a href="../../index.html#career">经历</a>
+<a href="../../index.html#writing">文章</a>
+<a href="../../index.html#how-i-work">工作方法</a>
+<a href="../../index.html#open-source">项目</a>
+<a href="../../index.html#skills">技能</a>
+</div>
+<button aria-label="打开精灵与进化图鉴" class="guide-key play" data-book="list" type="button"><i data-icon="book"></i> <span>精灵图鉴</span> <b>0/6</b></button>
+<a class="locale" hreflang="en" lang="en" href="/tools/market-sizing/" aria-label="Read in English">EN</a>
+    <button aria-label="切换到深色主题" class="theme-btn" id="themeBtn" type="button">☾</button>
+</div>
+</nav>
+<main class="wrap reading">
+<header class="shop-head">
+<div class="journal-cover trading">
+<div><a href="../../index.html#top">海港岛</a><b>海港集市</b></div>
+<button class="wild play" data-resident="2" type="button"><canvas height="28" width="28"></canvas></button>
+</div>
+<p class="eyebrow"><a href="../index.html">← 全部工具</a>　 /　 Allen Yu</p>
+<h1>市场规模计算器</h1>
+<p>一家单板滑雪租赁店一年能做多少生意？试试这组示例，也可以换成自己的假设。</p>
+</header>
+<div data-tool="market" id="business-model">
+<div class="model-layout">
+<div class="assumptions">
+<div class="model-top"><label>估算方法<select id="basis"><option value="bottom">客户数 × 年均消费</option><option value="top">已知市场总额</option></select></label>
+<label>币种<select id="currency"><option value="CAD">加元</option><option value="USD">USD</option><option value="CNY">CNY</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="JPY">JPY</option><option value="HKD">HKD</option></select></label>
+</div>
+<div class="model-fields">
+<label class="metric-input" id="wrap-buyers"><span>潜在客户数</span>
+<span class="input-box"><input id="buyers" inputmode="decimal" max="1000000000" min="1" required="" step="1" type="number" value="50000"/><span></span></span></label>
+<label class="metric-input" id="wrap-spend"><span>每位客户年均消费</span>
+<span class="input-box"><input id="spend" inputmode="decimal" max="10000000" min="0" required="" step="any" type="number" value="240"/><span>加元</span></span></label>
+<label class="metric-input" hidden="" id="wrap-total"><span>市场年总额</span>
+<span class="input-box"><input id="total" inputmode="decimal" max="1000000000000000" min="0" required="" step="any" type="number" value="12000000"/><span>加元</span></span></label>
+<label class="metric-input" id="wrap-reach"><span>可服务市场占比</span>
+<span class="input-box"><input id="reach" inputmode="decimal" max="100" min="0" required="" step="any" type="number" value="40"/><span>%</span></span></label>
+<label class="metric-input" id="wrap-capture"><span>可获取份额</span>
+<span class="input-box"><input id="capture" inputmode="decimal" max="100" min="0" required="" step="any" type="number" value="5"/><span>%</span></span></label>
+<label class="metric-input" id="wrap-growthRate"><span>市场年增长率</span>
+<span class="input-box"><input id="growthRate" inputmode="decimal" max="200" min="-100" required="" step="any" type="number" value="8"/><span>%</span></span></label>
+<label class="metric-input" id="wrap-years"><span>预测年数</span>
+<span class="input-box"><input id="years" inputmode="decimal" max="10" min="0" required="" step="1" type="number" value="3"/><span></span></span></label>
+</div>
+<div class="model-foot"><span>切换币种只改单位，不换算汇率。</span><button id="start-over" type="button">重置示例</button></div>
+</div>
+<div class="outputs-breakdown">
+<div aria-atomic="true" aria-live="polite" class="headline-output">
+<span id="year-title">第 3 年收入</span>
+<strong id="year-revenue">CAD 302,330.88</strong>
+<span id="today-revenue"></span>
+</div>
+<div id="segments"></div>
+</div>
+</div>
+<details id="trajectory"><summary>逐年估算明细</summary><div class="table-scroll" id="annual-table"></div></details>
+<p hidden="" id="model-error" role="alert"></p>
+<div id="outputs">
+<div class="model-actions">
+<a class="next-model" href="../sensitivity-analysis/index.html" id="cross">用这组假设做敏感性分析 →</a>
+<button class="card-action" data-result="market" type="button">分享结果</button>
+<button class="card-action" id="model-export" type="button">下载 CSV</button>
+</div>
+<small class="model-privacy">计算在当前标签页完成。收到分享链接的人可以看到模型假设。</small>
+</div>
+</div>
+<noscript>启用 JavaScript 后即可计算。</noscript>
+<details class="method"><summary>计算口径和假设</summary>
+<p>这是一个虚构示例。5 万位潜在客户每年人均消费 240 加元，潜在市场总额（TAM）为 1,200 万加元。也可以直接输入已知的市场年总额。</p>
+<p>可服务市场（SAM）等于 TAM 乘以可服务市场占比。可获取市场（SOM）等于 SAM 乘以预计能获得的份额。例如能服务 40% 的市场，再争取其中的 5%，当年收入就是 24 万加元。</p>
+<p>第 0 年代表当前。把当年收入乘以（1 + 年增长率）的预测年数次方，两个份额保持不变。结果表示目标年份的单年收入，未扣除成本，也没有累加以前各年的收入。</p>
+</details>
+<p class="caption"><a href="../index.html">全部工具</a> · <a href="../../writing/optum-revenue/index.html#scope">估算市场规模该用哪个收入数字？ →</a></p>
+<aside class="return-path play"><i data-icon="compass"></i><a href="../../index.html#career">回到小岛路线</a><button data-book="list" type="button">查看我的伙伴</button></aside>
+<footer class="site-footer"><a href="../../index.html#top">← Allen Yu</a><a href="../../index.html#open-source">探索项目 →</a><span class="feed-links"><a href="/zh/feed.xml" type="application/rss+xml">订阅 RSS</a></span></footer>
+</main>
+</body>
+</html>
