@@ -9,7 +9,8 @@
   if (share) share.onclick = () => {
     const url = new URL(document.querySelector('link[rel=canonical]').href);
     if (document.documentElement.classList.contains("professional")) url.searchParams.set("view","professional");
-    if (/^#(cost|cut|agents|challenge-an-idea|check-a-filing|check-a-file)$/.test(location.hash)) url.hash = location.hash;
+    if (/^#(growth|scope|market|reconcile|sales-demo|cost|cut|agents|challenge-an-idea|check-a-filing|check-a-file)$/.test(location.hash)) url.hash = location.hash;
+    if(window.portfolioResultURL)window.portfolioResultURL(url);
     copy(url.href, share.parentElement.querySelector("small"));
   };
 

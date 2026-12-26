@@ -62,20 +62,22 @@ document.documentElement.classList.add("js");
 <link data-island="" href="/field-notes.css?v=lab1" rel="stylesheet"/>
 <link data-island="" href="/world.css?v=lab1" rel="stylesheet"/>
 <script src="../../reading.js?v=lab1"></script>
-<script defer="" src="../../site.js?v=lab1"></script>
-<script defer="" src="../../chat.js?v=lab1"></script>
+<script defer="" src="../../site.js?v=results1"></script>
+<script defer="" src="../../chat.js?v=results1"></script>
 <script defer="" src="../../coast.js"></script>
 <script defer="" src="../../field-notes.js?v=lab1"></script>
 <script defer="" src="../../world.js?v=lab1"></script>
 <link href="/discovery.css?v=lab1" rel="stylesheet"/>
-<script defer="" src="../../discovery.js?v=lab1"></script>
+<script defer="" src="../../discovery.js?v=results1"></script>
+<link href="/results.css?v=1" rel="stylesheet"/>
+<script defer="" src="/results.js?v=1"></script>
 <!-- languages -->
 <link rel="alternate" hreflang="en" href="https://haiiibin.github.io/writing/sales-cleanup/">
 <link rel="alternate" hreflang="zh-Hans" href="https://haiiibin.github.io/zh/writing/sales-cleanup/">
 <link rel="alternate" hreflang="x-default" href="https://haiiibin.github.io/writing/sales-cleanup/">
 <link rel="alternate" type="application/rss+xml" title="Allen Yu · 中文" href="https://haiiibin.github.io/zh/feed.xml">
 <link rel="stylesheet" href="/language.css?v=1">
-<script defer src="/language.js?v=1"></script>
+<script defer src="/language.js?v=2"></script>
 <!-- /languages -->
 </head>
 <body class="article-world">
@@ -117,6 +119,7 @@ document.documentElement.classList.add("js");
 <button aria-pressed="false" hidden="" type="button"><span>去掉地区名首尾空格</span><span>East 增加 66.30</span></button>
 <small aria-live="polite" id="sales-result">原始样本 · 21 行</small>
 </figure>
+<div class="result-row"><button class="card-action" data-result="sales" type="button">分享当前结果</button><a href="../../tools/csv-health-check/index.html">检查自己的文件 →</a></div>
 <p>订单 1015 的两条记录在八列数据上完全一致，都来自 West，金额都是 305 加元。删掉其中一条，总额从 3,523.74 降到 3,218.74 加元，East 的数字没变。</p>
 <p>如果拿到真实的导出文件，我会先核实每一行代表什么。同一笔订单里可能有两条一模一样的明细。看到明细编号或收据后，我才会决定是否删除。</p>
 </section>

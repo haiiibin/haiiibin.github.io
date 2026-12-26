@@ -61,20 +61,22 @@ document.documentElement.classList.add("js");
 <link rel="stylesheet" data-island href="../../field-notes.css?v=lab1">
 <link rel="stylesheet" data-island href="../../world.css?v=lab1">
 <script src="../../reading.js?v=lab1"></script>
-<script defer src="../../site.js?v=lab1"></script>
-<script defer src="../../chat.js?v=lab1"></script>
+<script defer src="../../site.js?v=results1"></script>
+<script defer src="../../chat.js?v=results1"></script>
 <script defer src="../../coast.js"></script>
 <script defer src="../../field-notes.js?v=lab1"></script>
 <script defer src="../../world.js?v=lab1"></script>
 <link rel="stylesheet" href="../../discovery.css?v=lab1">
-<script defer src="../../discovery.js?v=lab1"></script>
+<script defer src="../../discovery.js?v=results1"></script>
+<link rel="stylesheet" href="/results.css?v=1">
+<script defer src="/results.js?v=1"></script>
 <!-- languages -->
 <link rel="alternate" hreflang="en" href="https://haiiibin.github.io/writing/sales-cleanup/">
 <link rel="alternate" hreflang="zh-Hans" href="https://haiiibin.github.io/zh/writing/sales-cleanup/">
 <link rel="alternate" hreflang="x-default" href="https://haiiibin.github.io/writing/sales-cleanup/">
 <link rel="alternate" type="application/rss+xml" title="Allen Yu · English" href="https://haiiibin.github.io/feed.xml">
 <link rel="stylesheet" href="/language.css?v=1">
-<script defer src="/language.js?v=1"></script>
+<script defer src="/language.js?v=2"></script>
 <!-- /languages -->
 </head>
 <body class="article-world">
@@ -116,6 +118,7 @@ document.documentElement.classList.add("js");
       <button type="button" aria-pressed="false" hidden><span>Trim region names</span><span>East +66.30</span></button>
       <small id="sales-result" aria-live="polite">Original sample · 21 rows</small>
     </figure>
+    <div class="result-row"><button type="button" class="card-action" data-result="sales">Share this view</button><a href="../../tools/csv-health-check/index.html">Check your own file →</a></div>
     <p>The two copies of order 1015 match across all eight columns. Both show a sale of CAD 305 in the West. Remove one copy and the total drops from CAD 3,523.74 to CAD 3,218.74. East stays put.</p>
     <p>With a live export, I’d check what each row represents first. A single order can legitimately have two identical line items. I’d want the line IDs or a receipt before dropping a row.</p>
   </section>

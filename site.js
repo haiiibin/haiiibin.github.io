@@ -132,6 +132,6 @@
     el.hidden=false;
     el.addEventListener("click",()=>flip(i));
   });
-  window.portfolioCases = {checks, results, flip, reset(){checks.fill(false); render();}};
+  window.portfolioCases = {checks, results, flip, render, reset(){checks.fill(false); render();}};
   render();
 })();

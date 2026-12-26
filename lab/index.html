@@ -57,21 +57,23 @@ document.documentElement.classList.add("js");
 <link rel="stylesheet" data-island href="../field-notes.css?v=lab1">
 <link rel="stylesheet" data-island href="../world.css?v=lab1">
 <script src="../reading.js?v=lab1"></script>
-<script defer src="../site.js?v=lab1"></script>
-<script defer src="../chat.js?v=lab1"></script>
+<script defer src="../site.js?v=results1"></script>
+<script defer src="../chat.js?v=results1"></script>
 <script defer src="../coast.js"></script>
 <script defer src="../field-notes.js?v=lab1"></script>
 <script defer src="../world.js?v=lab1"></script>
-<script defer src="../lab/lab.js"></script>
+<script defer src="../lab/lab.js?v=results1"></script>
 <link rel="stylesheet" href="../discovery.css?v=lab1">
-<script defer src="../discovery.js?v=lab1"></script>
+<script defer src="../discovery.js?v=results1"></script>
+<link rel="stylesheet" href="/results.css?v=1">
+<script defer src="/results.js?v=1"></script>
 <!-- languages -->
 <link rel="alternate" hreflang="en" href="https://haiiibin.github.io/lab/">
 <link rel="alternate" hreflang="zh-Hans" href="https://haiiibin.github.io/zh/lab/">
 <link rel="alternate" hreflang="x-default" href="https://haiiibin.github.io/lab/">
 <link rel="alternate" type="application/rss+xml" title="Allen Yu · English" href="https://haiiibin.github.io/feed.xml">
 <link rel="stylesheet" href="/language.css?v=1">
-<script defer src="/language.js?v=1"></script>
+<script defer src="/language.js?v=2"></script>
 <!-- /languages -->
 </head>
 <body class="article-world">
@@ -101,7 +103,7 @@ document.documentElement.classList.add("js");
     <h1>Try the tools</h1>
     <p>Change one input and see what moves. These small browser demos use examples from my projects. No account, file upload or API key needed.</p>
     <nav class="contents lab-nav" aria-label="Choose an experiment">
-      <a href="#agents">AI votes</a><a href="#cost">Average cost</a><a href="#cut">Video edits</a><a href="../writing/sales-cleanup/index.html">Sales data ↗</a>
+      <a href="../tools/csv-health-check/index.html">CSV Health Check ↗</a><a href="#agents">AI votes</a><a href="#cost">Average cost</a><a href="#cut">Video edits</a><a href="../writing/sales-cleanup/index.html">Sales data ↗</a>
     </nav>
   </header>
   <section id="agents" class="experiment">
@@ -117,6 +119,7 @@ document.documentElement.classList.add("js");
       <label>Assigned arguments<select id="evidence"><option value="0">Both have a case</option><option value="-1">No credible upside</option><option value="1">No credible downside</option></select></label>
       <p id="vote-note">The two assigned arguments challenge the idea. Only the three independent views count here.</p>
     </div>
+    <div class="result-row"><button type="button" class="card-action" data-result="agents">Share this view</button></div>
     <p class="caption">A fictional example of the voting rules. No live AI calls or investment recommendations.</p>
     <a class="read" href="https://github.com/haiiibin/claude-multi-agent-investing">Read the research workflow ↗</a>
   </section>
@@ -131,6 +134,7 @@ document.documentElement.classList.add("js");
       <input type="range" min="0" max="400" step="10" id="units" value="100">
       <p id="formula">CAD 3,000 ÷ 200 units</p>
     </div>
+    <div class="result-row"><button type="button" class="card-action" data-result="cost">Share this view</button></div>
     <p>A simple average of the prices gives CAD 15 whatever the quantities. The weighted average equals CAD 15 only when the lots are the same size.</p>
     <p class="caption">Illustrative purchase arithmetic only. This example excludes fees, sales, currency conversion and tax adjustments.</p>
     <a class="read" href="https://github.com/haiiibin/acb-tax-mcp">Explore the cost tracker ↗</a>
@@ -149,6 +153,7 @@ document.documentElement.classList.add("js");
       </div>
       <div class="run"><button type="button" id="play-cut">Play cut</button><output id="cut-time" aria-live="polite">3 shots · 9 seconds</output></div>
     </div>
+    <div class="result-row"><button type="button" class="card-action" data-result="cut">Share this view</button></div>
     <p class="caption">This storyboard uses still illustrations from my site. The desktop project uses your own video clips and renders with FFmpeg.</p>
     <a class="read" href="https://github.com/haiiibin/vlog-pipeline">See the video pipeline ↗</a>
   </section>

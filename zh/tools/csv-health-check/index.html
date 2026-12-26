@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<!-- Hand-coded static pages. No build step. -->
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="在浏览器本地检查 CSV、TSV 和 Excel 数据的缺失值、重复行、多余空格与异常数字。无需上传文件。" name="description"/>
+<link href="https://haiiibin.github.io/zh/tools/csv-health-check/" rel="canonical"/>
+<meta content="Allen Yu" name="author"/>
+<meta content="Allen Yu" property="og:site_name"/>
+<meta content="CSV 和 Excel 数据质量检查 | Allen Yu" property="og:title"/>
+<meta content="在浏览器本地检查 CSV、TSV 和 Excel 数据的缺失值、重复行、多余空格与异常数字。无需上传文件。" property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://haiiibin.github.io/zh/tools/csv-health-check/" property="og:url"/>
+<meta content="https://haiiibin.github.io/images/share-csv.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="CSV 和 Excel 数据质量检查 | Allen Yu" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="CSV 和 Excel 数据质量检查 | Allen Yu" name="twitter:title"/>
+<meta content="在浏览器本地检查 CSV、TSV 和 Excel 数据的缺失值、重复行、多余空格与异常数字。无需上传文件。" name="twitter:description"/>
+<meta content="https://haiiibin.github.io/images/share-csv.png" name="twitter:image"/>
+<meta content="CSV 和 Excel 数据质量检查 | Allen Yu" name="twitter:image:alt"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CSV 和 Excel 数据质量检查 | Allen Yu",
+  "url": "https://haiiibin.github.io/zh/tools/csv-health-check/",
+  "description": "在浏览器本地检查 CSV、TSV 和 Excel 数据的缺失值、重复行、多余空格与异常数字。无需上传文件。",
+  "inLanguage": "zh-Hans",
+  "image": "https://haiiibin.github.io/images/share-csv.png",
+  "author": {
+    "@type": "Person",
+    "name": "Allen Yu",
+    "alternateName": "Haibin Yu",
+    "@id": "https://haiiibin.github.io/#allen",
+    "url": "https://haiiibin.github.io/"
+  },
+  "dateModified": "2026-12-26",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true
+}
+</script>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='17' height='6' rx='2' fill='%232a78d6'/%3E%3Crect x='9' y='16' width='20' height='6' rx='2' fill='%231baf7a'/%3E%3Crect x='5' y='25' width='12' height='5' rx='2' fill='%23eda100'/%3E%3C/svg%3E" rel="icon"/>
+<title>CSV 和 Excel 数据质量检查 | Allen Yu</title>
+<script>
+document.documentElement.classList.add("js");
+/* Paint the saved (or OS-preferred) theme before first render to avoid a flash */
+(function(){
+  try {
+    var t = localStorage.getItem("theme");
+    if(t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch(e){ document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
+<link href="/site.css?v=lab1" rel="stylesheet"/>
+<link href="/chat.css" rel="stylesheet"/>
+<link data-island="" href="/field-notes.css?v=lab1" rel="stylesheet"/>
+<link data-island="" href="/world.css?v=lab1" rel="stylesheet"/>
+<script src="../../reading.js?v=lab1"></script>
+<script defer="" src="../../site.js?v=results1"></script>
+<script defer="" src="../../chat.js?v=results1"></script>
+<script defer="" src="../../coast.js"></script>
+<script defer="" src="../../field-notes.js?v=lab1"></script>
+<script defer="" src="../../world.js?v=lab1"></script>
+<link href="/discovery.css?v=lab1" rel="stylesheet"/>
+<script defer="" src="../../discovery.js?v=results1"></script>
+<link href="/results.css?v=1" rel="stylesheet"/>
+<script defer="" src="/tools/csv-health-check/workbook.js?v=1"></script>
+<script defer="" src="/tools/csv-health-check/check.js?v=1"></script>
+<script defer="" src="/results.js?v=1"></script>
+<!-- languages -->
+<link rel="alternate" hreflang="en" href="https://haiiibin.github.io/tools/csv-health-check/">
+<link rel="alternate" hreflang="zh-Hans" href="https://haiiibin.github.io/zh/tools/csv-health-check/">
+<link rel="alternate" hreflang="x-default" href="https://haiiibin.github.io/tools/csv-health-check/">
+<link rel="alternate" type="application/rss+xml" title="Allen Yu · 中文" href="https://haiiibin.github.io/zh/feed.xml">
+<link rel="stylesheet" href="/language.css?v=1">
+<script defer src="/language.js?v=2"></script>
+<!-- /languages -->
+</head>
+<body class="article-world">
+<nav aria-label="主导航" class="topbar">
+<div class="tb-in">
+<a class="brand" href="../../index.html#top"><span aria-hidden="true" class="mark"><canvas height="36" width="40"></canvas></span>Allen Yu</a>
+<button aria-controls="navlinks" aria-expanded="false" class="menu-btn" type="button">菜单</button>
+<div class="navlinks" id="navlinks">
+<a href="../../index.html#career">经历</a>
+<a href="../../index.html#writing">文章</a>
+<a href="../../index.html#how-i-work">工作方法</a>
+<a href="../../index.html#open-source">项目</a>
+<a href="../../index.html#skills">技能</a>
+</div>
+<button aria-label="打开精灵与进化图鉴" class="guide-key play" data-book="list" type="button"><i data-icon="book"></i> <span>精灵图鉴</span> <b>0/6</b></button>
+<a class="locale" hreflang="en" lang="en" href="/tools/csv-health-check/" aria-label="Read in English">EN</a>
+    <button aria-label="切换到深色主题" class="theme-btn" id="themeBtn" type="button">☾</button>
+</div>
+</nav>
+<main class="wrap reading">
+<header class="file-header">
+<div class="journal-cover mill">
+<div><a href="../../index.html#top">海港岛</a><b>水磨坊</b></div>
+<button class="wild play" data-resident="1" type="button"><canvas height="28" width="28"></canvas></button>
+</div>
+<p class="eyebrow">数据工具 · Allen Yu</p>
+<h1>CSV 数据体检</h1>
+<p>做报表前，先找出缺失值、重复行和异常数字。</p>
+</header>
+<section aria-label="表格检查器" class="file-studio">
+<div class="dropzone" id="dropzone">
+<svg aria-hidden="true" fill="none" height="45" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 44 44" width="45"><rect height="32" rx="5" width="32" x="4" y="5"></rect><path d="M4 14h32M14 14v23M4 22h13M4 30h12"></path><circle cx="31" cy="30" fill="var(--surface)" r="10"></circle><path d="m26 30 3 3 6-6"></path></svg>
+<h2>把表格拖到这里</h2>
+<span class="limits">CSV、TSV 或 XLSX · 最大 10 MB</span>
+<div class="actions">
+<input accept=".csv,.tsv,.xlsx,.txt" hidden="" id="pick-file" type="file"/>
+<button class="confirm" id="browse" type="button">选择文件</button>
+<button id="try-sample" type="button">试用示例数据</button>
+</div>
+<small class="private-note">文件只在当前标签页里处理，不会上传。</small>
+</div>
+<div class="file-tools">
+<details id="settings">
+<summary>导入设置</summary>
+<div class="settings">
+<label id="delim-field">分隔符<select id="delimiter"><option value="auto">自动识别</option><option value=",">逗号</option><option value="tab">制表符</option><option value=";">分号</option><option value="|">竖线</option></select></label>
+<label id="encoding-field">文件编码<select id="encoding"><option value="auto">UTF-8 / UTF-16 BOM</option><option value="gb18030">GB18030 / GBK</option><option value="windows-1252">Windows-1252</option><option value="utf-16le">UTF-16 LE</option></select></label>
+<label class="tick"><input checked="" id="headers" type="checkbox"/>首行为列名</label>
+</div>
+</details>
+<button hidden="" id="clear-file" type="button">清除文件</button>
+</div>
+<label class="sheet-choice" hidden="" id="sheet-choice">工作表<select id="sheet"></select></label>
+<div aria-live="polite" id="check-status" role="status"></div>
+<div hidden="" id="report">
+<div class="report-title"><h2 id="report-heading">文件概览</h2><span id="dimensions"></span></div>
+<div id="counters"></div>
+<div id="findings"></div>
+<details class="fields" open="">
+<summary>逐列查看</summary>
+<div id="column-report"></div>
+</details>
+<div class="report-controls">
+<button id="export-json" type="button">保存本地报告</button>
+<button data-result="csv" type="button">生成汇总卡片</button>
+</div>
+<small id="export-note">本地 JSON 报告包含列名和记录编号。卡片只显示汇总数字。</small>
+</div>
+<noscript>请启用 JavaScript 在本地分析文件。</noscript>
+</section>
+<details class="method">
+<summary>检查器会检查什么？</summary>
+<p>空单元格和只有空白字符的单元格均计为缺失。逐行比较原始内容，完全一致的记录只从第二次出现起计为重复。空行会跳过。字段不足的记录会标记出来，缺少的单元格计为缺失。</p>
+<p>数字按普通十进制格式识别。一列至少有 4 个非空值且其中至少 80% 为数字时，会标记混入的非数字内容。有至少 8 个数字时，低于第一四分位数或高于第三四分位数超过 1.5 倍四分位距的数值会标为待核对。检查器不会修改原始数据。</p>
+<p>最多支持 10 万条数据、250 列和 100 万个单元格。Excel 读取已保存的值，跳过空行，不套用格式或执行公式。未缓存结果的公式可能显示为空。较大或旧版的工作簿可先导出为较小的 CSV。</p>
+</details>
+<p class="caption"><a href="../../writing/sales-cleanup/index.html">重复一条订单，销售总额会变多少？ →</a> · <a href="https://github.com/haiiibin/data-profiler-mcp">Data Profiler MCP ↗</a></p>
+<div class="story-nav"><button class="card-action copy-story" type="button">复制工具链接</button><a href="../../lab/index.html">去实验室试试 →</a><small role="status"></small></div>
+<aside class="return-path play"><i data-icon="compass"></i><a href="../../index.html#career">回到小岛路线</a><button data-book="list" type="button">查看我的伙伴</button></aside>
+<footer class="site-footer"><a href="../../index.html#top">← Allen Yu</a><a href="../../index.html#open-source">探索项目 →</a><span class="feed-links"><a href="/zh/feed.xml" type="application/rss+xml">订阅 RSS</a></span></footer>
+</main>
+</body>
+</html>

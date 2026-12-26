@@ -60,20 +60,22 @@ document.documentElement.classList.add("js");
 <link rel="stylesheet" data-island href="../../field-notes.css?v=lab1">
 <link rel="stylesheet" data-island href="../../world.css?v=lab1">
 <script src="../../reading.js?v=lab1"></script>
-<script defer src="../../site.js?v=lab1"></script>
-<script defer src="../../chat.js?v=lab1"></script>
+<script defer src="../../site.js?v=results1"></script>
+<script defer src="../../chat.js?v=results1"></script>
 <script defer src="../../coast.js"></script>
 <script defer src="../../field-notes.js?v=lab1"></script>
 <script defer src="../../world.js?v=lab1"></script>
 <link rel="stylesheet" href="../../discovery.css?v=lab1">
-<script defer src="../../discovery.js?v=lab1"></script>
+<script defer src="../../discovery.js?v=results1"></script>
+<link rel="stylesheet" href="/results.css?v=1">
+<script defer src="/results.js?v=1"></script>
 <!-- languages -->
 <link rel="alternate" hreflang="en" href="https://haiiibin.github.io/writing/optum-revenue/">
 <link rel="alternate" hreflang="zh-Hans" href="https://haiiibin.github.io/zh/writing/optum-revenue/">
 <link rel="alternate" hreflang="x-default" href="https://haiiibin.github.io/writing/optum-revenue/">
 <link rel="alternate" type="application/rss+xml" title="Allen Yu · English" href="https://haiiibin.github.io/feed.xml">
 <link rel="stylesheet" href="/language.css?v=1">
-<script defer src="/language.js?v=1"></script>
+<script defer src="/language.js?v=2"></script>
 <!-- /languages -->
 </head>
 <body class="article-world">
@@ -103,9 +105,44 @@ document.documentElement.classList.add("js");
       <p class="eyebrow">Writing · Financial analysis · Allen Yu</p>
       <h1>What explains the $5.48B gap in Optum’s revenue?</h1>
       <p>Three businesses add up to $276.10 billion. Their parent reports $270.62 billion for Optum. Both numbers are right.</p>
+      <nav class="contents" aria-label="Case sections"><a href="#growth">Explain growth</a><a href="#reconcile">Reconcile the gap</a><a href="#scope">Choose a revenue figure</a></nav>
       <button type="button" class="quest play" data-book="0"><canvas width="15" height="13"></canvas><span></span></button>
     </header>
-    <section>
+    <section id="growth" class="growth-case">
+      <p class="eyebrow">The growth question · FY2025</p>
+      <h2>Of the $17.663B increase in revenue, how much came from unaffiliated customers?</h2>
+      <div id="growth-quiz">
+        <div class="before-after">Optum revenue · $252.957B → $270.620B</div>
+        <div class="picks" role="group" aria-label="Share of revenue growth from unaffiliated customers">
+          <button type="button" aria-pressed="false">9.3%</button>
+          <button type="button" aria-pressed="false">37.3%</button>
+          <button type="button" aria-pressed="false">96.6%</button>
+        </div>
+        <div class="tip-line"><canvas class="play" width="40" height="36" aria-hidden="true"></canvas><span role="status" id="growth-tip">A share of total revenue and a share of growth have different denominators.</span></div>
+      </div>
+      <div id="growth-reveal">
+        <figure class="growth-bars">
+          <figcaption>Share of the net increase</figcaption>
+          <div><span>Unaffiliated</span><i style="--amount:9.3%"></i><b>+9.3%</b></div>
+          <div><span>Affiliated</span><i style="--amount:96.6%"></i><b>+96.6%</b></div>
+          <div class="negative"><span>Investment &amp; other</span><i style="--amount:5.9%"></i><b>−5.9%</b></div>
+        </figure>
+        <table class="bridge">
+          <caption>Optum · USD millions</caption>
+          <thead><tr><th scope="col">Revenue</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Unaffiliated</th><td>99,281</td><td>100,917</td><td>+1,636</td></tr>
+            <tr><th scope="row">Affiliated</th><td>150,887</td><td>167,956</td><td>+17,069</td></tr>
+            <tr><th scope="row">Investment &amp; other</th><td>2,789</td><td>1,747</td><td>−1,042</td></tr>
+            <tr><th scope="row">Total</th><td>252,957</td><td>270,620</td><td>+17,663</td></tr>
+          </tbody>
+        </table>
+        <p>Optum grew 7.0% overall. Revenue from unaffiliated customers grew just 1.6%. Those customers accounted for 9.3% of the net increase. Most of the growth came from sales to affiliated customers, which disappear on consolidation.</p>
+        <p class="caption">For a market estimate, I’d check which buyers the model covers before applying a growth rate. Neither rate measures growth of the entire market.</p>
+        <div class="result-row"><button class="card-action" type="button" data-result="growth">Share this analysis</button><a href="/writing/optum-revenue/growth.csv" download>Download figures · CSV</a></div>
+      </div>
+    </section>
+    <section id="reconcile">
       <h2>Start with the three businesses</h2>
       <p>If you’re pulling revenue out of UnitedHealth Group’s 2025 annual report, the tempting shortcut is to take the three rows with Optum in their names and add them up. Try it below. All figures in the tables are in millions of US dollars.</p>
       <figure class="ledger">
@@ -131,10 +168,19 @@ document.documentElement.classList.add("js");
       </figure>
       <p>The first adjustment is already inside the Optum subtotal. Subtract it again here and the group total comes out $5.48 billion too low.</p>
     </section>
-    <section>
+    <section id="market">
       <h2>Which number belongs in a market estimate?</h2>
       <p>Suppose you want to know what customers outside the group spent with Optum. Even the reconciled $270.62 billion is too broad. The segment note breaks it into $100.917 billion from unaffiliated customers, $167.956 billion from affiliated customers and $1.747 billion in investment and other income.</p>
       <p>I’d start with the $100.917 billion, then check which services and regions belong in the market. Getting the arithmetic right still leaves a judgment about what to count.</p>
+    </section>
+    <section id="scope">
+      <h2>Which revenue would you use?</h2>
+      <div class="scope-panel">
+        <label for="scope-choice">Choose the question</label>
+        <select id="scope-choice"><option value="external">Sales to customers outside the group</option><option value="optum">Reported Optum revenue</option><option value="group">Consolidated group revenue</option></select>
+        <div aria-live="polite"><strong id="scope-value">$100.917B</strong><span id="scope-note"></span></div>
+      </div>
+      <div class="result-row"><button type="button" class="card-action" data-result="scope">Share this view</button></div>
     </section>
     <section>
       <h2>Reproduce the check</h2>

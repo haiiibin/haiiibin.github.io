@@ -30,6 +30,7 @@
 
 &lt;small&gt;Original sample · 21 rows&lt;/small&gt;
 &lt;/figure&gt;
+
 &lt;p&gt;The two copies of order 1015 match across all eight columns. Both show a sale of CAD 305 in the West. Remove one copy and the total drops from CAD 3,523.74 to CAD 3,218.74. East stays put.&lt;/p&gt;
 &lt;p&gt;With a live export, I’d check what each row represents first. A single order can legitimately have two identical line items. I’d want the line IDs or a receipt before dropping a row.&lt;/p&gt;
 &lt;/section&gt;
@@ -92,6 +93,7 @@
 
 &lt;small&gt;Original sample · 21 rows&lt;/small&gt;
 &lt;/figure&gt;
+
 &lt;p&gt;The duplicate changes the grand total. Trimming the space puts CAD 66.30 back under East without adding a dollar to the file. In real data I’d check the order’s line items before removing a row. The same order ID can legitimately appear more than once.&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://haiiibin.github.io/writing/sales-cleanup/"&gt;Read the full sales case →&lt;/a&gt; · &lt;a href="https://github.com/haiiibin/data-profiler-mcp/blob/main/examples/sample.csv"&gt;Inspect the sample CSV ↗&lt;/a&gt; · &lt;a href="https://github.com/haiiibin/data-profiler-mcp"&gt;Data Profiler ↗&lt;/a&gt;&lt;/p&gt;
 &lt;/section&gt;&lt;p&gt;&lt;a href="https://haiiibin.github.io/how-i-work/"&gt;Try the interactive example →&lt;/a&gt;&lt;/p&gt;</content:encoded>
@@ -109,7 +111,29 @@
 
 &lt;p&gt;Three businesses add up to $276.10 billion. Their parent reports $270.62 billion for Optum. Both numbers are right.&lt;/p&gt;
 
+
 &lt;/header&gt;
+&lt;section&gt;
+
+&lt;h2&gt;Of the $17.663B increase in revenue, how much came from unaffiliated customers?&lt;/h2&gt;
+
+&lt;div&gt;
+
+&lt;table&gt;
+&lt;caption&gt;Optum · USD millions&lt;/caption&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Revenue&lt;/th&gt;&lt;th&gt;2024&lt;/th&gt;&lt;th&gt;2025&lt;/th&gt;&lt;th&gt;Change&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;th&gt;Unaffiliated&lt;/th&gt;&lt;td&gt;99,281&lt;/td&gt;&lt;td&gt;100,917&lt;/td&gt;&lt;td&gt;+1,636&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th&gt;Affiliated&lt;/th&gt;&lt;td&gt;150,887&lt;/td&gt;&lt;td&gt;167,956&lt;/td&gt;&lt;td&gt;+17,069&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th&gt;Investment &amp;amp; other&lt;/th&gt;&lt;td&gt;2,789&lt;/td&gt;&lt;td&gt;1,747&lt;/td&gt;&lt;td&gt;−1,042&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th&gt;Total&lt;/th&gt;&lt;td&gt;252,957&lt;/td&gt;&lt;td&gt;270,620&lt;/td&gt;&lt;td&gt;+17,663&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Optum grew 7.0% overall. Revenue from unaffiliated customers grew just 1.6%. Those customers accounted for 9.3% of the net increase. Most of the growth came from sales to affiliated customers, which disappear on consolidation.&lt;/p&gt;
+&lt;p&gt;For a market estimate, I’d check which buyers the model covers before applying a growth rate. Neither rate measures growth of the entire market.&lt;/p&gt;
+
+&lt;/div&gt;
+&lt;/section&gt;
 &lt;section&gt;
 &lt;h2&gt;Start with the three businesses&lt;/h2&gt;
 &lt;p&gt;If you’re pulling revenue out of UnitedHealth Group’s 2025 annual report, the tempting shortcut is to take the three rows with Optum in their names and add them up. Try it below. All figures in the tables are in millions of US dollars.&lt;/p&gt;
@@ -141,6 +165,7 @@
 &lt;p&gt;Suppose you want to know what customers outside the group spent with Optum. Even the reconciled $270.62 billion is too broad. The segment note breaks it into $100.917 billion from unaffiliated customers, $167.956 billion from affiliated customers and $1.747 billion in investment and other income.&lt;/p&gt;
 &lt;p&gt;I’d start with the $100.917 billion, then check which services and regions belong in the market. Getting the arithmetic right still leaves a judgment about what to count.&lt;/p&gt;
 &lt;/section&gt;
+
 &lt;section&gt;
 &lt;h2&gt;Reproduce the check&lt;/h2&gt;
 &lt;p&gt;I added &lt;code&gt;edgar_breakdown&lt;/code&gt; to EdgarTools. It keeps the parent and role of each row, so you can distinguish a business from its subtotal and see which adjustment belongs where.&lt;/p&gt;

@@ -61,20 +61,22 @@ document.documentElement.classList.add("js");
 <link data-island="" href="/field-notes.css?v=lab1" rel="stylesheet"/>
 <link data-island="" href="/world.css?v=lab1" rel="stylesheet"/>
 <script src="../../reading.js?v=lab1"></script>
-<script defer="" src="../../site.js?v=lab1"></script>
-<script defer="" src="../../chat.js?v=lab1"></script>
+<script defer="" src="../../site.js?v=results1"></script>
+<script defer="" src="../../chat.js?v=results1"></script>
 <script defer="" src="../../coast.js"></script>
 <script defer="" src="../../field-notes.js?v=lab1"></script>
 <script defer="" src="../../world.js?v=lab1"></script>
 <link href="/discovery.css?v=lab1" rel="stylesheet"/>
-<script defer="" src="../../discovery.js?v=lab1"></script>
+<script defer="" src="../../discovery.js?v=results1"></script>
+<link href="/results.css?v=1" rel="stylesheet"/>
+<script defer="" src="/results.js?v=1"></script>
 <!-- languages -->
 <link rel="alternate" hreflang="en" href="https://haiiibin.github.io/writing/optum-revenue/">
 <link rel="alternate" hreflang="zh-Hans" href="https://haiiibin.github.io/zh/writing/optum-revenue/">
 <link rel="alternate" hreflang="x-default" href="https://haiiibin.github.io/writing/optum-revenue/">
 <link rel="alternate" type="application/rss+xml" title="Allen Yu · 中文" href="https://haiiibin.github.io/zh/feed.xml">
 <link rel="stylesheet" href="/language.css?v=1">
-<script defer src="/language.js?v=1"></script>
+<script defer src="/language.js?v=2"></script>
 <!-- /languages -->
 </head>
 <body class="article-world">
@@ -104,9 +106,44 @@ document.documentElement.classList.add("js");
 <p class="eyebrow">文章 · 财务分析 · Allen Yu</p>
 <h1>Optum 的收入为什么相差 54.8 亿美元？</h1>
 <p>三项业务合计 2,761 亿美元，母公司披露的 Optum 收入却是 2,706.2 亿美元。两个数字都对。</p>
+<nav aria-label="案例目录" class="contents"><a href="#growth">拆解增长</a><a href="#reconcile">核对差额</a><a href="#scope">选择收入口径</a></nav>
 <button class="quest play" data-book="0" type="button"><canvas height="13" width="15"></canvas><span></span></button>
 </header>
-<section>
+<section class="growth-case" id="growth">
+<p class="eyebrow">增长从哪里来 · 2025 财年</p>
+<h2>收入增加了 176.63 亿美元，其中有多少来自集团外部的客户？</h2>
+<div id="growth-quiz">
+<div class="before-after">总收入 2,529.57 亿 → 2,706.20 亿美元</div>
+<div aria-label="外部客户对收入增长的贡献" class="picks" role="group">
+<button aria-pressed="false" type="button">9.3%</button>
+<button aria-pressed="false" type="button">37.3%</button>
+<button aria-pressed="false" type="button">96.6%</button>
+</div>
+<div class="tip-line"><canvas aria-hidden="true" class="play" height="36" width="40"></canvas><span id="growth-tip" role="status">先想想，计算收入占比和增长贡献时，各自的分母是什么？</span></div>
+</div>
+<div id="growth-reveal">
+<figure class="growth-bars">
+<figcaption>各项收入对净增长的贡献</figcaption>
+<div><span>外部客户</span><i style="--amount:9.3%"></i><b>+9.3%</b></div>
+<div><span>关联客户</span><i style="--amount:96.6%"></i><b>+96.6%</b></div>
+<div class="negative"><span>投资及其他</span><i style="--amount:5.9%"></i><b>−5.9%</b></div>
+</figure>
+<table class="bridge">
+<caption>Optum · 单位为百万美元</caption>
+<thead><tr><th scope="col">收入</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">变化</th></tr></thead>
+<tbody>
+<tr><th scope="row">外部客户</th><td>99,281</td><td>100,917</td><td>+1,636</td></tr>
+<tr><th scope="row">关联客户</th><td>150,887</td><td>167,956</td><td>+17,069</td></tr>
+<tr><th scope="row">投资及其他</th><td>2,789</td><td>1,747</td><td>−1,042</td></tr>
+<tr><th scope="row">合计</th><td>252,957</td><td>270,620</td><td>+17,663</td></tr>
+</tbody>
+</table>
+<p>Optum 总收入增长了 7.0%，外部客户收入只增长了 1.6%，贡献了净增收入的 9.3%。大部分增量来自关联客户的采购，这笔交易在集团合并时会被抵销。</p>
+<p class="caption">估算市场规模时，我会先确认模型覆盖哪些买家，再决定用哪个增长率。这两个增速都不能直接代表整个市场。</p>
+<div class="result-row"><button class="card-action" data-result="growth" type="button">分享这次分析</button><a download="" href="/writing/optum-revenue/growth.csv">下载原始数字 · CSV</a></div>
+</div>
+</section>
+<section id="reconcile">
 <h2>先把三项业务加起来</h2>
 <p>从联合健康集团 2025 年年报里查 Optum 的收入，最顺手的做法是找到名称里带 Optum 的三行，然后相加。你可以在下面试试。表中金额均以百万美元计。</p>
 <figure class="ledger">
@@ -132,10 +169,19 @@ document.documentElement.classList.add("js");
 </figure>
 <p>第一次抵销已经计入 Optum 小计。如果在集团层面再扣一遍，总收入就会少算 54.8 亿美元。</p>
 </section>
-<section>
+<section id="market">
 <h2>估算市场规模，该用哪个数？</h2>
 <p>假设想知道集团外部客户在 Optum 花了多少钱。即使核对过，2,706.2 亿美元这个口径仍然偏宽。分部附注把它分成了三块，非关联客户收入 1,009.17 亿美元，关联客户收入 1,679.56 亿美元，投资及其他收入 17.47 亿美元。</p>
 <p>我会从 1,009.17 亿美元开始，再判断哪些服务和地区属于目标市场。算术核对完了，统计范围还得自己判断。</p>
+</section>
+<section id="scope">
+<h2>你会选用哪个收入数字？</h2>
+<div class="scope-panel">
+<label for="scope-choice">选择要回答的问题</label>
+<select id="scope-choice"><option value="external">对集团外部客户的销售额</option><option value="optum">Optum 披露收入</option><option value="group">集团合并收入</option></select>
+<div aria-live="polite"><strong id="scope-value">1,009.17 亿美元</strong><span id="scope-note"></span></div>
+</div>
+<div class="result-row"><button class="card-action" data-result="scope" type="button">分享当前结果</button></div>
 </section>
 <section>
 <h2>自己复核一遍</h2>

@@ -1,0 +1,164 @@
+<!doctype html>
+<!-- Hand-coded static pages. No build step. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Check CSV, TSV and Excel files in your browser for missing values, duplicate records, stray spaces and unusual numbers. No upload or account required.">
+<link rel="canonical" href="https://haiiibin.github.io/tools/csv-health-check/">
+<meta name="author" content="Allen Yu">
+<meta property="og:site_name" content="Allen Yu">
+<meta property="og:title" content="CSV Health Check for CSV and Excel files | Allen Yu">
+<meta property="og:description" content="Check CSV, TSV and Excel files in your browser for missing values, duplicate records, stray spaces and unusual numbers. No upload or account required.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://haiiibin.github.io/tools/csv-health-check/">
+<meta property="og:image" content="https://haiiibin.github.io/images/share-csv.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CSV Health Check by Allen Yu">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CSV Health Check for CSV and Excel files | Allen Yu">
+<meta name="twitter:description" content="Check CSV, TSV and Excel files in your browser for missing values, duplicate records, stray spaces and unusual numbers. No upload or account required.">
+<meta name="twitter:image" content="https://haiiibin.github.io/images/share-csv.png">
+<meta name="twitter:image:alt" content="CSV Health Check by Allen Yu">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CSV Health Check for CSV and Excel files | Allen Yu",
+  "url": "https://haiiibin.github.io/tools/csv-health-check/",
+  "description": "Check CSV, TSV and Excel files in your browser for missing values, duplicate records, stray spaces and unusual numbers. No upload or account required.",
+  "inLanguage": "en",
+  "image": "https://haiiibin.github.io/images/share-csv.png",
+  "author": {
+    "@type": "Person",
+    "name": "Allen Yu",
+    "alternateName": "Haibin Yu",
+    "@id": "https://haiiibin.github.io/#allen",
+    "url": "https://haiiibin.github.io/"
+  },
+  "dateModified": "2026-12-26",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='17' height='6' rx='2' fill='%232a78d6'/%3E%3Crect x='9' y='16' width='20' height='6' rx='2' fill='%231baf7a'/%3E%3Crect x='5' y='25' width='12' height='5' rx='2' fill='%23eda100'/%3E%3C/svg%3E">
+<title>CSV Health Check for CSV and Excel files | Allen Yu</title>
+<script>
+document.documentElement.classList.add("js");
+/* Paint the saved (or OS-preferred) theme before first render to avoid a flash */
+(function(){
+  try {
+    var t = localStorage.getItem("theme");
+    if(t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch(e){ document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
+<link rel="stylesheet" href="../../site.css?v=lab1">
+<link rel="stylesheet" href="../../chat.css">
+<link rel="stylesheet" data-island href="../../field-notes.css?v=lab1">
+<link rel="stylesheet" data-island href="../../world.css?v=lab1">
+<script src="../../reading.js?v=lab1"></script>
+<script defer src="../../site.js?v=results1"></script>
+<script defer src="../../chat.js?v=results1"></script>
+<script defer src="../../coast.js"></script>
+<script defer src="../../field-notes.js?v=lab1"></script>
+<script defer src="../../world.js?v=lab1"></script>
+<link rel="stylesheet" href="../../discovery.css?v=lab1">
+<script defer src="../../discovery.js?v=results1"></script>
+<link rel="stylesheet" href="/results.css?v=1">
+<script defer src="/tools/csv-health-check/workbook.js?v=1"></script>
+<script defer src="/tools/csv-health-check/check.js?v=1"></script>
+<script defer src="/results.js?v=1"></script>
+<!-- languages -->
+<link rel="alternate" hreflang="en" href="https://haiiibin.github.io/tools/csv-health-check/">
+<link rel="alternate" hreflang="zh-Hans" href="https://haiiibin.github.io/zh/tools/csv-health-check/">
+<link rel="alternate" hreflang="x-default" href="https://haiiibin.github.io/tools/csv-health-check/">
+<link rel="alternate" type="application/rss+xml" title="Allen Yu · English" href="https://haiiibin.github.io/feed.xml">
+<link rel="stylesheet" href="/language.css?v=1">
+<script defer src="/language.js?v=2"></script>
+<!-- /languages -->
+</head>
+<body class="article-world">
+<nav class="topbar" aria-label="Main">
+  <div class="tb-in">
+    <a class="brand" href="../../index.html#top"><span class="mark" aria-hidden="true"><canvas width="40" height="36"></canvas></span>Allen Yu</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <div class="navlinks" id="navlinks">
+      <a href="../../index.html#career">Experience</a>
+      <a href="../../index.html#writing">Writing</a>
+      <a href="../../index.html#how-i-work">How I work</a>
+      <a href="../../index.html#open-source">Projects</a>
+      <a href="../../index.html#skills">Skills</a>
+    </div>
+    <button class="guide-key play" type="button" data-book="list" aria-label="Open friends and evolution guide"><i data-icon="book"></i> <span>Field guide</span> <b>0/6</b></button>
+    <a class="locale" hreflang="zh-Hans" lang="zh-Hans" href="/zh/tools/csv-health-check/" aria-label="阅读中文版">中文</a>
+    <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch to dark theme">☾</button>
+  </div>
+</nav>
+<main class="wrap reading">
+  <header class="file-header">
+    <div class="journal-cover mill">
+      <div><a href="../../index.html#top">Harbour Island</a><b>The Watermill</b></div>
+      <button type="button" class="wild play" data-resident="1"><canvas width="28" height="28"></canvas></button>
+    </div>
+    <p class="eyebrow">Data tools · Allen Yu</p>
+    <h1>CSV Health Check</h1>
+    <p>Spot missing values, repeated rows and unusual numbers before building a report.</p>
+  </header>
+  <section class="file-studio" aria-label="File checker">
+    <div class="dropzone" id="dropzone">
+      <svg width="45" height="45" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" aria-hidden="true"><rect x="4" y="5" width="32" height="32" rx="5"/><path d="M4 14h32M14 14v23M4 22h13M4 30h12"/><circle cx="31" cy="30" r="10" fill="var(--surface)"/><path d="m26 30 3 3 6-6"/></svg>
+      <h2>Drop a spreadsheet here</h2>
+      <span class="limits">CSV, TSV or XLSX · Up to 10 MB</span>
+      <div class="actions">
+        <input id="pick-file" type="file" accept=".csv,.tsv,.xlsx,.txt" hidden>
+        <button type="button" class="confirm" id="browse">Choose a file</button>
+        <button type="button" id="try-sample">Try sample data</button>
+      </div>
+      <small class="private-note">Your file stays in this tab. Nothing is uploaded.</small>
+    </div>
+    <div class="file-tools">
+      <details id="settings">
+        <summary>Import settings</summary>
+        <div class="settings">
+          <label id="delim-field">Separator<select id="delimiter"><option value="auto">Detect automatically</option><option value=",">Comma</option><option value="tab">Tab</option><option value=";">Semicolon</option><option value="|">Pipe</option></select></label>
+          <label id="encoding-field">Encoding<select id="encoding"><option value="auto">UTF-8 / UTF-16 BOM</option><option value="gb18030">GB18030 / GBK</option><option value="windows-1252">Windows-1252</option><option value="utf-16le">UTF-16 LE</option></select></label>
+          <label class="tick"><input type="checkbox" id="headers" checked>First row contains column names</label>
+        </div>
+      </details>
+      <button id="clear-file" type="button" hidden>Clear file</button>
+    </div>
+    <label class="sheet-choice" id="sheet-choice" hidden>Worksheet<select id="sheet"></select></label>
+    <div id="check-status" role="status" aria-live="polite"></div>
+    <div id="report" hidden>
+      <div class="report-title"><h2 id="report-heading">File overview</h2><span id="dimensions"></span></div>
+      <div id="counters"></div>
+      <div id="findings"></div>
+      <details class="fields" open>
+        <summary>Column details</summary>
+        <div id="column-report"></div>
+      </details>
+      <div class="report-controls">
+        <button type="button" id="export-json">Save local report</button>
+        <button type="button" data-result="csv">Create a summary card</button>
+      </div>
+      <small id="export-note">The local JSON report includes column names and record numbers. The card contains totals only.</small>
+    </div>
+    <noscript>Enable JavaScript for local analysis.</noscript>
+  </section>
+  <details class="method">
+    <summary>What gets checked?</summary>
+    <p>Empty or whitespace-only cells count as missing. Duplicate counts exclude the first occurrence and compare entire rows before trimming. Blank lines are ignored. Short records are flagged and absent cells count as missing.</p>
+    <p>Numeric checks use plain decimal numbers. Columns with at least four populated cells and 80% numeric values are checked for mixed types. With eight or more numbers, values beyond 1.5 times the interquartile range from either quartile are flagged for review. Neither rule changes your data.</p>
+    <p>Up to 100,000 data rows, 250 columns and one million cells. Excel checks use stored values without formatting, omit empty rows and never run formulas. Uncached formulas may appear blank. For larger files or older Excel formats, export a smaller CSV first.</p>
+  </details>
+  <p class="caption"><a href="../../writing/sales-cleanup/index.html">What a duplicate does to total sales →</a> · <a href="https://github.com/haiiibin/data-profiler-mcp">Data Profiler MCP ↗</a></p>
+  <div class="story-nav"><button type="button" class="card-action copy-story">Copy tool link</button><a href="../../lab/index.html">Explore the lab →</a><small role="status"></small></div>
+  <aside class="return-path play"><i data-icon="compass"></i><a href="../../index.html#career">Back to the island trail</a><button type="button" data-book="list">View my friends</button></aside>
+  <footer class="site-footer"><a href="../../index.html#top">← Allen Yu</a><a href="../../index.html#open-source">Explore projects →</a><span class="feed-links"><a href="/feed.xml" type="application/rss+xml">RSS</a></span></footer>
+</main>
+</body>
+</html>

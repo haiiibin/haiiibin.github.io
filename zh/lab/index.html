@@ -58,21 +58,23 @@ document.documentElement.classList.add("js");
 <link data-island="" href="/field-notes.css?v=lab1" rel="stylesheet"/>
 <link data-island="" href="/world.css?v=lab1" rel="stylesheet"/>
 <script src="../reading.js?v=lab1"></script>
-<script defer="" src="../site.js?v=lab1"></script>
-<script defer="" src="../chat.js?v=lab1"></script>
+<script defer="" src="../site.js?v=results1"></script>
+<script defer="" src="../chat.js?v=results1"></script>
 <script defer="" src="../coast.js"></script>
 <script defer="" src="../field-notes.js?v=lab1"></script>
 <script defer="" src="../world.js?v=lab1"></script>
-<script defer="" src="../lab/lab.js"></script>
+<script defer="" src="../lab/lab.js?v=results1"></script>
 <link href="/discovery.css?v=lab1" rel="stylesheet"/>
-<script defer="" src="../discovery.js?v=lab1"></script>
+<script defer="" src="../discovery.js?v=results1"></script>
+<link href="/results.css?v=1" rel="stylesheet"/>
+<script defer="" src="/results.js?v=1"></script>
 <!-- languages -->
 <link rel="alternate" hreflang="en" href="https://haiiibin.github.io/lab/">
 <link rel="alternate" hreflang="zh-Hans" href="https://haiiibin.github.io/zh/lab/">
 <link rel="alternate" hreflang="x-default" href="https://haiiibin.github.io/lab/">
 <link rel="alternate" type="application/rss+xml" title="Allen Yu · 中文" href="https://haiiibin.github.io/zh/feed.xml">
 <link rel="stylesheet" href="/language.css?v=1">
-<script defer src="/language.js?v=1"></script>
+<script defer src="/language.js?v=2"></script>
 <!-- /languages -->
 </head>
 <body class="article-world">
@@ -102,7 +104,7 @@ document.documentElement.classList.add("js");
 <h1>动手试试</h1>
 <p>改动一个输入，看看结果怎么变。这些小演示都取自我的开源项目，直接在浏览器里运行，无需账号、文件或 API 密钥。</p>
 <nav aria-label="选择实验" class="contents lab-nav">
-<a href="#agents">AI 投票</a><a href="#cost">平均成本</a><a href="#cut">视频剪辑</a><a href="../writing/sales-cleanup/index.html">销售数据 ↗</a>
+<a href="../tools/csv-health-check/index.html">CSV 数据体检 ↗</a><a href="#agents">AI 投票</a><a href="#cost">平均成本</a><a href="#cut">视频剪辑</a><a href="../writing/sales-cleanup/index.html">销售数据 ↗</a>
 </nav>
 </header>
 <section class="experiment" id="agents">
@@ -118,6 +120,7 @@ document.documentElement.classList.add("js");
 <label>正反方论据<select id="evidence"><option value="0">双方都有论据</option><option value="-1">多方缺乏可信论据</option><option value="1">空方缺乏可信论据</option></select></label>
 <p id="vote-note">正反方负责质疑想法，这里只统计三个独立判断。</p>
 </div>
+<div class="result-row"><button class="card-action" data-result="agents" type="button">分享当前结果</button></div>
 <p class="caption">本例仅演示投票规则，使用虚构情境，不调用在线 AI，也不提供投资建议。</p>
 <a class="read" href="https://github.com/haiiibin/claude-multi-agent-investing">查看研究流程 ↗</a>
 </section>
@@ -132,6 +135,7 @@ document.documentElement.classList.add("js");
 <input id="units" max="400" min="0" step="10" type="range" value="100"/>
 <p id="formula">3,000 加元 ÷ 200 份</p>
 </div>
+<div class="result-row"><button class="card-action" data-result="cost" type="button">分享当前结果</button></div>
 <p>两个价格直接平均，结果总是 15 加元。只有两批数量相同时，加权平均成本才会等于 15 加元。</p>
 <p class="caption">这里只演示买入成本的计算，未考虑费用、卖出、汇率换算和税务调整。</p>
 <a class="read" href="https://github.com/haiiibin/acb-tax-mcp">查看成本计算工具 ↗</a>
@@ -150,6 +154,7 @@ document.documentElement.classList.add("js");
 </div>
 <div class="run"><button id="play-cut" type="button">播放短片</button><output aria-live="polite" id="cut-time">3 个镜头 · 9 秒</output></div>
 </div>
+<div class="result-row"><button class="card-action" data-result="cut" type="button">分享当前结果</button></div>
 <p class="caption">这里的分镜来自本站的静态插画。桌面项目会读取你自己的视频，用 FFmpeg 渲染成片。</p>
 <a class="read" href="https://github.com/haiiibin/vlog-pipeline">查看视频剪辑项目 ↗</a>
 </section>

@@ -30,6 +30,7 @@
 
 &lt;small&gt;原始样本 · 21 行&lt;/small&gt;
 &lt;/figure&gt;
+
 &lt;p&gt;订单 1015 的两条记录在八列数据上完全一致，都来自 West，金额都是 305 加元。删掉其中一条，总额从 3,523.74 降到 3,218.74 加元，East 的数字没变。&lt;/p&gt;
 &lt;p&gt;如果拿到真实的导出文件，我会先核实每一行代表什么。同一笔订单里可能有两条一模一样的明细。看到明细编号或收据后，我才会决定是否删除。&lt;/p&gt;
 &lt;/section&gt;
@@ -92,6 +93,7 @@
 
 &lt;small&gt;原始样本 · 21 行&lt;/small&gt;
 &lt;/figure&gt;
+
 &lt;p&gt;重复记录会改变总额。去掉空格后，66.30 加元会重新计入 East，整份文件的总额分文不变。处理真实数据时，我会先核对订单明细，同一个订单号出现多次也可能完全合理。&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://haiiibin.github.io/zh/writing/sales-cleanup/"&gt;阅读完整销售案例 →&lt;/a&gt; · &lt;a href="https://github.com/haiiibin/data-profiler-mcp/blob/main/examples/sample.csv"&gt;查看 CSV 样本 ↗&lt;/a&gt; · &lt;a href="https://github.com/haiiibin/data-profiler-mcp"&gt;Data Profiler ↗&lt;/a&gt;&lt;/p&gt;
 &lt;/section&gt;&lt;p&gt;&lt;a href="https://haiiibin.github.io/zh/how-i-work/"&gt;回到原文，动手试试 →&lt;/a&gt;&lt;/p&gt;</content:encoded>
@@ -109,7 +111,29 @@
 
 &lt;p&gt;三项业务合计 2,761 亿美元，母公司披露的 Optum 收入却是 2,706.2 亿美元。两个数字都对。&lt;/p&gt;
 
+
 &lt;/header&gt;
+&lt;section&gt;
+
+&lt;h2&gt;收入增加了 176.63 亿美元，其中有多少来自集团外部的客户？&lt;/h2&gt;
+
+&lt;div&gt;
+
+&lt;table&gt;
+&lt;caption&gt;Optum · 单位为百万美元&lt;/caption&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;收入&lt;/th&gt;&lt;th&gt;2024&lt;/th&gt;&lt;th&gt;2025&lt;/th&gt;&lt;th&gt;变化&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;th&gt;外部客户&lt;/th&gt;&lt;td&gt;99,281&lt;/td&gt;&lt;td&gt;100,917&lt;/td&gt;&lt;td&gt;+1,636&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th&gt;关联客户&lt;/th&gt;&lt;td&gt;150,887&lt;/td&gt;&lt;td&gt;167,956&lt;/td&gt;&lt;td&gt;+17,069&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th&gt;投资及其他&lt;/th&gt;&lt;td&gt;2,789&lt;/td&gt;&lt;td&gt;1,747&lt;/td&gt;&lt;td&gt;−1,042&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th&gt;合计&lt;/th&gt;&lt;td&gt;252,957&lt;/td&gt;&lt;td&gt;270,620&lt;/td&gt;&lt;td&gt;+17,663&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Optum 总收入增长了 7.0%，外部客户收入只增长了 1.6%，贡献了净增收入的 9.3%。大部分增量来自关联客户的采购，这笔交易在集团合并时会被抵销。&lt;/p&gt;
+&lt;p&gt;估算市场规模时，我会先确认模型覆盖哪些买家，再决定用哪个增长率。这两个增速都不能直接代表整个市场。&lt;/p&gt;
+
+&lt;/div&gt;
+&lt;/section&gt;
 &lt;section&gt;
 &lt;h2&gt;先把三项业务加起来&lt;/h2&gt;
 &lt;p&gt;从联合健康集团 2025 年年报里查 Optum 的收入，最顺手的做法是找到名称里带 Optum 的三行，然后相加。你可以在下面试试。表中金额均以百万美元计。&lt;/p&gt;
@@ -141,6 +165,7 @@
 &lt;p&gt;假设想知道集团外部客户在 Optum 花了多少钱。即使核对过，2,706.2 亿美元这个口径仍然偏宽。分部附注把它分成了三块，非关联客户收入 1,009.17 亿美元，关联客户收入 1,679.56 亿美元，投资及其他收入 17.47 亿美元。&lt;/p&gt;
 &lt;p&gt;我会从 1,009.17 亿美元开始，再判断哪些服务和地区属于目标市场。算术核对完了，统计范围还得自己判断。&lt;/p&gt;
 &lt;/section&gt;
+
 &lt;section&gt;
 &lt;h2&gt;自己复核一遍&lt;/h2&gt;
 &lt;p&gt;我开发的 &lt;code&gt;edgar_breakdown&lt;/code&gt; 已合入 EdgarTools。它保留每行的上级项目和用途，便于区分业务收入与小计，并判断每笔调整应该计入哪一层。&lt;/p&gt;

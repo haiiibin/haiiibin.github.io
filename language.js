@@ -8,10 +8,11 @@
       target.searchParams.set("view", "professional");
     }
     target.hash = location.hash;
+    if(window.portfolioResultURL)window.portfolioResultURL(target);
     link.href = target;
   }
   sync();
-  ["hashchange","popstate","pageshow"].forEach(name => window.addEventListener(name, sync));
+  ["hashchange","popstate","pageshow","portfolio:file"].forEach(name => window.addEventListener(name, sync));
   link.addEventListener("click", sync);
   if (document.documentElement.lang !== "en" || !navigator.language.startsWith("zh")) return;
   const welcome = document.querySelector(".welcome .hero-actions");

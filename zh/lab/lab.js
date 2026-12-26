@@ -76,5 +76,6 @@
     show(0);
   };
   reset();
+  window.addEventListener("portfolio:restore",()=>{tally();calculate();reset()});
   window.addEventListener("pagehide",reset);
 })();
