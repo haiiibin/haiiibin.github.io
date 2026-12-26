@@ -87,7 +87,7 @@
           <button type="button" class="erase">清除进度</button>
         </div>
         <div class="confirm-erase" hidden>
-          <span>清除这台设备上保存的印章、贝壳、伙伴、进化和同行记录吗？</span>
+          <span>清除这台设备上的印章、贝壳、精灵、进化记录、职业徽章和同行伙伴吗？</span>
           <button type="button" class="erase-yes">全部清除</button>
           <button type="button" class="erase-no">保留进度</button>
         </div>
@@ -549,7 +549,7 @@
   $(".erase").onclick=()=>{$(".confirm-erase").hidden=false;$(".erase-no").focus()};
   $(".erase-no").onclick=()=>{$(".confirm-erase").hidden=true;$(".erase").focus()};
   $(".erase-yes").onclick=()=>{
-    progress=empty();cases.reset();
+    progress=empty();cases.reset();window.dispatchEvent(new Event("portfolio:clear-roles"));
     try {localStorage.removeItem(key)} catch {}
     paintOutside();switchTo("list");$(".dex").focus();
   };

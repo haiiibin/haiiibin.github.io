@@ -1,0 +1,90 @@
+body:has(#careers[open]){overflow:hidden}
+.atlas-start,.role-guide,.role-profile,.role-note,#careers button{color:inherit;font:inherit;cursor:pointer;background:none;border:0}
+.atlas-start{background:var(--mint);display:flex;align-items:center;width:100%;border:1px solid var(--axis);border-radius:12px;gap:12px;color:var(--ink);font:700 16px/1.25 system-ui;margin:0 0 14px;padding:7px 15px}
+.atlas-start:hover{border-color:var(--exp-strong)}
+.atlas-start canvas{width:44px;height:44px}
+.atlas-start small{font:500 14px system-ui;color:var(--ink2)}
+.atlas-start b{margin-left:auto;font:700 14px var(--game-font);color:var(--exp-strong)}
+.role-guide,.role-profile{color:var(--exp-strong);font:700 13px/1.5 system-ui;padding:4px 0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.role-profile{display:block;text-transform:none;letter-spacing:normal}
+.role-note{position:fixed;z-index:44;top:78px;right:max(16px,calc(50% - 500px));padding:12px 18px;border:2px solid var(--edge);border-radius:12px;background:var(--sand);color:#123e40;font:700 14px system-ui;box-shadow:0 3px 0 var(--edge);max-width:calc(100vw - 32px)}
+#careers{position:fixed;inset:0;width:min(948px,95vw);max-width:none;max-height:92dvh;margin:auto;padding:0;color:var(--ink);background:var(--paper);border:3px solid var(--edge);border-radius:20px;font:500 15px/1.45 system-ui;box-shadow:0 6px 0 var(--edge),0 22px 60px #071d3170;overscroll-behavior:contain}
+#careers::backdrop{background:#031d32aa;backdrop-filter:blur(3px)}
+#careers :focus-visible{outline:3px solid var(--exp-strong);outline-offset:3px}
+#careers [hidden]{display:none!important}
+.atlas-head,.atlas-foot,.role-meta,.role-stamps,.role-friend{display:flex;align-items:center;gap:10px}
+.atlas-head,.atlas-foot{padding:15px 21px;background:var(--paper)}
+.atlas-head{border-bottom:2px solid var(--edge);position:sticky;top:0;z-index:3}
+.atlas-head>div{margin-right:auto}
+.atlas-head small,.role-meta{font:700 12px/1.45 var(--game-font);color:var(--exp-strong);letter-spacing:.04em}
+#careers h2,#careers h3{font:750 26px/1.2 system-ui;margin:0;letter-spacing:-.035em;color:var(--ink);text-transform:none}
+#careers .atlas-head button{display:grid;place-items:center;width:40px;height:40px;line-height:1;border-radius:10px;font:650 24px system-ui;border:1px solid var(--axis)}
+#careers button:hover,.role-list a:hover{filter:brightness(1.06)}
+#careers .atlas-head button:hover{background:var(--mint)}
+.atlas-layout{display:grid;grid-template-columns:1.5fr 1fr}
+.atlas-scene{position:relative;background:linear-gradient(#002f4710,#0c456528),var(--bay) center/cover;min-height:380px;isolation:isolate;border-right:2px solid var(--edge)}
+.atlas-scene svg{position:absolute;inset:0;width:100%;height:100%;fill:none;pointer-events:none}
+.atlas-scene path{stroke:#183d46aa;stroke-width:6px;stroke-linecap:round}
+.atlas-scene use{stroke:#fff4bd;stroke-width:3px;stroke-dasharray:4px 8px}
+.atlas-scene svg #career-route{stroke:inherit;stroke-width:inherit}
+.atlas-scene svg{stroke:#183d46aa;stroke-width:6px}
+#careers .atlas-pin{display:grid;justify-items:center;padding:0;position:absolute;transform:translate(-50%,-50%);gap:2px;color:#153a43;font:750 13px/1.3 system-ui;max-width:32%;min-width:56px}
+.atlas-pin canvas,.role-stamp canvas{display:block;width:68px;height:68px;background:#fffced;border:3px solid #163e43;border-radius:50%;box-shadow:0 3px 0 #163e43}
+.atlas-pin span{position:relative;background:#fffced;border:2px solid #163e43;padding:4px 7px;border-radius:9px;box-shadow:0 2px 0 #163e43;text-wrap:balance}
+.atlas-pin b:not(:empty){position:absolute;top:-5px;left:calc(50% + 12px);background:#d2f0dc;border:2px solid #163e43;border-radius:24px;min-width:26px;line-height:22px}
+#careers .atlas-pin[aria-pressed=true]{z-index:1}
+.atlas-pin[aria-pressed=true] span,.atlas-pin[aria-pressed=true] canvas,.atlas-pin.earned b:not(:empty),.atlas-pin:hover span{background:#ffda72}
+.atlas-pin[aria-pressed=true] canvas{box-shadow:0 0 0 4px #fffbe1,0 4px 0 4px #163e43}
+#careers .atlas-pin:focus-visible{outline-color:#fff;border-radius:12px}
+.atlas-role{align-self:center;padding:24px}
+.role-meta,.atlas-foot{justify-content:space-between}
+#careers h3{margin:11px 0;font-size:clamp(22px,2.2vw,29px)}
+#careers .role-friend{color:var(--exp-strong);font-weight:700;padding:0}
+.role-friend canvas{width:45px;height:45px}
+#careers .role-prompt{font:500 15px/1.45 system-ui;margin:12px 0 16px;color:var(--ink2)}
+.role-list{display:grid;gap:10px}
+#careers .role-list :is(a,button){display:flex;align-items:center;gap:10px;justify-content:flex-start;width:100%;background:var(--mint);color:var(--ink);border-radius:10px;text-decoration:none;padding:12px;text-align:left;font:650 14px/1.45 system-ui}
+#careers .role-list :is(a,button):hover{outline:1px solid var(--exp-strong)}
+#careers .role-list :disabled{opacity:.65;cursor:default}
+.role-list b{color:var(--exp-strong);font-size:17px}
+.role-list i{font-style:normal;margin-left:auto}
+#careers .badge-save,#careers .atlas-quiz button{margin:14px 6px 0 0;font-weight:700;background:var(--sand);padding:10px 12px;border:2px solid var(--edge);border-radius:9px;color:#123e40}
+.atlas-quiz p{margin:16px 0 0}
+.atlas-quiz small{display:block}
+.atlas-foot{border-top:2px solid var(--edge);font-size:13px;color:var(--ink2);flex-wrap:wrap}
+#careers .role-stamp{padding:0}
+.role-stamp canvas{width:40px;height:40px;border-width:1px;box-shadow:none;filter:grayscale(1);opacity:.52}
+.role-stamp[aria-pressed=true] canvas{outline:2px solid var(--exp-strong);outline-offset:2px}
+.role-stamp.earned canvas{background:#ffda72;filter:none;opacity:1}
+.return-path .role-back{margin-left:0}
+@media(max-width:740px){
+  #careers{width:min(510px,96vw);border-width:2px;max-height:94dvh;border-radius:15px}
+  .atlas-head,.atlas-foot{padding:10px 14px}
+  .atlas-head small{display:none}
+  #careers h2{font-size:21px}
+  .atlas-layout{display:block}
+  .atlas-scene{min-height:0;height:clamp(246px,36dvh,310px);border:0;border-bottom:2px solid var(--edge)}
+  .atlas-pin canvas{width:49px;height:49px;border-width:2px}
+  #careers .atlas-pin{font-size:11px}
+  .atlas-pin span{padding:2px 4px;border-width:1.5px}
+  .atlas-pin b:not(:empty){font-size:11px;min-width:22px;line-height:18px}
+  .atlas-role{padding:13px 16px}
+  #careers h3{margin:7px 0 0;font-size:21px}
+  #careers .role-friend{float:right;margin-top:-28px;font-size:13px;gap:3px}
+  .role-friend canvas{width:30px;height:30px}
+  #careers .role-prompt{clear:both;margin:9px 0;font-size:14px}
+  #careers .role-list :is(a,button){padding:9px 11px;font-size:13px}
+  .role-list,.role-stamps{gap:7px}
+  .role-stamp canvas{width:34px;height:34px}
+  .atlas-foot{gap:8px;justify-content:center;font-size:12px}
+  .atlas-start{gap:8px;padding:6px 9px;font-size:14px}
+  .atlas-start small{font-size:12px}
+  .atlas-start canvas{width:35px;height:35px}
+}
+@media(max-width:470px){.atlas-start small{display:none}}
+@media(max-width:410px){#careers .role-friend{float:none;margin:5px 0 0}}
+@media print{.atlas-start,.role-note,#careers{display:none!important}}
+@media(max-width:740px){
+  .role-note{top:auto;bottom:calc(18px + env(safe-area-inset-bottom));right:12px;padding:9px 12px;font-size:13px}
+  .home-world .role-note{bottom:calc(82px + env(safe-area-inset-bottom))}
+}

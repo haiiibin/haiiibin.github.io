@@ -158,7 +158,10 @@
       btn.setAttribute("aria-label",btn.title);
       if(i===12)btn.className="center-cell";
       btn.style.setProperty("--heat",(hi===lo?26:8+40*(cell.amount-lo)/(hi-lo))+"%");
-      btn.onclick=()=>selectCell(i);
+      btn.onclick=()=>{
+        selectCell(i);
+        if(i!==12)window.dispatchEvent(new CustomEvent("portfolio:job",{detail:"matrix"}));
+      };
       td.append(btn);
     });
     $("matrix").replaceChildren(table);
@@ -237,6 +240,9 @@
       step(id);
     }
     focus=12;run();
+    if(valid&&!grid&&currentKeys().includes(id)&&event.target.valueAsNumber!==Number(event.target.defaultValue)){
+      window.dispatchEvent(new CustomEvent("portfolio:job",{detail:"size"}));
+    }
   });
   $("model-export").onclick=exportData;
   $("start-over").onclick=()=>{

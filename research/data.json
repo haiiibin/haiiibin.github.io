@@ -1,0 +1,679 @@
+{
+  "asOf": "2026-12-26",
+  "firms": {
+    "AAPL": [
+      {
+        "year": 2018,
+        "start": "2017-10-01",
+        "end": "2018-09-29",
+        "filed": "2018-11-05",
+        "tag": "Revenues",
+        "sales": 265595000000,
+        "income": 70898000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019318000145/0000320193-18-000145-index.html"
+      },
+      {
+        "year": 2019,
+        "start": "2018-09-30",
+        "end": "2019-09-28",
+        "filed": "2019-10-31",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 260174000000,
+        "income": 63930000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019319000119/0000320193-19-000119-index.html"
+      },
+      {
+        "year": 2020,
+        "start": "2019-09-29",
+        "end": "2020-09-26",
+        "filed": "2020-10-30",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 274515000000,
+        "income": 66288000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019320000096/0000320193-20-000096-index.html"
+      },
+      {
+        "year": 2021,
+        "start": "2020-09-27",
+        "end": "2021-09-25",
+        "filed": "2021-10-29",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 365817000000,
+        "income": 108949000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019321000105/0000320193-21-000105-index.html"
+      },
+      {
+        "year": 2022,
+        "start": "2021-09-26",
+        "end": "2022-09-24",
+        "filed": "2022-10-28",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 394328000000,
+        "income": 119437000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019322000108/0000320193-22-000108-index.html"
+      },
+      {
+        "year": 2023,
+        "start": "2022-09-25",
+        "end": "2023-09-30",
+        "filed": "2023-11-03",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 383285000000,
+        "income": 114301000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/0000320193-23-000106-index.html"
+      },
+      {
+        "year": 2024,
+        "start": "2023-10-01",
+        "end": "2024-09-28",
+        "filed": "2024-11-01",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 391035000000,
+        "income": 123216000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/0000320193-24-000123-index.html"
+      },
+      {
+        "year": 2025,
+        "start": "2024-09-29",
+        "end": "2025-09-27",
+        "filed": "2025-10-31",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 416161000000,
+        "income": 133050000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/0000320193-25-000079-index.html"
+      },
+      {
+        "year": 2026,
+        "start": "2025-09-28",
+        "end": "2026-09-26",
+        "filed": "2026-11-03",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 478834000000,
+        "income": 158063000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+      }
+    ],
+    "AMZN": [
+      {
+        "year": 2018,
+        "start": "2018-01-01",
+        "end": "2018-12-31",
+        "filed": "2019-02-01",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 232887000000,
+        "income": 12421000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872419000004/0001018724-19-000004-index.html"
+      },
+      {
+        "year": 2019,
+        "start": "2019-01-01",
+        "end": "2019-12-31",
+        "filed": "2020-01-31",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 280522000000,
+        "income": 14541000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872420000004/0001018724-20-000004-index.html"
+      },
+      {
+        "year": 2020,
+        "start": "2020-01-01",
+        "end": "2020-12-31",
+        "filed": "2021-02-03",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 386064000000,
+        "income": 22899000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872421000004/0001018724-21-000004-index.html"
+      },
+      {
+        "year": 2021,
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "filed": "2022-02-04",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 469822000000,
+        "income": 24879000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872422000005/0001018724-22-000005-index.html"
+      },
+      {
+        "year": 2022,
+        "start": "2022-01-01",
+        "end": "2022-12-31",
+        "filed": "2023-02-03",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 513983000000,
+        "income": 12248000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872423000004/0001018724-23-000004-index.html"
+      },
+      {
+        "year": 2023,
+        "start": "2023-01-01",
+        "end": "2023-12-31",
+        "filed": "2024-02-02",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 574785000000,
+        "income": 36852000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/0001018724-24-000008-index.html"
+      },
+      {
+        "year": 2024,
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "filed": "2025-02-07",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 637959000000,
+        "income": 68593000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/0001018724-25-000004-index.html"
+      },
+      {
+        "year": 2025,
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "filed": "2026-02-06",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 716924000000,
+        "income": 79975000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/0001018724-26-000004-index.html"
+      }
+    ],
+    "GOOGL": [
+      {
+        "year": 2018,
+        "start": "2018-01-01",
+        "end": "2018-12-31",
+        "filed": "2019-02-05",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 136819000000,
+        "income": 26321000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204419000004/0001652044-19-000004-index.html"
+      },
+      {
+        "year": 2019,
+        "start": "2019-01-01",
+        "end": "2019-12-31",
+        "filed": "2020-02-04",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 161857000000,
+        "income": 34231000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204420000008/0001652044-20-000008-index.html"
+      },
+      {
+        "year": 2020,
+        "start": "2020-01-01",
+        "end": "2020-12-31",
+        "filed": "2021-02-03",
+        "tag": "Revenues",
+        "sales": 182527000000,
+        "income": 41224000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204421000010/0001652044-21-000010-index.html"
+      },
+      {
+        "year": 2021,
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "filed": "2022-02-02",
+        "tag": "Revenues",
+        "sales": 257637000000,
+        "income": 78714000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204422000019/0001652044-22-000019-index.html"
+      },
+      {
+        "year": 2022,
+        "start": "2022-01-01",
+        "end": "2022-12-31",
+        "filed": "2023-02-03",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 282836000000,
+        "income": 74842000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204423000016/0001652044-23-000016-index.html"
+      },
+      {
+        "year": 2023,
+        "start": "2023-01-01",
+        "end": "2023-12-31",
+        "filed": "2024-01-31",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 307394000000,
+        "income": 84293000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/0001652044-24-000022-index.html"
+      },
+      {
+        "year": 2024,
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "filed": "2025-02-05",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 350018000000,
+        "income": 112390000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/0001652044-25-000014-index.html"
+      },
+      {
+        "year": 2025,
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "filed": "2026-02-05",
+        "tag": "Revenues",
+        "sales": 402836000000,
+        "income": 129039000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.html"
+      }
+    ],
+    "META": [
+      {
+        "year": 2018,
+        "start": "2018-01-01",
+        "end": "2018-12-31",
+        "filed": "2019-01-31",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 55838000000,
+        "income": 24913000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680119000009/0001326801-19-000009-index.html"
+      },
+      {
+        "year": 2019,
+        "start": "2019-01-01",
+        "end": "2019-12-31",
+        "filed": "2020-01-30",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 70697000000,
+        "income": 23986000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680120000013/0001326801-20-000013-index.html"
+      },
+      {
+        "year": 2020,
+        "start": "2020-01-01",
+        "end": "2020-12-31",
+        "filed": "2021-01-28",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 85965000000,
+        "income": 32671000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680121000014/0001326801-21-000014-index.html"
+      },
+      {
+        "year": 2021,
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "filed": "2022-02-03",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 117929000000,
+        "income": 46753000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680122000018/0001326801-22-000018-index.html"
+      },
+      {
+        "year": 2022,
+        "start": "2022-01-01",
+        "end": "2022-12-31",
+        "filed": "2023-02-02",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 116609000000,
+        "income": 28944000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000013/0001326801-23-000013-index.html"
+      },
+      {
+        "year": 2023,
+        "start": "2023-01-01",
+        "end": "2023-12-31",
+        "filed": "2024-02-02",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 134902000000,
+        "income": 46751000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000012/0001326801-24-000012-index.html"
+      },
+      {
+        "year": 2024,
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "filed": "2025-01-30",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 164501000000,
+        "income": 69380000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/0001326801-25-000017-index.html"
+      },
+      {
+        "year": 2025,
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "filed": "2026-01-29",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 200966000000,
+        "income": 83276000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/0001628280-26-003942-index.html"
+      }
+    ],
+    "MSFT": [
+      {
+        "year": 2018,
+        "start": "2017-07-01",
+        "end": "2018-06-30",
+        "filed": "2018-08-03",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 110360000000,
+        "income": 35058000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459018019062/0001564590-18-019062-index.html"
+      },
+      {
+        "year": 2019,
+        "start": "2018-07-01",
+        "end": "2019-06-30",
+        "filed": "2019-08-01",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 125843000000,
+        "income": 42959000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459019027952/0001564590-19-027952-index.html"
+      },
+      {
+        "year": 2020,
+        "start": "2019-07-01",
+        "end": "2020-06-30",
+        "filed": "2020-07-30",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 143015000000,
+        "income": 52959000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459020034944/0001564590-20-034944-index.html"
+      },
+      {
+        "year": 2021,
+        "start": "2020-07-01",
+        "end": "2021-06-30",
+        "filed": "2021-07-29",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 168088000000,
+        "income": 69916000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021039151/0001564590-21-039151-index.html"
+      },
+      {
+        "year": 2022,
+        "start": "2021-07-01",
+        "end": "2022-06-30",
+        "filed": "2022-07-28",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 198270000000,
+        "income": 83383000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459022026876/0001564590-22-026876-index.html"
+      },
+      {
+        "year": 2023,
+        "start": "2022-07-01",
+        "end": "2023-06-30",
+        "filed": "2023-07-27",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 211915000000,
+        "income": 88523000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/0000950170-23-035122-index.html"
+      },
+      {
+        "year": 2024,
+        "start": "2023-07-01",
+        "end": "2024-06-30",
+        "filed": "2024-07-30",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 245122000000,
+        "income": 109433000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.html"
+      },
+      {
+        "year": 2025,
+        "start": "2024-07-01",
+        "end": "2025-06-30",
+        "filed": "2025-07-30",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 281724000000,
+        "income": 128528000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.html"
+      },
+      {
+        "year": 2026,
+        "start": "2025-07-01",
+        "end": "2026-06-30",
+        "filed": "2026-07-29",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 331839000000,
+        "income": 155237000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+      }
+    ],
+    "NVDA": [
+      {
+        "year": 2018,
+        "start": "2017-01-30",
+        "end": "2018-01-28",
+        "filed": "2018-02-28",
+        "tag": "Revenues",
+        "sales": 9714000000,
+        "income": 3210000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581018000010/0001045810-18-000010-index.html"
+      },
+      {
+        "year": 2019,
+        "start": "2018-01-29",
+        "end": "2019-01-27",
+        "filed": "2019-02-21",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 11716000000,
+        "income": 3804000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581019000023/0001045810-19-000023-index.html"
+      },
+      {
+        "year": 2020,
+        "start": "2019-01-28",
+        "end": "2020-01-26",
+        "filed": "2020-02-20",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 10918000000,
+        "income": 2846000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581020000010/0001045810-20-000010-index.html"
+      },
+      {
+        "year": 2021,
+        "start": "2020-01-27",
+        "end": "2021-01-31",
+        "filed": "2021-02-26",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 16675000000,
+        "income": 4532000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581021000010/0001045810-21-000010-index.html"
+      },
+      {
+        "year": 2022,
+        "start": "2021-02-01",
+        "end": "2022-01-30",
+        "filed": "2022-03-18",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "sales": 26914000000,
+        "income": 10041000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581022000036/0001045810-22-000036-index.html"
+      },
+      {
+        "year": 2023,
+        "start": "2022-01-31",
+        "end": "2023-01-29",
+        "filed": "2023-02-24",
+        "tag": "Revenues",
+        "sales": 26974000000,
+        "income": 4224000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/0001045810-23-000017-index.html"
+      },
+      {
+        "year": 2024,
+        "start": "2023-01-30",
+        "end": "2024-01-28",
+        "filed": "2024-02-21",
+        "tag": "Revenues",
+        "sales": 60922000000,
+        "income": 32972000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/0001045810-24-000029-index.html"
+      },
+      {
+        "year": 2025,
+        "start": "2024-01-29",
+        "end": "2025-01-26",
+        "filed": "2025-02-26",
+        "tag": "Revenues",
+        "sales": 130497000000,
+        "income": 81453000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/0001045810-25-000023-index.html"
+      },
+      {
+        "year": 2026,
+        "start": "2025-01-27",
+        "end": "2026-01-25",
+        "filed": "2026-02-25",
+        "tag": "Revenues",
+        "sales": 215938000000,
+        "income": 130387000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html"
+      }
+    ]
+  },
+  "industries": {
+    "NV.IND.MANF.ZS": {
+      "updated": "2026-12-16",
+      "series": {
+        "USA": {
+          "2024": 9.88312756909487,
+          "2023": 10.1573747307635,
+          "2022": 10.2513512577849,
+          "2021": 10.1882583171079,
+          "2020": 10.1034461254568,
+          "2019": 10.5307887443917,
+          "2018": 10.9336927873026
+        },
+        "CHN": {
+          "2025": 24.7344421687689,
+          "2024": 24.8415841892631,
+          "2023": 25.0144267929833,
+          "2022": 25.9806695043084,
+          "2021": 26.6219325587929,
+          "2020": 25.5809804287911,
+          "2019": 26.2594662949595,
+          "2018": 27.3434188033227
+        },
+        "CAN": {
+          "2022": 9.32446695410476,
+          "2021": 9.52909382513616,
+          "2020": 9.30201767236546,
+          "2019": 9.60892439729457,
+          "2018": 10.1847138715215
+        },
+        "JPN": {
+          "2024": 18.817440470747,
+          "2023": 19.4882904000273,
+          "2022": 18.8237454364041,
+          "2021": 19.6763666364,
+          "2020": 19.7836247262101,
+          "2019": 20.0537040210689,
+          "2018": 20.3304380979824
+        },
+        "GBR": {
+          "2025": 7.66565262888911,
+          "2024": 7.80684693368216,
+          "2023": 7.85863884565251,
+          "2022": 7.44666520248715,
+          "2021": 8.32592107412102,
+          "2020": 8.70354533808003,
+          "2019": 8.58041744553517,
+          "2018": 8.63392719818374
+        }
+      }
+    },
+    "NV.SRV.TOTL.ZS": {
+      "updated": "2026-12-16",
+      "series": {
+        "USA": {
+          "2024": 78.2669118209484,
+          "2023": 77.7468916923877,
+          "2022": 77.0726060267099,
+          "2021": 77.7365589007169,
+          "2020": 78.495014872553,
+          "2019": 77.5606033468366,
+          "2018": 77.0560727665788
+        },
+        "CHN": {
+          "2025": 57.6996434500205,
+          "2024": 56.831400416389,
+          "2023": 56.3379775668432,
+          "2022": 54.9575804271762,
+          "2021": 54.8181795722183,
+          "2020": 55.5482556415912,
+          "2019": 55.2295599322538,
+          "2018": 54.1051640361573
+        },
+        "CAN": {
+          "2022": 64.1108208953921,
+          "2021": 66.1138262166808,
+          "2020": 69.2731776977468,
+          "2019": 67.3617546577408,
+          "2018": 66.5472246848154
+        },
+        "JPN": {
+          "2024": 71.4295377357598,
+          "2023": 70.7921491218815,
+          "2022": 71.1191098111371,
+          "2021": 70.064497929455,
+          "2020": 69.7820184437325,
+          "2019": 69.5171709470165,
+          "2018": 69.1196838814134
+        },
+        "GBR": {
+          "2025": 72.9844110577634,
+          "2024": 73.3353414000241,
+          "2023": 72.4843354976023,
+          "2022": 72.7018010566024,
+          "2021": 72.5636529099422,
+          "2020": 72.5125004163287,
+          "2019": 71.4049852591175,
+          "2018": 71.2293484473889
+        }
+      }
+    },
+    "NV.AGR.TOTL.ZS": {
+      "updated": "2026-12-16",
+      "series": {
+        "USA": {
+          "2024": 0.941326635359196,
+          "2023": 1.0048714710528,
+          "2022": 1.1771427509922,
+          "2021": 1.04191055712079,
+          "2020": 0.947589881976288,
+          "2019": 0.857521607956776,
+          "2018": 0.914578237685387
+        },
+        "CHN": {
+          "2025": 6.65869070601804,
+          "2024": 6.7975741844132,
+          "2023": 6.88951941080068,
+          "2022": 7.1478869282774,
+          "2021": 7.089352516163,
+          "2020": 7.54018198518342,
+          "2019": 7.00621575790329,
+          "2018": 6.91714289236836
+        },
+        "CAN": {
+          "2022": 1.93275289413659,
+          "2021": 1.59798849520844,
+          "2020": 1.83978682557174,
+          "2019": 1.69707568569413,
+          "2018": 1.69989005552688
+        },
+        "JPN": {
+          "2024": 0.958270395726444,
+          "2023": 0.825345395457711,
+          "2022": 0.848657019671377,
+          "2021": 0.938649382602401,
+          "2020": 1.00457628073053,
+          "2019": 0.981152004588712,
+          "2018": 1.01125619011391
+        },
+        "GBR": {
+          "2025": 0.638968611249973,
+          "2024": 0.643763231725159,
+          "2023": 0.623073792150651,
+          "2022": 0.656603456055508,
+          "2021": 0.686028702268087,
+          "2020": 0.669644218378602,
+          "2019": 0.560829501027863,
+          "2018": 0.550248954940189
+        }
+      }
+    }
+  }
+}

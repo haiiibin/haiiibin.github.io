@@ -87,7 +87,7 @@
           <button type="button" class="erase">Clear progress</button>
         </div>
         <div class="confirm-erase" hidden>
-          <span>Clear passport stamps, shells, friends, evolutions and your companion on this device?</span>
+          <span>Clear stamps, shells, friends, evolutions, career badges and your companion on this device?</span>
           <button type="button" class="erase-yes">Clear all</button>
           <button type="button" class="erase-no">Keep them</button>
         </div>
@@ -549,7 +549,7 @@
   $(".erase").onclick=()=>{$(".confirm-erase").hidden=false;$(".erase-no").focus()};
   $(".erase-no").onclick=()=>{$(".confirm-erase").hidden=true;$(".erase").focus()};
   $(".erase-yes").onclick=()=>{
-    progress=empty();cases.reset();
+    progress=empty();cases.reset();window.dispatchEvent(new Event("portfolio:clear-roles"));
     try {localStorage.removeItem(key)} catch {}
     paintOutside();switchTo("list");$(".dex").focus();
   };
