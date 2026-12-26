@@ -19,7 +19,7 @@ jobs:
   refresh:
     if: github.repository == 'haiiibin/haiiibin.github.io' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 38
     permissions:
       contents: write
       pages: write
@@ -38,11 +38,25 @@ jobs:
           if [[ "$VERIFY_PAGES" == "true" ]]; then
             args+=(--full --rebuild)
           fi
-          python3 -B .github/scripts/filings_cloud.py "${args[@]}"
+          for delay in 0 60 180; do
+            if (( delay )); then
+              echo "Retrying the full SEC and Pages check in $delay seconds."
+              sleep "$delay"
+            fi
+            if timeout --kill-after=10s 10m python3 -B .github/scripts/filings_cloud.py "${args[@]}"; then
+              exit 0
+            fi
+          done
+          echo "::error::Annual filing update failed after three attempts."
+          exit 1
 
   monitor:
     needs: refresh
-    if: always() && github.repository == 'haiiibin/haiiibin.github.io' && github.ref == 'refs/heads/main'
+    # A scheduled failure gets a fresh run from the recovery workflow before notification.
+    if: >-
+      always() && github.repository == 'haiiibin/haiiibin.github.io' &&
+      github.ref == 'refs/heads/main' &&
+      (needs.refresh.result == 'success' || github.event_name == 'workflow_dispatch')
     permissions: {}
     runs-on: ubuntu-latest
     timeout-minutes: 3

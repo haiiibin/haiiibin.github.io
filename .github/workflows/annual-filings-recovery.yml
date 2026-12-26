@@ -1,0 +1,35 @@
+name: Recover research library annual filings
+on:
+  schedule:
+    # 10:23 Asia/Shanghai, after the primary job's retry window.
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+    inputs:
+      verify_dispatch:
+        description: Run a recovery drill even if today's check succeeded
+        type: boolean
+        default: false
+
+permissions: {}
+concurrency:
+  group: research-annual-filings-recovery
+  cancel-in-progress: false
+
+jobs:
+  recover:
+    if: github.repository == 'haiiibin/haiiibin.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - name: Check the annual filing schedule and recover if necessary
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFY_DISPATCH: ${{ inputs.verify_dispatch }}
+        run: python3 -B .github/scripts/recover_filings.py

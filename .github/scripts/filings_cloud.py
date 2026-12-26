@@ -135,6 +135,11 @@ def deploy(snapshot, *, rebuild=False):
 
 def publish(before, after, additions, *, rebuild=False):
     sha, current = remote()
+    # A prior attempt may have committed the exact snapshot before a Pages timeout.
+    if additions and current == after and before != after:
+        print("Verified the existing data commit. Resuming the Pages check.")
+        deploy(after, rebuild=rebuild)
+        return
     require(current == before, "Snapshot changed on main, rerun from the latest revision")
     if additions:
         msg = "Add SEC annual filings for " + ", ".join(additions)
