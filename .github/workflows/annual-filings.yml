@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Check SEC submissions and publish validated annual reports
+      - name: Check new SEC filings daily and record a full audit every 28 days
         env:
           GH_TOKEN: ${{ github.token }}
           SEC_CONTACT: haibiny123@gmail.com

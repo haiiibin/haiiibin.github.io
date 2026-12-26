@@ -21,6 +21,9 @@ REPO = "haiiibin/haiiibin.github.io"
 FILE = "research/data.json"
 API = "repos/" + REPO
 LIVE = "https://haiiibin.github.io/" + FILE
+AUTHOR = {"name": "Haibin Yu", "email": "115338940+haiiibin@users.noreply.github.com"}
+REPORT = ".github/annual-filings-audit.json"
+INTERVAL = dt.timedelta(days=28)
 
 
 def require(condition, message):
@@ -97,9 +100,9 @@ def api(path, method="GET", payload=None):
     return json.loads(answer) if answer else {}
 
 
-def remote():
-    item = api("/contents/" + FILE + "?ref=main")
-    require(item["type"] == "file" and item["path"] == FILE and item["encoding"] == "base64",
+def remote(path=FILE):
+    item = api("/contents/" + path + "?ref=main")
+    require(item["type"] == "file" and item["path"] == path and item["encoding"] == "base64",
             "Unexpected repository object")
     return item["sha"], base64.b64decode(item["content"])
 
@@ -137,7 +140,7 @@ def publish(before, after, additions, *, rebuild=False):
         msg = "Add SEC annual filings for " + ", ".join(additions)
         result = api("/contents/" + FILE, "PUT", {
             "branch": "main", "sha": sha, "message": msg,
-            "author": {"name": "Haibin Yu", "email": "115338940+haiiibin@users.noreply.github.com"},
+            "author": AUTHOR,
             "content": base64.b64encode(after).decode("ascii")})
         require(remote() == (result["content"]["sha"], after), "GitHub snapshot read-back failed")
         print("Recorded", result["commit"]["sha"], msg, flush=True)
@@ -146,6 +149,49 @@ def publish(before, after, additions, *, rebuild=False):
         require(before == after, "No new reports, but the snapshot changed")
         print("UNCHANGED. No data commit.")
     deploy(after, rebuild=rebuild)
+
+
+def periodic_audit(snapshot, today, *, already_checked=False):
+    # Base the interval on the last successful check, so a missed run retries the next day.
+    day = dt.date.fromisoformat(today)
+    previous = Path(REPORT).read_bytes() if Path(REPORT).exists() else None
+    if previous is not None:
+        last = dt.date.fromisoformat(json.loads(previous)["verifiedOn"])
+        require(last <= day, "Unexpected future audit date")
+        if day < last + INTERVAL:
+            print("Next full audit due", last + INTERVAL)
+            return
+
+    data = json.loads(snapshot)
+    if not already_checked:
+        verified, additions = audit(data, today, full=True)
+        require(not additions and verified == data, "New filings during full audit, retry from main")
+    sha, current = remote()
+    require(current == snapshot and online(snapshot), "Snapshot or Pages changed during full audit")
+    coverage = {
+        ticker: {"count": len(rows), "firstFY": rows[0]["year"], "latestFY": rows[-1]["year"],
+                 "latestFiled": rows[-1]["filed"], "latestFiling": rows[-1]["url"]}
+        for ticker, rows in data["firms"].items()
+    }
+    count = sum(company["count"] for company in coverage.values())
+    report = {
+        "verifiedOn": today, "nextDue": (day + INTERVAL).isoformat(),
+        "run": f"https://github.com/{REPO}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+        "snapshot": {"url": LIVE, "gitBlob": sha, "asOf": data["asOf"]},
+        "checks": ["SEC 10-K submission dates, periods and accession numbers",
+                   "SEC Company Facts annual revenue and operating income",
+                   "Published Pages snapshot matches the repository"],
+        "filings": count, "companies": coverage,
+    }
+    content = (json.dumps(report, indent=2) + "\n").encode()
+    payload = {"branch": "main", "message": f"Verify {count} SEC annual filings on {today}",
+               "author": AUTHOR, "content": base64.b64encode(content).decode("ascii")}
+    if previous is not None:
+        payload["sha"], current = remote(REPORT)
+        require(current == previous, "Audit record changed on main")
+    result = api("/contents/" + REPORT, "PUT", payload)
+    require(remote(REPORT) == (result["content"]["sha"], content), "Audit read-back failed")
+    print("Recorded full audit", result["commit"]["sha"], "next due", report["nextDue"])
 
 
 def main():
@@ -165,6 +211,8 @@ def main():
                 and os.environ.get("GITHUB_EVENT_NAME") in ("schedule", "workflow_dispatch"),
                 "Publishing requires a scheduled or manual main-branch run")
         publish(before, after, additions, rebuild=args.rebuild)
+        # Keep new filings independent of the availability of older SEC archives.
+        periodic_audit(after, today, already_checked=args.full)
 
 
 if __name__ == "__main__":
