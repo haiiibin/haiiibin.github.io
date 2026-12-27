@@ -87,7 +87,7 @@
           <button type="button" class="erase">清除进度</button>
         </div>
         <div class="confirm-erase" hidden>
-          <span>清除这台设备上的印章、贝壳、技能经验、精灵、进化记录、职业徽章和同行伙伴吗？</span>
+          <span>清除这台设备上的全部海岛进度吗？精灵、进化记录、印章、贝壳、经验、徽章、星星和滑雪成绩都会清除。</span>
           <button type="button" class="erase-yes">全部清除</button>
           <button type="button" class="erase-no">保留进度</button>
         </div>
@@ -552,7 +552,10 @@
   $(".erase-no").onclick=()=>{$(".confirm-erase").hidden=true;$(".erase").focus()};
   $(".erase-yes").onclick=()=>{
     progress=empty();cases.reset();window.dispatchEvent(new Event("portfolio:clear-roles"));
-    try {localStorage.removeItem(key)} catch {}
+    // The notebook also opens on articles and tools, where the island scripts are absent.
+    try {
+      for(const slot of [key,"allen.star-trail.v1","allen.snowcap.best.v1","allen.pal-rest.v1"])localStorage.removeItem(slot);
+    } catch {}
     paintOutside();switchTo("list");$(".dex").focus();
   };
   window.addEventListener("storage",e=>{

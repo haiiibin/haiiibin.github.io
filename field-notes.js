@@ -87,7 +87,7 @@
           <button type="button" class="erase">Clear progress</button>
         </div>
         <div class="confirm-erase" hidden>
-          <span>Clear stamps, shells, skill XP, friends, evolutions, career badges and your companion on this device?</span>
+          <span>Clear all island progress on this device, including friends, evolutions, stamps, shells, XP, badges, stars and your snowboarding record?</span>
           <button type="button" class="erase-yes">Clear all</button>
           <button type="button" class="erase-no">Keep them</button>
         </div>
@@ -552,7 +552,10 @@
   $(".erase-no").onclick=()=>{$(".confirm-erase").hidden=true;$(".erase").focus()};
   $(".erase-yes").onclick=()=>{
     progress=empty();cases.reset();window.dispatchEvent(new Event("portfolio:clear-roles"));
-    try {localStorage.removeItem(key)} catch {}
+    // The notebook also opens on articles and tools, where the island scripts are absent.
+    try {
+      for(const slot of [key,"allen.star-trail.v1","allen.snowcap.best.v1","allen.pal-rest.v1"])localStorage.removeItem(slot);
+    } catch {}
     paintOutside();switchTo("list");$(".dex").focus();
   };
   window.addEventListener("storage",e=>{

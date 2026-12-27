@@ -63,6 +63,12 @@
   const save = () => {try {localStorage.setItem(key,String(found))} catch {}};
   function refresh(){
     const state=guide.state();
+    // A replay never rolls back permanent changes to the harbour.
+    const earned=String(replay?3:found);
+    if(bay.dataset.stars!==earned){
+      bay.dataset.stars=earned;
+      window.dispatchEvent(new Event("portfolio:stars"));
+    }
     const remain=found>0 && found<3;
     entry.querySelector("span").textContent=found===3?(state.night?t("Meteors","看流星"):t("Bloom!","放花火")):
       remain?t("Resume ","继续 ")+found+"/3":t("Star hunt","找星星");
@@ -381,13 +387,15 @@
     try{localStorage.removeItem(key)}catch{}
     refresh();
   });
-  window.addEventListener("storage",e=>{
-    if(e.key!==key&&e.key!==null)return;
-    if(replay)return;
+  function syncTrail(){
     const count=read();
-    if(count!==found){clear();found=count;finale.hidden=true;refresh()}
-  });
-  window.addEventListener("pageshow",refresh);
+    if(count===(replay?3:found))return;
+    clear();replay=false;found=count;finale.hidden=found!==3;
+    if(found===3)finaleCopy.textContent=t("All three stars are home!","三颗星都回家了！");
+    refresh();
+  }
+  window.addEventListener("storage",e=>{if(e.key===key||e.key===null)syncTrail()});
+  window.addEventListener("pageshow",e=>{if(e.persisted)syncTrail();refresh()});
   refresh();
   if(found===3){finale.hidden=false;finaleCopy.textContent=t("All three stars are home!","三颗星都回家了！")}
   if(location.hash==="#star-trail")entry.click();
