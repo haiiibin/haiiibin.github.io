@@ -310,3 +310,15 @@ html:has(#snowcap-run[open]) {overflow:hidden}
  @keyframes sky-glimmer {from{transform:scale(.5);opacity:.25}to{transform:scale(1.1);opacity:1}}
 }
 @media print {.sky-ride,.sky-weather,.sky-pass {display:none!important}}
+
+/* Residents act on top of their own sprites without moving their hit areas. */
+.vista .day-prop {filter:drop-shadow(0 2px 0 #11233f55)}
+.vista .day-prop.bright {filter:none}
+.vista .day-prop.light {filter:drop-shadow(0 0 4px #fff47b)}
+#field-notes .profile .watch-friend {
+  display:inline-flex;align-items:center;gap:5px;padding:1px 4px;min-height:30px;
+  background:none;border:0;color:var(--sea);font:700 14px/1.3 system-ui,sans-serif;
+  cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap
+}
+#field-notes .watch-friend:before {content:"";width:0;height:0;border:5px solid transparent;border-left:8px solid currentColor;border-right:0}
+#field-notes .watch-friend:focus-visible {outline:2px solid currentColor;border-radius:5px}

@@ -62,14 +62,4 @@
 #pocket-print .card-action {font-size:14px;background:var(--exp-wash);color:var(--exp-strong);text-decoration:none}
 #pocket-print [hidden] {display:none!important}
 #pocket-print small {display:block;margin:6px 0 0;font:13px system-ui;overflow-wrap:anywhere}
-.harbour-weather {position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.harbour-weather i {position:absolute;left:var(--left);top:-8%;width:var(--size);height:var(--size);background:#fff;opacity:.8;box-shadow:0 0 2px #7dabcf;animation:drift var(--time) linear infinite;animation-delay:var(--offset)}
-.harbour-weather[data-season=spring] i {background:#ffb5cd;border-radius:80% 12%;box-shadow:1px 1px #b75d78}
-.harbour-weather[data-season=autumn] i {background:#e87234;clip-path:polygon(50% 0,70% 35%,100% 25%,83% 70%,58% 77%,50% 100%,42% 77%,15% 67%,0 23%,30% 35%)}
-.harbour-weather[data-season=summer] i {top:var(--high);background:#fff6ae;box-shadow:0 0 6px #ffe36c;animation-name:glint}
-@keyframes drift {from{transform:translate(0,0)}to{transform:translate(var(--sway),110vh) rotate(420deg)}}
-@keyframes glint {0%,100%{opacity:0}45%{opacity:.95;transform:translateY(-12px)}}
-@media(prefers-reduced-motion:reduce){.harbour-weather i{animation:none;top:var(--high);opacity:.6}}
-@media print{.harbour-weather{display:none}}
-
 .professional .wrap #open-source .more-work {margin-bottom:26px}

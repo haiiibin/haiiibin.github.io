@@ -49,6 +49,7 @@
     putBack();closeTicket();
     note.hidden=true;
     delete bay.dataset.scene;
+    delete bay.dataset.actor;
     for(const motion of animations)motion.cancel();
     animations.clear();layer.replaceChildren();
     for(const b of group)b.classList.remove("cove-target");
@@ -133,7 +134,7 @@
   note.className="cove-note";
   note.hidden=true;
   bay.append(note);
-  let hinted=false,hideNote,idle,turn=0;
+  let hinted=false,hideNote,idle;
   const friends=()=>[[0,1],[1,2],[2,0]].filter(([a,b])=>guide.friendship(id(group[a]),id(group[b]))===3);
   function tell(message){
     clearTimeout(hideNote);
@@ -250,19 +251,233 @@
     }
     timer=setTimeout(stop,duration);
   }
-  function schedule(wait=13500){
+  // A routine belongs to the animal, even when a travelling companion swaps habitats.
+  const routines=["garden","pearls","pollen","lanterns","snowman","stars"];
+  const visitors=["crab","plane","fireflies"];
+  const watchLabels=[
+    text("Watch the garden grow","看它种花"),text("Watch the pearl bubbles","看它吹珍珠泡泡"),
+    text("Watch the pollinator","看它采蜜"),text("Watch the lanterns rise","看它点灯"),
+    text("Watch it build a snowman","看它堆雪人"),text("Watch it trace a constellation","看它连星星")
+  ];
+  // Paint props only for the current scene. All positions are relative to one measurement.
+  function routine(scene,slot){
+    if(unavailable()||drag||bay.dataset.playing||bay.dataset.scene)return;
+    clearTimeout(idle);
+    const points=measure(),w=bay.clientWidth,h=bay.clientHeight;
+    const a=points[slot],u=Math.max(36,Math.min(a.size,h*.19,114));
+    const x=a.x,y=a.y+.18*a.size,side=x>w*.86?-1:1;
+    const point=(dx,dy)=>[x+dx*side*u,y+dy*u];
+    const [clover,pearl,,lamp]=gifts;
+    const pixel=body=>'<svg viewBox="0 0 24 24" shape-rendering="crispEdges">'+body+'</svg>';
+    const path=(fill,d)=>'<path fill="'+fill+'" d="'+d+'"/>';
+    const ink="#19334a",cream="#fffadb";
+    function flower(color){
+      return pixel(path("#1e3f38","M10 11h4v5h3v-2h5v5h-3v2h-5v3h-4v-3H5v-2H3v-5h5v2h2z")+
+        path("#91cc47","M11 14h2v8h-2zM5 16h3v2h2v2H8v-2H5zM15 18h3v-2h2v2h-2v2h-3z")+
+        path("#572e40","M9 0h6v2h2v2h3v7h-3v3h-3v2H9v-2H6v-3H3V4h4V2h2z")+
+        path(color,"M10 2h4v3h4v5h-4v4h-4v-4H5V6h5z")+path("#ffaf21","M9 6h5v5H9z")+path(cream,"M10 6h2v2h-2z"));
+    }
+    const end=scene==="plane"?5200:4700;
+    bay.dataset.scene=scene;
+    bay.dataset.actor=id(group[slot]);
+    // Each row describes time, x, y, scale, rotation and opacity. No frame loop.
+    function prop(art,size,frames,kind="",absolute=false){
+      const node=token(art,"day-prop "+kind);
+      node.style.width=Math.round(u*size)+"px";
+      const start=frames[0][0],span=frames.at(-1)[0]-start;
+      const keys=frames.map(([t,dx,dy,s=1,r=0,opacity=1])=>({
+        offset:(t-start)/span,opacity,transform:pose(...(absolute?[dx,dy]:point(dx,dy)),s,r)
+      }));
+      animate(node,keys,span,start,"linear");
+    }
+    function bob(frames){
+      animate(group[slot].querySelector("canvas"),frames.map(([t,dx=0,dy=0,r=0,s=1])=>
+        ({offset:t/end,transform:shift(side*dx*u,dy*u,side*r,s)})),end,0,"ease-in-out");
+    }
+    function twinkle(dx,dy,t){
+      prop(glint,.18,[[t,dx,dy,.25,0,0],[t+220,dx,dy-.13,1.2,35],[t+650,dx+.09,dy-.27,.4,80,0]],"bright");
+    }
+    function sprout(dx,t,art,s){
+      prop(art,s,[[t,dx,.39,.06,-18,0],[t+480,dx,.15,1.16,9],[t+725,dx,.19,1,-6],
+        [3420,dx,.16,1,7],[3950,dx,.18,1,-5],[4460,dx,.28,.6,0,0]]);
+    }
+    if(reduced.matches){
+      const item=token(gifts[id(group[slot])][1],"day-prop");
+      item.style.transform=pose(...point(.56,-.48));
+    }else if(scene==="garden"){
+      bob([[0],[560,.08,.04,14],[820,0,-.11,-8],[1310,.09,.05,15],[1800],[2640,0,-.14,-8],[3200],[end]]);
+      sprout(.63,540,clover[1],.35);
+      sprout(.97,1190,flower("#ff98b4"),.65);
+      sprout(1.28,1760,clover[1],.31);
+      for(let j=0;j<3;j++)twinkle(.62+.32*j,-.1,2250+180*j);
+    }else if(scene==="pearls"){
+      const bubble=pixel(path("#84e9ff70","M5 3h14v2h3v14h-3v3H5v-3H2V5h3z")+
+        '<circle cx="12" cy="12" r="10" stroke="#b9fbff" stroke-width="1.5" fill="none"/>'+path(cream,"M6 6h5v2H8v3H6z"));
+      bob([[0],[530,.07,-.15,7],[1120,0,.03,-7],[1800,.05,-.17,8],[2400],[3310,0,-.23,-9],[end]]);
+      for(let j=0;j<4;j++){
+        const t=220+j*490,d=[.72,-.54,.35,-.21][j];
+        prop(bubble,j===2 ? .52 : .33,[[t,.23,-.09,.1,0,0],[t+420,d*.7,-.44,.86],
+          [t+1070,d,-.83],[t+1750,d*.75,-1.15,1.12],[t+1860,d*.75,-1.15,1.32,0,0]],"bright");
+        if(j===2)prop(pearl[1],.23,[[t+270,d*.7,-.36,.3,0,0],[t+1070,d,-.83],[t+1750,d*.75,-1.15],[t+2260,.04,-.33,.45,0,0]]);
+        twinkle(d*.75,-1.15,t+1680);
+      }
+    }else if(scene==="pollen"){
+      for(const d of [-1,1])sprout(d*.78,100,flower(d<0?"#ffa2c3":cream),.52);
+      bob([[0],[460,0,-.23],[910,-.56,.02,-18],[1150,-.5,-.17,-7],[1410,-.56,.02,-14],
+        [1980,0,-.4,1],[2470,.55,.02,16],[2710,.54,-.16,8],[2960,.54,.02,15],[3580,0,-.22,-10],[4100],[end]]);
+      for(const d of [-1,1])for(let i=0;i<3;i++)twinkle(d*(.65+i*.12),-.06,(d<0?990:2490)+i*180);
+    }else if(scene==="lanterns"){
+      bob([[0],[650,0,-.18,-8],[1200],[1800,.04,-.26,9],[2400],[3100,0,-.13,-6],[end]]);
+      for(let i=0;i<3;i++){
+        const d=[-.62,.66,.14][i],t=i*560;
+        prop(lamp[1],.43,[[t,d*.3,0,.24,0,0],[t+580,d,-.34,.86,-8],[t+1380,d*1.14,-.71,1.1,7],
+          [t+2380,d*.83,-1.15,1,-5],[t+3300,d*1.25,-1.56,.75,2,0]],"light");
+        twinkle(d,-.58,t+1130);
+      }
+    }else if(scene==="snowman"){
+      const body=pixel(path(ink,"M7 1h10v2h3v3h2v3h2v9h-2v3h-3v2H5v-2H2v-3H0V9h2V6h2V3h3z")+
+        path("#b6ddff","M7 3h10v2h2v3h2v3h1v6h-2v2h-3v2H7v-2H4v-2H2v-7h2V7h2V5h1z")+
+        path("#f7feff","M8 3h8v3h2v4h2v5h-3v3H7v-2H4V9h2V6h2z")+path(ink,"M11 9h2v2h-2zM11 14h2v2h-2z"));
+      const head=pixel(path(ink,"M6 1h12v5h3v3h-1v3h2v8h-3v3H5v-3H2v-8h2V9H3V6h3z")+
+        path("#eb5361","M8 3h8v3H8zM5 7h14v2H5zM5 20h14v2H5z")+
+        path("#d5f6ff","M6 10h12v3h2v5h-2v2H6v-2H4v-5h2z")+path("#fff","M7 10h10v8H7z")+
+        path(ink,"M7 12h2v2H7zM15 12h2v2h-2z")+path("#ff8e31","M11 14h3v2h-3z"));
+      bob([[0],[610,.12,.02,13],[960,0,-.13,-7],[1480,.1,.04,17],[1790,0,-.2,-4],[2290],[3050,0,-.14,-8],[end]]);
+      const at=w<365&&slot===1 ? .70 : .85;
+      prop(body,.6,[[30,.24,.24,.34,-180,0],[410,.43,.23,.66,-120],[1170,at,.16,1,0],[3940,at,.16,1,0],[4550,at,.2,.86,0,0]]);
+      prop(head,.52,[[1340,.22,-.29,.2,-36,0],[1710,.52,-.8,.87,-24],[1850,at-.13,-.87,1,-14],
+        [2110,at,-.23,1,6],[2290,at,-.31,1,-5],[2510,at,-.27],[3940,at,-.27],[4550,at,-.19,.8,0,0]]);
+      twinkle(at+.26,-.49,2430);twinkle(at-.28,-.55,2750);
+    }else if(scene==="stars"){
+      const dots=[[-.47,-.57],[-.26,-1.08],[.1,-.84],[.52,-1.27],[.89,-.94]];
+      bob([[0],[740,0,-.08,-12],[1830,0,-.16,7],[2650,0,-.09,14],[3420,0,-.23,-7],[end]]);
+      dots.forEach(([dx,dy],j)=>{
+        const t=310+j*425;
+        if(j){
+          const [bx,by]=dots[j-1],dist=Math.hypot(dx-bx,dy-by),angle=Math.atan2(dy-by,dx-bx)*180/Math.PI;
+          const cx=(dx+bx)/2,cy=(dy+by)/2;
+          prop(pixel(path("#a2f7ff","M0 11h24v2H0z")),dist,[[t-225,cx,cy,.1,angle,0],[t+80,cx,cy,1,angle,.9],
+            [3720,cx,cy,1,angle,.9],[4100,cx,cy,1,angle,0]],"bright");
+        }
+        prop(glint,.24,[[t,dx,dy,.15,0,0],[t+230,dx,dy,1.35,45],[t+530,dx,dy,.95,90],
+          [3670,dx,dy,1.08,90],[4200,dx,dy-.12,.45,135,0]],"light");
+      });
+    }else if(scene==="crab"){
+      const crab=pixel(path(ink,"M0 6h3v2h1V6h3v7H5v1h2v-4h2V7h3v3h2V7h3v4h1v2h1V9h-2V5h3v2h1V5h3v7h-2v4h-3v2h3v3h-5v-2h-3v2h-3v-2H8v2H4v-3h2v-2H2v-4H0z")+
+        path("#f74c38","M1 9h5v3H4v2H3v-3H1zM7 12h10v2h2v3H6v-3h1zM19 8h4v3h-2v4h-2zM5 18h3v1H5zM17 18h4v1h-4z")+
+        path("#ffa548","M7 13h10v2H7zM9 16h6v2H9z")+path(cream,"M10 8h1v2h-1zM15 8h1v2h-1zM3 9h2v1H3zM20 9h2v1h-2z"));
+      const edge=(w-x)/u+.36;
+      const walk=[[0,edge,.16,1,-7,0],[390,edge-.55,.21,1,7],[940,1.35,.16,1,-7],[1290,.9,.2,1,7],
+        [1560,.82,.12,1,-9],[1930,.77,.22,1,8],[2220,.8,.13,1,-8],[2540,.76,.23,1,6],
+        [2900,.87,.13,1,-7],[3400,1.42,.21,1,7],[3920,edge-.65,.15,1,-8],[4460,edge,.21,1,5,0]];
+      prop(crab,.72,walk);
+      prop(flower(cream),.45,[...walk.slice(0,5).map(([t,dx,dy,s,r,opacity])=>[t,dx-.19,dy-.34,s,r,opacity]),
+        [1850,.4,-.69,1,65],[2060,.18,-.79,1,131],[2350,0,-.4,.75,180,0]]);
+      hop(slot,1,1950,true,h);hop(1,1,2470,false,h);hop(0,1,2800,false,h);
+      prop(heart,.32,[[2300,0,-.37,.45,0,0],[2590,.08,-.64,1.1],[3270,.19,-.83,1],[3770,.28,-.99,.42,0,0]]);
+    }else if(scene==="plane"){
+      const plane=pixel(path(ink,"M0 6 24 1l-8 21-6-7-5 3 1-6z")+
+        path(cream,"M3 7 21 3 8 11zm7 5 11-8-6 15z")+path("#91d7ff","m8 11 13-8-11 10-3 2z")+
+        path("#fe6a54","m14 16 4-6-3 8z"));
+      const [fly,shore,pal]=points;
+      const route=[[0,shore.x-u*.95,shore.y,0,-60,0],[420,shore.x,shore.y-u*.41,.9,-30],
+        [970,fly.x-u*.42,fly.y,.96,-24],[1210,fly.x,fly.y-u*.33,1,26],[1730,fly.x+u*.83,fly.y-u*.43,1,65],
+        [2240,(fly.x+pal.x)/2,(fly.y+pal.y)/2-u*.16,1,98],[2790,pal.x,pal.y-u*.28,1,59],
+        [3130,pal.x+u*.37,pal.y-u*.58,1,-8],[3610,pal.x+u*.86,pal.y-u*1.61,1,-29],
+        [4350,w*.9,h*.45,.78,-18],[4970,w*1.02,h*.28,.55,0,0]];
+      prop(plane,.43,route,"",true);
+      for(const [i,t] of [[1,0],[0,900],[2,2530]])hop(i,1,t,true,h);
+      for(const [t,px,py] of route.slice(2,9))prop(glint,.13,[[t,px,py,.45,0,0],[t+130,px,py,1],[t+470,px-6,py+14,.4,60,0]],"bright",true);
+    }else if(scene==="fireflies"){
+      const shape=[[-2,0],[-2,-1],[-1,-2],[0,-1],[1,-2],[2,-1],[2,0],[1,1],[0,2],[-1,1]];
+      shape.forEach(([dx,dy],j)=>{
+        const rad=j*Math.PI/5,tx=dx*.21,ty=dy*.2-.99;
+        prop(glint,.19,[[110*j,Math.cos(rad)*1.44,.26,.15,0,0],
+          [1200+65*j,.99*Math.cos(rad+2),-.78+.59*Math.sin(rad),.82,44],
+          [2370,tx,ty,1,90],[2970,tx,ty,.83,135],[3470,tx*.6,ty,1.1,180,0]],"light");
+      });
+      prop(heart,.72,[[2910,0,-.99,.21,0,0],[3370,0,-.99,1.12,0,1],[3770,0,-1,1],[4450,.06,-1.29,.6,0,0]]);
+      for(const i of [1,0,2])hop(i,1,3130+i*190,true,h);
+    }
+    timer=setTimeout(stop,end);
+  }
+
+  // Deal every resident a turn before reshuffling. A visitor never comes twice in a row.
+  let plan=[],untilVisit=1+Math.floor(Math.random()*2),lastVisit="",lastScene="";
+  function nextScene(){
+    const state=guide.state();
+    if(!untilVisit){
+      const options=visitors.filter(s=>s!==lastVisit);
+      // On misty nights the fireflies are easier to spot.
+      if(state.night&&bay.parentElement.dataset.sky==="mist"&&lastVisit!=="fireflies")options.push("fireflies");
+      lastVisit=options[Math.floor(Math.random()*options.length)];
+      untilVisit=2+Math.floor(Math.random()*3);
+      routine(lastVisit,lastVisit==="crab"?2:1);
+      return;
+    }
+    if(!plan.length){
+      const hour=new Date().getHours();
+      const social=[state.night?"stargaze":"fishing","chase","nap"];
+      if(hour>=22||hour<6||hour===13)social.push("nap");
+      if(friends().length)social.push("volley");
+      const slots=group.map(b=>routines[id(b)]);
+      for(let i=slots.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [slots[i],slots[j]]=[slots[j],slots[i]];
+      }
+      if(slots[0]===lastScene)slots.push(slots.shift());
+      slots.splice(1+Math.floor(Math.random()*3),0,social[Math.floor(Math.random()*social.length)]);
+      plan=slots;
+    }
+    const scene=plan.shift(),slot=group.findIndex(b=>routines[id(b)]===scene);
+    untilVisit--;lastScene=scene;
+    if(slot>=0)routine(scene,slot);
+    else if(scene==="volley"){
+      const pairs=friends();
+      if(pairs.length)perform(scene,pairs[Math.floor(Math.random()*pairs.length)]);
+      else perform("chase");
+    }else if(routines.includes(scene)){
+      plan=[];schedule();
+    }else perform(scene);
+  }
+  function schedule(wait=8200+Math.random()*4900){
     clearTimeout(idle);
     if(unavailable()||reduced.matches||drag||bay.dataset.playing||bay.dataset.scene)return;
     idle=setTimeout(()=>{
-      if(unavailable()||drag||bay.dataset.playing||bay.dataset.scene)return;
+      if(unavailable()||drag||bay.dataset.playing||bay.dataset.scene||reduced.matches)return;
       if(bay.querySelector(":focus-visible")||(matchMedia("(hover:hover)").matches&&bay.querySelector(".wild:hover")))return schedule();
-      const pairs=friends();
-      const choices=guide.state().night?["stargaze","nap","chase"]:["fishing","chase","nap"];
-      if(pairs.length)choices.splice(1,0,"volley");
-      const scene=choices[turn++%choices.length];
-      perform(scene,pairs.length?pairs[turn%pairs.length]:null);
+      nextScene();
     },wait);
   }
+
+  // The field guide can replay a resident's routine without changing any progress.
+  window.addEventListener("portfolio:encounter",({detail:n})=>{
+    const book=document.getElementById("field-notes");
+    if(!book||!group.some(b=>id(b)===n))return;
+    const button=document.createElement("button");
+    button.className="watch-friend";
+    button.type="button";
+    button.textContent=watchLabels[n];
+    button.onclick=()=>{
+      book.addEventListener("close",()=>{
+        const slot=group.findIndex(b=>id(b)===n);
+        if(slot<0)return;
+        const bounds=bay.getBoundingClientRect();
+        if(bounds.bottom>innerHeight||bounds.top<0)bay.scrollIntoView({block:"center",behavior:"instant"});
+        const show=()=>{
+          if(unavailable()||drag||bay.dataset.playing||bay.dataset.scene)return;
+          const name=guide.state().names[n];
+          group[slot].focus({preventScroll:true});
+          routine(routines[n],slot);
+          spoken.textContent=name+" · "+watchLabels[n];
+        };
+        if(visible)show();
+        else requestAnimationFrame(()=>requestAnimationFrame(show));
+      },{once:true});
+      book.close();
+    };
+    book.querySelector(".profile .story").append(" ",button);
+  });
 
   // One letter at a time. This activity doesn't write to the visitor's notebook.
   const bottle=document.createElement("button");
@@ -543,7 +758,9 @@
     ambient=setTimeout(()=>{if(!drag&&!reduced.matches)share(guide.state().night?[1,0]:[0,2],"greeting")},580);
   }
   document.querySelector(".explore")?.addEventListener("click",greet);
-  window.addEventListener("portfolio:theme",()=>{cancelDrag();stop();turn=0;greet()});
+  window.addEventListener("portfolio:theme",()=>{cancelDrag();stop();plan=[];greet()});
+
+  window.addEventListener("portfolio:progress",()=>{plan=[]});
 
   // Tap still opens a portrait. Dragging horizontally passes a gift to a chosen neighbour.
   function cancelDrag(){
@@ -613,7 +830,7 @@
     const resting=!!unavailable();
     bay.classList.toggle("at-rest",resting);
     if(resting){cancelDrag();stop()}
-    else schedule(7400);
+    else schedule(4400+Math.random()*1900);
   }
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
@@ -646,5 +863,5 @@
     if(reduced.matches)clearTimeout(ambient);
     schedule();
   });
-  window.addEventListener("portfolio:clear-roles",()=>{cancelDrag();stop();next=turn=letters=0;hinted=false});
+  window.addEventListener("portfolio:clear-roles",()=>{cancelDrag();stop();next=letters=0;plan=[];hinted=false});
 })();

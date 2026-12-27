@@ -14,22 +14,6 @@
     copy(url.href, share.parentElement.querySelector("small"));
   };
 
-  const vista = document.querySelector(".vista");
-  if (vista) {
-    const month=Number(new Intl.DateTimeFormat("en-US",{timeZone:"America/Vancouver",month:"numeric"}).format(new Date()));
-    const season = ["winter","spring","summer","autumn"][Math.floor(month%12/3)];
-    const air = document.createElement("div");
-    air.className="harbour-weather"; air.dataset.season=season; air.setAttribute("aria-hidden","true");
-    for(let i=0;i<(season==="winter"?42:22);i++){
-      const flake=document.createElement("i");
-      const size=({spring:6,summer:2,autumn:10,winter:2})[season]+(i*7)%4;
-      const props={left:((i*37+5)%100)+"%",size:size+"px",high:((i*29+4)%90)+"%",time:(10+(i*11)%9)+"s",offset:-(i*6.27%17)+"s",sway:(i%2?1:-1)*(24+i*4)+"px"};
-      for(const [name,value] of Object.entries(props)) flake.style.setProperty("--"+name,value);
-      air.append(flake);
-    }
-    vista.prepend(air);
-  }
-
   const art=window.portfolioArt, guide=window.harbourGuide;
   if(!art||!guide)return;
   function inkfin(el) {
