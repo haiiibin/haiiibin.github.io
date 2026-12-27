@@ -169,24 +169,32 @@
   (function scrollSpy(){
     const links = [...nav.querySelectorAll('.navlinks a[href^="#"]')];
     const sections = links.map(a => document.querySelector(a.hash));
-    let current = null;
+    let current=null, tops=[], maxY=0, pending=false;
+    function measure(){
+      const y=scrollY;
+      tops=sections.map(section=>section.getBoundingClientRect().top+y);
+      maxY=document.documentElement.scrollHeight-4;
+      markSection();
+    }
     function markSection(){
-      const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      const boundary = Math.max(80, window.innerHeight * 0.28);
+      pending=false;
+      if(!tops.length)return;
+      const bottom = innerHeight+scrollY>=maxY;
+      const boundary = scrollY+Math.max(80,innerHeight*.28);
       let next = null;
-      sections.forEach((section, i) => {
-        if (section.getBoundingClientRect().top <= boundary) next = links[i];
-      });
+      tops.forEach((top,i)=>{if(top<=boundary)next=links[i]});
       if (bottom) next = links[links.length - 1];
       if (current === next) return;
       if (current) current.removeAttribute("aria-current");
       if (next) next.setAttribute("aria-current","true");
       current = next;
     }
-    window.addEventListener("scroll", markSection, {passive:true});
-    window.addEventListener("resize", markSection);
-    document.addEventListener("toggle", markSection, true);
-    chipWrap.addEventListener("click", markSection);
-    markSection();
+    window.addEventListener("scroll",()=>{
+      if(!pending){pending=true;requestAnimationFrame(markSection)}
+    },{passive:true});
+    const layout=new ResizeObserver(measure);
+    for(const el of [...sections,document.body,document.querySelector("main")])if(el)layout.observe(el);
+    window.addEventListener("resize",measure);
+    window.addEventListener("pageshow",measure);
   })();
 })();

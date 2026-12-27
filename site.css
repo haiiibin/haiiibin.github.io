@@ -138,12 +138,12 @@
   .topbar .brand { font-weight: 650; font-size: 14px; color:var(--ink); }
   .topbar .navlinks { display: flex; gap: 20px; flex: 1; }
   .topbar a { color: var(--ink2); text-decoration: none; font-size: 13px; position:relative; padding-bottom:2px; }
-  .topbar a::after { content:""; position:absolute; left:0; bottom:0; height:2px; width:0;
-    background:var(--exp); transition:width .22s ease; }
+  .topbar a::after { content:""; position:absolute; left:0; bottom:0; height:2px; width:100%;
+    background:var(--exp); transform:scaleX(0); transform-origin:left center; transition:transform .22s ease; }
   .topbar a:hover { color: var(--ink); }
-  .topbar a:hover::after { width:100%; }
+  .topbar a:hover::after { transform:scaleX(1); }
   .topbar a[aria-current="true"] { color: var(--ink); font-weight: 650; }
-  .topbar a[aria-current="true"]::after { width:100%; }
+  .topbar a[aria-current="true"]::after { transform:scaleX(1); }
   .theme-btn { flex:none; width:30px; height:30px; border-radius:50%; border:1px solid var(--hair);
     background:var(--surface); color:var(--ink2); cursor:pointer; font-size:15px; line-height:1;
     display:flex; align-items:center; justify-content:center; padding:0; }

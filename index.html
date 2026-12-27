@@ -74,26 +74,41 @@ document.documentElement.classList.add("js");
     if(t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", t);
   } catch(e){ document.documentElement.setAttribute("data-theme", "light"); }
+  const html=document.documentElement;
+  const time=html.dataset.theme==="dark"?"night":"day";
+  const size=matchMedia("(max-width: 720px)").matches?"small":"wide";
+  const bay=document.createElement("link");
+  bay.rel="preload";bay.as="image";bay.fetchPriority="high";
+  bay.href="/images/bay-"+time+"-"+size+".webp";
+  document.head.append(bay);
+  // Reserve the welcome area before the deferred scripts run.
+  try {
+    if(!location.hash&&!sessionStorage.getItem("harbour.welcome.v1"))html.dataset.arrival="";
+    if(localStorage.getItem("allen.star-trail.v1")==="3")html.dataset.homeStars="";
+    if(/^[0-8]$/.test(localStorage.getItem("allen.snowcap.best.v1")||""))html.dataset.homeLift="";
+  } catch {}
 })();
 </script>
-<link rel="stylesheet" href="site.css?v=lab1">
+<link rel="stylesheet" href="site.css?v=harbour2">
 <link rel="stylesheet" href="chat.css">
 <link rel="stylesheet" href="field-notes.css?v=lab1">
-<link rel="stylesheet" href="world.css?v=observatory1">
+<link rel="stylesheet" href="world.css?v=harbour2">
 <script defer src="site.js?v=lab1"></script>
-<script defer src="portfolio.js?v=observatory1"></script>
+<script defer src="portfolio.js?v=harbour2"></script>
 <script defer src="chat.js?v=atlas1"></script>
-<script defer src="coast.js"></script>
-<script defer src="field-notes.js?v=observatory1"></script>
-<script defer src="world.js?v=lab1"></script>
+<link rel="preload" as="image" href="/images/friends-base.webp" fetchpriority="low">
+<script defer src="coast.js?v=2"></script>
+<script defer src="field-notes.js?v=harbour2"></script>
+<script defer src="world.js?v=harbour2"></script>
 <script defer src="/skills.js?v=observatory1"></script>
 <link rel="stylesheet" href="discovery.css?v=lab1">
 <script defer src="discovery.js?v=lab1"></script>
-<link rel="stylesheet" href="/star-trail.css?v=1">
+<link rel="stylesheet" href="/star-trail.css?v=2">
 <script defer src="/star-trail.js?v=2"></script>
-<link rel="stylesheet" href="/island-life.css?v=1">
+<link rel="stylesheet" href="/island-life.css?v=harbour2">
 <script defer src="/snowcap.js?v=1"></script>
-<script defer src="/island-life.js?v=1"></script>
+<script defer src="/island-life.js?v=harbour2"></script>
+<script defer src="/island-play.js?v=1"></script>
 <!-- languages -->
 <link rel="alternate" hreflang="en" href="https://haiiibin.github.io/">
 <link rel="alternate" hreflang="zh-Hans" href="https://haiiibin.github.io/zh/">
@@ -139,7 +154,7 @@ document.documentElement.classList.add("js");
     <div class="hero-inner">
       <div class="hero-copy">
         <p class="eyebrow">Strategy, Data Analytics &amp; AI ·&nbsp;Vancouver,&nbsp;Canada</p>
-        <h1 class="title">Allen Yu</h1>
+        <h1 class="title"><span class="sr-only">Allen Yu</span><svg viewBox="0 0 61 12" aria-hidden="true" shape-rendering="crispEdges"><defs><path id="island-name" d="M2 0h5v1h-5zM1 1h7v1h-7zM0 2h3v1h-3zM6 2h3v1h-3zM0 3h3v1h-3zM6 3h3v1h-3zM0 4h3v1h-3zM6 4h3v1h-3zM0 5h9v1h-9zM0 6h9v1h-9zM0 7h3v1h-3zM6 7h3v1h-3zM0 8h3v1h-3zM6 8h3v1h-3zM0 9h3v1h-3zM6 9h3v1h-3zM0 10h3v1h-3zM6 10h3v1h-3zM10 0h3v1h-3zM10 1h3v1h-3zM10 2h3v1h-3zM10 3h3v1h-3zM10 4h3v1h-3zM10 5h3v1h-3zM10 6h3v1h-3zM10 7h3v1h-3zM10 8h3v1h-3zM10 9h4v1h-4zM11 10h3v1h-3zM15 0h3v1h-3zM15 1h3v1h-3zM15 2h3v1h-3zM15 3h3v1h-3zM15 4h3v1h-3zM15 5h3v1h-3zM15 6h3v1h-3zM15 7h3v1h-3zM15 8h3v1h-3zM15 9h4v1h-4zM16 10h3v1h-3zM21 3h6v1h-6zM20 4h8v1h-8zM20 5h2v1h-2zM26 5h2v1h-2zM20 6h8v1h-8zM20 7h8v1h-8zM20 8h2v1h-2zM20 9h7v1h-7zM21 10h6v1h-6zM29 3h2v1h-2zM32 3h4v1h-4zM29 4h8v1h-8zM29 5h3v1h-3zM34 5h3v1h-3zM29 6h3v1h-3zM34 6h3v1h-3zM29 7h3v1h-3zM34 7h3v1h-3zM29 8h3v1h-3zM34 8h3v1h-3zM29 9h3v1h-3zM34 9h3v1h-3zM29 10h3v1h-3zM34 10h3v1h-3zM42 0h3v1h-3zM48 0h3v1h-3zM42 1h3v1h-3zM48 1h3v1h-3zM42 2h3v1h-3zM48 2h3v1h-3zM43 3h3v1h-3zM47 3h3v1h-3zM43 4h3v1h-3zM47 4h3v1h-3zM44 5h5v1h-5zM45 6h3v1h-3zM45 7h3v1h-3zM45 8h3v1h-3zM45 9h3v1h-3zM45 10h3v1h-3zM52 3h3v1h-3zM57 3h3v1h-3zM52 4h3v1h-3zM57 4h3v1h-3zM52 5h3v1h-3zM57 5h3v1h-3zM52 6h3v1h-3zM57 6h3v1h-3zM52 7h3v1h-3zM57 7h3v1h-3zM52 8h3v1h-3zM57 8h3v1h-3zM52 9h8v1h-8zM53 10h4v1h-4zM58 10h2v1h-2z"/></defs><use href="#island-name" fill="var(--letter-shadow)" transform="translate(0 .8)"/><use href="#island-name" fill="currentColor"/></svg></h1>
         <p class="subtitle">I build tools to <a href="writing/optum-revenue/" class="hero-lab">check annual reports</a> and <a href="tools/csv-health-check/" class="hero-lab">find spreadsheet errors</a>.</p>
         <div class="welcome" role="group" aria-labelledby="welcome-question" hidden>
           <div class="welcome-line">
@@ -460,35 +475,12 @@ document.documentElement.classList.add("js");
 (function(){
   "use strict";
 
-  const REDUCE = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // ---- Transcript typewriter: panels replay line-by-line when first seen ----
-  const typePanel = panel => {
-    const pre = panel.querySelector("pre");
-    if(!pre || panel.dataset.typed) return;
-    panel.dataset.typed = "run";
-    const full = pre.innerHTML;
-    const done = () => {
-      pre.innerHTML = full;
-      pre.style.minHeight = "";
-      panel.dataset.typed = "done";
-    };
-    if(REDUCE){ done(); return; }
-    const lines = full.split("\n");
-    pre.style.minHeight = pre.offsetHeight + "px";   // reserve room: no layout jump while typing
-    let i = 0;
-    pre.innerHTML = '<span class="type-cursor"></span>';
-    const tick = setInterval(() => {
-      i++;
-      if(i >= lines.length){ clearInterval(tick); done(); return; }
-      pre.innerHTML = lines.slice(0, i).join("\n") + '\n<span class="type-cursor"></span>';
-    }, 65);
+  // Keep the full example in the document, even during the optional reveal.
+  const typeVisiblePanel=()=>{
+    const pre=document.querySelector('.transcript [role="tabpanel"]:not([hidden]) pre');
+    if(pre&&!pre.classList.contains("read"))pre.classList.add("read");
   };
-  let transcriptSeen = false;
-  const typeVisiblePanel = () => {
-    const p = [...document.querySelectorAll('[id^="trPanel"]')].find(x => !x.hidden);
-    if(p) typePanel(p);
-  };
+  let transcriptSeen=false;
 
   // ---- Transcript tabs: one card, two tool runs ----
   (function trTabs(){
@@ -526,110 +518,33 @@ document.documentElement.classList.add("js");
     } else { transcriptSeen = true; typeVisiblePanel(); }
   })();
 
-  // ---- Hero eyebrow typewriter (enhancement only; no-JS shows plain text) ----
-  (function eyebrowType(){
-    if(REDUCE) return;
-    const el = document.querySelector(".eyebrow");
-    if(!el) return;
-    const text = el.textContent;
-    el.textContent = "";
-    const cur = document.createElement("span");
-    cur.className = "type-cursor";
-    el.appendChild(cur);
-    let i = 0;
-    const tick = setInterval(() => {
-      i++;
-      el.firstChild ? el.insertBefore(document.createTextNode(text[i-1]), cur) : null;
-      if(i >= text.length){
-        clearInterval(tick);
-        setTimeout(() => cur.remove(), 1600);
-      }
-    }, 26);
-  })();
-
-  // ---- Particle constellation backdrop (light-tuned, pauses when tab hidden) ----
-  (function particles(){
-    if(REDUCE || !document.createElement("canvas").getContext) return;
-    const cv = document.createElement("canvas");
-    cv.id = "bg"; cv.setAttribute("aria-hidden", "true");
-    document.body.prepend(cv);
-    const ctx = cv.getContext("2d");
-    let W, H, pts = [];
-    const DPR = Math.min(window.devicePixelRatio || 1, 2);
-    // theme-aware colors: brighter steps on the dark ground
-    let C;
-    const recolor = () => {
-      const dark = document.documentElement.getAttribute("data-theme") === "dark";
-      C = dark
-        ? { link:"116,166,235", linkA:.2,  dot:"rgba(116,166,235,.5)", dotG:"rgba(52,204,150,.5)"  }
-        : { link:"42,120,214",  linkA:.26, dot:"rgba(42,120,214,.5)",  dotG:"rgba(27,175,122,.55)" };
-    };
-    recolor();
-    window.__particlesRecolor = recolor;
-    function resize(){
-      W = window.innerWidth; H = window.innerHeight;
-      cv.width = W * DPR; cv.height = H * DPR;
-      cv.style.width = W + "px"; cv.style.height = H + "px";
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      const n = Math.max(34, Math.min(110, Math.round(W * H / 17000)));
-      pts = Array.from({length: n}, () => ({
-        x: Math.random() * W, y: Math.random() * H,
-        vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4,
-        g: Math.random() < .22                        // some green, mostly blue
-      }));
+  // Prepare the illustrated chapters just before the reader leaves the harbour.
+  const ready=()=>document.documentElement.classList.add("coast-ready");
+  // Let pointing at a control warm up its next image without loading both themes on entry.
+  if(!navigator.connection?.saveData){
+    const requested=new Set();
+    function prepare(event){
+      const control=event.target.closest("#themeBtn,.map-toggle,.map-tag.academy,.st-invite,.show-guide");
+      if(!control)return;
+      const night=document.documentElement.dataset.theme==="dark";
+      const width=matchMedia("(max-width:720px)").matches?"small":"wide";
+      const asset=control.id==="themeBtn"?"bay-"+(night?"day":"night")+"-"+width:
+        control.matches(".show-guide")?"friends-grown":
+        control.matches(".st-invite")?"chapters":"trail-"+(night?"night":"day");
+      if(requested.has(asset))return;
+      requested.add(asset);
+      const img=new Image();
+      img.decoding="async";
+      img.src="/images/"+asset+".webp";
     }
-    resize();
-    window.addEventListener("resize", resize);
-    const LINK = 130;
-    let running = true;
-    document.addEventListener("visibilitychange", () => {
-      running = !document.hidden;
-      if(running) requestAnimationFrame(frame);
-    });
-    function frame(){
-      if(!running) return;
-      ctx.clearRect(0, 0, W, H);
-      for(const p of pts){
-        p.x += p.vx; p.y += p.vy;
-        if(p.x < 0) p.x = W; else if(p.x > W) p.x = 0;
-        if(p.y < 0) p.y = H; else if(p.y > H) p.y = 0;
-      }
-      ctx.lineWidth = 1;
-      for(let a = 0; a < pts.length; a++){
-        for(let b = a + 1; b < pts.length; b++){
-          const dx = pts[a].x - pts[b].x, dy = pts[a].y - pts[b].y;
-          const d = Math.hypot(dx, dy);
-          if(d < LINK){
-            ctx.strokeStyle = "rgba(" + C.link + "," + ((1 - d / LINK) * C.linkA).toFixed(3) + ")";
-            ctx.beginPath(); ctx.moveTo(pts[a].x, pts[a].y); ctx.lineTo(pts[b].x, pts[b].y); ctx.stroke();
-          }
-        }
-      }
-      for(const p of pts){
-        ctx.fillStyle = p.g ? C.dotG : C.dot;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 2.1, 0, Math.PI * 2); ctx.fill();
-      }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  })();
-
-  // ---- Scroll entrance: gentle one-time fade-up per section (JS-added, so
-  //      no-JS visitors and reduced-motion users always see everything) ----
-  (function fadeUp(){
-    if(!("IntersectionObserver" in window)) return;
-    const els = ["writing","how-i-work","open-source","career","project-map","skills"]
-      .map(id => document.getElementById(id)).filter(Boolean);
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
-    }), { rootMargin: "0px 0px -6% 0px", threshold: 0 });
-    const vh = window.innerHeight;
-    els.forEach(el => {
-      el.classList.add("fx");
-      if(el.getBoundingClientRect().top < vh * 0.92) el.classList.add("in"); // in view at load: no entrance
-      else io.observe(el);
-    });
-  })();
+    for(const event of ["pointerover","focusin","pointerdown"])document.addEventListener(event,prepare,{passive:true});
+  }
+  if("IntersectionObserver" in window){
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting)){observer.disconnect();ready()}
+    },{rootMargin:"240px 0px"});
+    document.querySelectorAll(".region").forEach(el=>observer.observe(el));
+  }else ready();
 
 })();
 </script>

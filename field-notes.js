@@ -563,8 +563,8 @@
     progress=read();if(!e.newValue)cases.reset();paintOutside();
     if(book.open)paint();
   });
-  window.addEventListener("pageshow",()=>{
-    if(!canSave)return;
+  window.addEventListener("pageshow",e=>{
+    if(!e.persisted||!canSave)return;
     progress=read();paintOutside();if(book.open)paint();
   });
   window.addEventListener("portfolio:art",()=>{

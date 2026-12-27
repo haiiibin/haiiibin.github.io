@@ -35,7 +35,7 @@
 .chat-dock .pal-tip .pal-close {min-height:32px;width:32px;font-size:22px}
 body:has(dialog[open],#panel.open,.menu-btn[aria-expanded=true]) .chat-dock :is(.trail-pal,.pal-tip) {visibility:hidden}
 @media(min-width:1280px){
- .chat-dock .trail-pal {position:fixed;width:64px;height:70px;top:calc(var(--height,65vh) - 32px);right:clamp(6px,calc((100vw - 1268px) / 4),90px);background:none;transform:translateY(var(--lag,0));transition:transform .35s ease-out}
+ .chat-dock .trail-pal {position:fixed;width:64px;height:70px;top:-32px;right:clamp(6px,calc((100vw - 1268px) / 4),90px);background:none;transform:translate3d(0,calc(var(--height,65vh) + var(--lag,0px)),0);transition:transform .35s ease-out}
  .chat-dock .trail-pal.following {transition-duration:.11s}
  .trail-pal canvas {width:61px}
  .trail-pal i {top:0;right:0;width:20px;height:20px;font-size:14px;line-height:17px}
@@ -152,3 +152,36 @@ html:has(#snowcap-run[open]) {overflow:hidden}
  .sc-controls {gap:4px}
  #snowcap-run .sc-controls button {padding:7px;font-size:13px;min-width:auto}
 }
+
+/* The heart is a one-tap alternative to dragging a gift from friend to friend. */
+.vista .wild {touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
+.vista .wild canvas {pointer-events:none;transform-origin:50% 85%}
+.cove-play {position:absolute;top:62%;left:59%;translate:-50% -50%;z-index:2;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;min-width:44px;padding:0;background:transparent;border:none;cursor:pointer}
+.cove-play>svg {width:29px;height:29px;filter:drop-shadow(0 2px 0 #3d233b7d) drop-shadow(0 0 4px #fff9c8)}
+.cove-play span {position:absolute;bottom:95%;white-space:nowrap;padding:5px 9px;border-radius:9px;background:#fffce8;border:2px solid #173946;box-shadow:0 2px #173946;color:#193843;font:700 13px system-ui;opacity:0;pointer-events:none}
+.cove-play:focus-visible span {opacity:1}
+.cove-play:focus-visible {outline:2px solid #fff59e;outline-offset:1px;border-radius:50%}
+.cove-play:active>svg {scale:.89}
+.cove-stage {position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;contain:strict}
+.cove-item {position:absolute;left:0;top:0;display:block;width:clamp(23px,2.55vw,40px);aspect-ratio:1;filter:drop-shadow(0 2px 1px #11233f66) drop-shadow(0 0 4px #ffffbb)}
+.cove-item svg {width:100%;height:100%;display:block}
+.cove-item.thanks {width:clamp(18px,1.75vw,26px)}
+.cove-item.spark {width:clamp(10px,.92vw,16px);filter:none}
+.cove-item.moon {filter:hue-rotate(139deg) drop-shadow(0 0 4px #8cfaff)}
+.vista .cove-target canvas {filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px #fff578)}
+.vista[data-playing] .cove-play {opacity:0;pointer-events:none}
+.vista[data-playing] .wild canvas {animation:none}
+.vista.offshore *,body:has(dialog[open]) .vista * {animation-play-state:paused!important}
+@media(hover:hover) {
+  .cove-play:hover span {opacity:1}
+  .cove-play:hover>svg {scale:1.14}
+}
+@media(max-width:720px) {
+  .cove-play {left:40%;top:59%}
+  .cove-play>svg {width:23px;height:23px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .cove-play>svg {animation:cove-beat 4.1s ease-in-out infinite}
+  @keyframes cove-beat {0%,12%,25%,100%{transform:none}6%,18%{transform:translateY(-3px) scale(1.1)}}
+}
+@media print { .cove-play,.cove-stage {display:none!important} }

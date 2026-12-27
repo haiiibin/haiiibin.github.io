@@ -107,21 +107,35 @@
   document.addEventListener("pointerdown",e=>{if(!tip.hidden&&!tip.contains(e.target)&&!pet.contains(e.target))dismiss()});
   document.addEventListener("keydown",e=>{if(!tip.hidden&&e.key==="Escape"){e.preventDefault();dismiss(true)}});
   tip.addEventListener("focusout",e=>{if(e.relatedTarget&&!tip.contains(e.relatedTarget)&&e.relatedTarget!==pet)dismiss()});
+  // Read positions only when the layout changes, never once per landmark per scroll.
+  let bounds=[],endY=0;
+  function measure(){
+    const y=scrollY;
+    bounds=list.map(el=>{
+      const r=el.getBoundingClientRect();
+      return {top:r.top+y,height:Math.max(1,r.height)};
+    });
+    endY=document.documentElement.scrollHeight;
+    queue();
+  }
+  const changes=new ResizeObserver(measure);
+  for(const el of [...list,$(".wrap"),$("#top"),$(".harbour-belt")])changes.observe(el);
   function track(){
     frame=0;
     const delta=scrollY-previousY;previousY=scrollY;
-    const limit=innerHeight*.42;
+    if(!bounds.length)return;
+    const limit=scrollY+innerHeight*.42;
     let at=-1;
-    list.forEach((el,i)=>{if(el.getBoundingClientRect().top<=limit)at=i});
-    if(scrollY+innerHeight>=document.documentElement.scrollHeight-8)at=list.length-1;
+    for(let i=0;i<bounds.length&&bounds[i].top<=limit;i++)at=i;
+    if(scrollY+innerHeight>=endY-8)at=list.length-1;
     const lesson=$(".st-game")?.getBoundingClientRect();
     const visible=!rest&&at>=0&&!(lesson&&lesson.top<innerHeight*.75&&lesson.bottom>innerHeight*.28);
     if(pet.hidden===visible)pet.hidden=!visible;
-    if(!visible){dismiss();current=-1;return}
+    if(!visible){if(current!==-1)dismiss();current=-1;return}
     const moved=current!==at;
     if(!reduced.matches&&innerWidth>=1280){
-      const r=list[at].getBoundingClientRect();
-      const fraction=Math.min(1,Math.max(0,(limit-r.top)/Math.max(1,r.height)));
+      const r=bounds[at];
+      const fraction=Math.min(1,Math.max(0,(limit-r.top)/r.height));
       pet.style.setProperty("--height",Math.round(innerHeight*(.64-.18*Math.sin(Math.PI*fraction)))+"px");
     }else pet.style.removeProperty("--height");
     if(moved){current=at;pet.dataset.area=String(at);dismiss()}
@@ -154,10 +168,10 @@
   }
   pet.hidden=true;
   window.addEventListener("scroll",queue,{passive:true});
-  window.addEventListener("resize",queue);
+  window.addEventListener("resize",measure);
   window.addEventListener("storage",e=>{if(e.key===restKey||!e.key){rest=resting();update()}});
   window.addEventListener("portfolio:clear-roles",()=>sleep(false));
-  window.addEventListener("pageshow",e=>{if(e.persisted)rest=resting();update()});
+  window.addEventListener("pageshow",e=>{if(e.persisted){rest=resting();update();measure()}});
   for(const ev of ["portfolio:progress","portfolio:stars","portfolio:snow"])window.addEventListener(ev,update);
   update();
   if(location.hash==="#snowcap")window.snowcap.open(peak);

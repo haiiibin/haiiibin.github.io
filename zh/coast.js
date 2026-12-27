@@ -219,20 +219,15 @@ window.portfolioArt = (() => {
     ["Nightcrest","它在末班车上方展开翅膀，每一点金色都标着回家路上的一站。","#41c5bd"]
   ];
 
- // Each pair is indexed by the same field number, with the original form first.
- const atlas=new Image();
- const atlasURL=new URL('../harbour-friends.webp',document.currentScript.src);
- const frames=[
-   [56,65,230,250], [337,25,371,305],
-   [739,82,295,213], [1054,32,384,304],
-   [55,422,216,203], [335,368,378,288],
-   [757,422,225,218], [1051,361,356,322],
-   [41,771,220,208], [327,707,365,306],
-   [754,762,204,217], [1016,702,426,347]
- ];
- atlas.decoding='async';
- atlas.fetchPriority='low';
- atlas.onload=()=>window.dispatchEvent(new Event('portfolio:art'));
+ // Each strip contains six square cells. Only request the grown strip when used.
+ const strips=["base","grown"].map(form=>{
+   const image=new Image();
+   image.decoding="async";
+   image.fetchPriority=form==="base"?"low":"auto";
+   image.onload=()=>window.dispatchEvent(new Event("portfolio:art"));
+   return {image,url:new URL("/images/friends-"+form+".webp",document.currentScript.src).href};
+ });
+ const painted=new WeakMap();
 
  // Keep the small hand-drawn sprites available while the atlas loads or is offline.
  const creatures = [
@@ -251,16 +246,22 @@ window.portfolioArt = (() => {
  ];
  function creature(canvas,id,silhouette=false,evolved=false){
    const ctx=canvas.getContext('2d'), rec=creatures[id];
-   if(!atlas.src)atlas.src=atlasURL.href;
-   if(atlas.complete&&atlas.naturalWidth){
-     const [x,y,w,h]=frames[id*2+Number(evolved)], size=320;
-     const scale=size/Math.max(w,h);
+   const {image:atlas,url}=strips[Number(evolved)];
+   if(!atlas.src)atlas.src=url;
+   const loaded=atlas.complete&&atlas.naturalWidth>0;
+   const tint=silhouette?getComputedStyle(canvas).color:"";
+   const key=id+":"+Number(evolved)+":"+Number(loaded)+":"+tint;
+   const size=loaded?320:28;
+   if(painted.get(canvas)===key&&canvas.width===size&&canvas.height===size)return;
+   painted.set(canvas,key);
+   if(loaded){
+     const cell=atlas.naturalHeight;
      canvas.width=canvas.height=size;
-     ctx.imageSmoothingQuality='high';
-     ctx.drawImage(atlas,x,y,w,h,(size-w*scale)/2,(size-h*scale)/2,w*scale,h*scale);
+     ctx.imageSmoothingQuality="high";
+     ctx.drawImage(atlas,id*cell,0,cell,cell,0,0,size,size);
      if(silhouette){
        ctx.globalCompositeOperation='source-in';
-       ctx.fillStyle=getComputedStyle(canvas).color;
+       ctx.fillStyle=tint;
        ctx.fillRect(0,0,size,size);
        ctx.globalCompositeOperation='source-over';
      }
@@ -273,7 +274,7 @@ window.portfolioArt = (() => {
    rec.pixels.forEach((row,y)=>{
      [...row].forEach((p,x)=>{
        if(p==='.'){return;}
-       ctx.fillStyle=silhouette?getComputedStyle(canvas).color:palette[p];
+       ctx.fillStyle=tint||palette[p];
        ctx.fillRect(x,y+y0,1,1);ctx.fillRect(27-x,y+y0,1,1);
      });
    });

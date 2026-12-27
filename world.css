@@ -7,7 +7,7 @@ html:not(.island-ready) .play, [hidden] {display:none!important}
   --plane:#fbfaf2;--surface:#fffef7;--ink:#163441;--ink2:#3c5460;--muted:#54686e;
   --exp:#197b79;--exp-strong:#06695e;--proj:#119877;--exp-wash:#ddefdf;--proj-wash:#d4efe5;
   --hair:#d4dccf;--axis:#92aaa4;--chip:#fffef7;--chip-ink:#324d52;--send:#146557;--on-send:#fffef5;
-  --bay:url("bay-day.webp");--map:url("trail-day.webp");--letter-shadow:#fff2b2;
+  --bay:url("images/bay-day-wide.webp");--map:url("images/trail-day.webp");--letter-shadow:#fff2b2;
   --edge:#123e40;--sand:#ffcc59;--mint:#e7f2e3;--paper:#fffdf1;
   --game-font:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   --book-font:Georgia,"Iowan Old Style",serif;
@@ -18,7 +18,7 @@ html:not(.island-ready) .play, [hidden] {display:none!important}
   --plane:#0e1c2a;--surface:#152939;--ink:#fdf3d8;--ink2:#ccdbe2;--muted:#abc1ca;
   --exp:#70d9c0;--exp-strong:#8ae6ce;--proj:#46d9be;--exp-wash:#1d3d43;--proj-wash:#153e4b;
   --hair:#2e4858;--axis:#436678;--chip:#193343;--chip-ink:#dcf3ec;--send:#8be5c7;--on-send:#122936;
-  --bay:url("bay-night.webp");--map:url("trail-night.webp");--letter-shadow:#28546a;
+  --bay:url("images/bay-night-wide.webp");--map:url("images/trail-night.webp");--letter-shadow:#28546a;
   --edge:#071726;--sand:#ffd573;--mint:#183740;--paper:#132738;
 }
 html {scroll-padding-top:8px}
@@ -36,7 +36,7 @@ button {touch-action:manipulation}
 .mark canvas,.chat-head canvas,.post-office canvas {display:block;width:100%;height:auto;image-rendering:pixelated}
 .topbar .navlinks {justify-content:center;gap:clamp(16px,2.55vw,36px)}
 .topbar a {font-size:15px;font-weight:550;line-height:1.5;color:var(--ink2)}
-.topbar a[aria-current=true] {color:var(--exp-strong)}
+.topbar a[aria-current=true] {color:var(--exp-strong);font-weight:550}
 .topbar .profile-link {display:inline-flex;align-items:center;gap:7px;color:var(--exp-strong)}
 .profile-link svg {width:17px;height:17px}
 .guide-key,.theme-btn {
@@ -82,7 +82,7 @@ button {touch-action:manipulation}
   .welcome-line canvas,.greeted .leader canvas {animation:coast-hop .48s steps(6)}
   .greeted .ridge canvas {animation:coast-hop .48s .12s steps(6)}
 }
-.vista {position:relative;min-height:460px;height:42vw;max-height:830px;width:100%;background:var(--bay) center/100% 100% no-repeat;align-self:stretch}
+.vista {position:relative;min-height:460px;height:42vw;max-height:830px;width:100%;background-image:var(--bay),var(--bay-preview);background-position:center;background-size:100% 100%;background-repeat:no-repeat;align-self:stretch}
 .vista:before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#dbf8f6a1 0%,#d8f6f686 27%,#c8f1f100 44%);pointer-events:none;mask-image:linear-gradient(#000 50%,#0009 79%,transparent 97%)}
 [data-theme=dark] .vista:before {background:linear-gradient(90deg,#06173a52 0%,#07173b34 29%,transparent 43%)}
 .map-tag {
@@ -106,8 +106,8 @@ button {touch-action:manipulation}
 .ridge {left:44%;bottom:1%;width:7%}
 @media(prefers-reduced-motion:no-preference){
   .wild:hover canvas,.wild:focus-visible canvas {animation:coast-hop .45s steps(6)}
-  .fly:not(:hover) canvas {animation:drift 4.8s ease-in-out infinite}
-  @keyframes drift {0%,100%{translate:0 0}50%{translate:0 -7px}}
+  .fly:not(:hover) canvas {animation:friend-hover 4.8s ease-in-out infinite}
+  @keyframes friend-hover {0%,100%{translate:0 0}50%{translate:0 -7px}}
 }
 .harbour-belt {background:var(--paper);border-block:2px solid var(--edge);box-shadow:0 3px 0 var(--hair)}
 .belt-inner,.expedition,.expedition button,.party,.shell-count {display:flex;align-items:center}
@@ -306,7 +306,7 @@ body:has(.chat-dock):not(:has(dialog[open],#panel.open))::after {height:62px;bac
 /* Each panorama occupies one quarter of the chapter artwork. */
 .region,.reading .journal-cover {
   --row:0.3%;--framing:58%;
-  background-color:#0a243b;background-image:linear-gradient(90deg,#071a2bd9,#08132c66 34%,transparent 58%),url("chapters.webp");
+  background-color:#0a243b;background-image:linear-gradient(90deg,#071a2bd9,#08132c66 34%,transparent 58%),var(--chapters,url("images/chapters.webp"));
   background-size:100% 100%,auto 408%;background-position:0 0,var(--framing) var(--row);
   background-repeat:no-repeat;color:#fff9d9;border:2px solid #142f3a;border-radius:14px;overflow:hidden;
   min-height:124px;aspect-ratio:8.1;width:100%;isolation:isolate
@@ -445,7 +445,7 @@ html:not(.island-ready) .career li {padding:15px 0}
   .at-stop {display:block;padding-bottom:6px}
   .at-stop button {min-height:40px}
   .at-stop .c-gist {font-size:14px}
-  .region {gap:7px 12px;margin-bottom:22px;--framing:57%;min-height:114px;background-image:linear-gradient(90deg,#051626d9,#08152c75 44%,transparent 86%),url("chapters.webp")}
+  .region {gap:7px 12px;margin-bottom:22px;--framing:57%;min-height:114px;background-image:linear-gradient(90deg,#051626d9,#08152c75 44%,transparent 86%),var(--chapters,url("images/chapters.webp"))}
   .region .wild {width:60px}
   .region>span {font-size:22px}
   .region .quest {padding:7px 9px;font-size:13px;gap:6px}
@@ -541,3 +541,44 @@ html:not(.island-ready) .career li {padding:15px 0}
   .trail-stop {display:block;border:none;padding:0;background:none;text-align:left}
   #career .at-stop[hidden],.at-stop,.c-gist {display:block!important}
 }
+
+@media screen {
+  /* Keep the navigation, welcome and collection strip still during hydration. */
+  html.js:not(.island-ready) .home-world :is(.guide-key,.expedition,.map-toggle,.field-island) {display:flex!important;visibility:hidden}
+  html.js .home-world .atlas-start[hidden] {display:flex!important;visibility:hidden}
+  .home-world .chat-dock:has(.chat-badge) {visibility:hidden}
+  html.js:not(.island-ready)[data-arrival] .welcome {display:block!important}
+  html.js:not(.island-ready)[data-arrival] .welcome+.hero-actions {display:none}
+  html.js:not(.island-ready)[data-home-stars]:not([data-arrival]) .hero-copy:after {content:"";display:block;height:90px}
+  html.js:not(.island-ready)[data-home-lift]:not([data-home-stars],[data-arrival]) .hero-copy:after {content:"";display:block;height:46px}
+  html.js:not(.island-ready) .home-world [data-icon]:empty {width:20px;height:20px}
+  html.js:not(.island-ready) .home-world .profile-link [data-icon] {width:17px;height:17px}
+  html.js:not(.island-ready) .home-world .party {width:clamp(182px,18vw,254px)}
+  html.js:not(.coast-ready) .home-world {--chapters:var(--chapter-preview)}
+  html.js.coast-ready .home-world .region {
+    --chapters:url("images/chapters.webp"),var(--chapter-preview);
+    background-size:100% 100%,auto 408%,auto 408%;
+    background-position:0 0,var(--framing) var(--row),var(--framing) var(--row);
+  }
+  .home-world #top :is(.title,.subtitle) {animation:none}
+  .home-world .eyebrow {animation:none}
+  .home-world {background-image:radial-gradient(circle at 26px 35px,#36929838 1.5px,transparent 2px),radial-gradient(circle at 118px 101px,#3689b62c 1.5px,transparent 2px);background-size:183px 148px,237px 188px}
+}
+@media (max-width:720px){
+  :root {--bay:url("images/bay-day-small.webp")}
+  [data-theme=dark] {--bay:url("images/bay-night-small.webp")}
+  html.js:not(.island-ready) .home-world .party {width:calc(6 * clamp(22px,6.45vw,34px) + 20px)}
+  html.js:not(.island-ready)[data-home-stars]:not([data-arrival]) .hero-copy:after {height:73px}
+}
+@media (max-width:410px) {
+  html.js:not(.island-ready) .home-world .party {width:152px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .home-world .transcript pre.read {animation:lines-in .32s steps(8,end)}
+  @keyframes lines-in {from{clip-path:inset(0 0 87%)}to{clip-path:inset(0)}}
+}
+
+/* previews:start */
+:root {--bay-preview:url("data:image/webp;base64,UklGRkwBAABXRUJQVlA4IEABAABwCACdASowABQAPt1kqk+opSOiKqgBEBuJbACdMxyBf5zxALhvfD0nnmQUysl2jGGQZ6gOplPHTk56AMb2UQ90UbW5PhU1HvzQjIhAAP73BmLOIoyweV1RvwdjSUyzs98Pc48GX/+Ej0lWKQjI2z1ja5B6gj9HdB0r/0tswvZWt9eRIObtWFj8dE1XFBRFGca6sksXUhd2KfVcYpJ3i/pZoW2eaV8q9CYpmzEvX3D3Nc7wOOY6ufE3330OAPXGU7J8+PlsPVKKge7GTIPrQKxxAAPMNUYYYi3OI5HpaKvVhhjGhptc3FaXbPsqWdZifhizn0ndNHTy1K5F5BTKDAbkulkHOkN+OZfiZRvXb64Dbpm9M+q3KTFIiEcrcUn8IJlaa04TAZa6/Z53vmrWcoRX+v53KRYJpnhNn6VuPQAAAA==");--chapter-preview:url("data:image/webp;base64,UklGRrIDAABXRUJQVlA4IKYDAABwEgCdASpIACQAPtFQoU2oJCKiLN1aqQAaCWwAqSbtCVyRbX2Ggzf3RiJ9Hm2454bTcY/XxLtJ2ZfKmcXuUFf3eZtIXJ8hWvCEL5uzjiuVThwYUcNcAiFwKj1KTzYco/6+78N0k1fa+AxefZkng2odmObLNxbGm168LM50khjkGS/gmAZ7h0yVXqGqeJSkCow1pJSLWHJjXIrhRgAA/v2eND4mTLBxfdNNOhiXmV9FtebBvX7INco2i6tWYK7DIgiP6oSywxqBuJY8QszWkGtW1fDf4zBR/QtbbmmIOJkMSDqXzhZ7gfLD9q4kyYGTf/AS9FPkTHno7+e8GY0QBCM5K8pN7LrWDXIN0SjcAel1b1YZb1gUyxxOynxfYxrm1Q7fOTbdWRKM3MlQx27bIU4168WdYQoTW4gY6X/3OXAfMv5LE0AwNrxlo0RZLbZ5MRwL8yTLox3Gj3VOwb6XDRqoC6z/aYyhY4wqp4sahHBZXaY8uZm1qXAf770UZUZVvyyb/9fHHV9G5OFDqfVwm6DkH3wTMenp5jIm+rtvYuWrFJK+8snze4noi6+ZK0lxCeZJ7PFp4IrpOJi8ZkADo+4OdPJJombVN8aLAJowFtT6/vD+BvTlBn352H8EvB8HXS5u7v9oOUFA+Tx6j5E26RV/Kl3zTQ/TRgDBNrBKhM4yJ1IWHsdDxo+9cIlDaHpLd15QM8nwO3il5dVbmo81IDipA6wu/T6WQlcjkFOBb3x++EL4wSCx6rmBDZh33WBYrwDI8iqZyHa2vZlpCH7QWmGzzc5zLE13x4ciz7In0zAnb0BNX8PuPxn0MXG7I52XuyddqExu2bcC74WOUi8Kz7JX6OV7MAjhHt9CFRKdzrby01/CgOBJiCMu1G1T1Mj6zixkeD5FcLOv0yCbiqlV45ucc9QmYEIk+co9drSuh5ypMrCq1KP80QFh55sVtsLAcPOpyVWYAa/fjfMwEmzkAkB4Roi/sZgSo0eeejfxCaa01B+18pXbXGspEgeK5nrb7aZLb4FACC7lNCfnMDrrMDZm2VnO+EBkIEJF8OFjFVjIz/aYGn3KyXOGfiUA33quK5J/TPb3tWz7qXwkl/47MmmnPjBYoh1TKTATj/Qg1zwWitKMsr+plt1CN9U0yNkurlzspsXk0wYpmR/Nyg2XSuxtw1Zcg4oILkHaPaDErQ3dCfUCnI0L46pdD7CRPYDCBPcpDG4N089r+0Ash4FBE507p4zaOAAA")}
+[data-theme=dark] {--bay-preview:url("data:image/webp;base64,UklGRg4BAABXRUJQVlA4IAIBAABwBgCdASowABQAPt1kq1CopSOiqrgIARAbiWoApzUFGAI+91FWI2rpuxxChK+cX/JuzwXNTLgLIaHBj4AA/vvZgP3n1fK8J+KHmt8q80vctUlvq2hgU6xxAeeHgDtDl5PiYuJM6/74cn6j+D7WQx829ExziqAu/i17tRFiuGDUo/ETw2wZF6iErbksYPM/1H75XIM3KgnpmXqzHw+hlXPjiPx79MYEOlFsB8jfSjA+u2H+VIeHzQ52n5ckvJH4EvmzAmmmzKSXmiBiQV9EApz4VCtyGASjgFzBvtoQsyhZP2xcrcwVwC9AuC0wU9Jn2K/wEOpFDXBDlE34tC+X8oaVwAA=")}
+/* previews:end */

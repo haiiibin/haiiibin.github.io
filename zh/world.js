@@ -20,29 +20,6 @@
     i.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20">'+glyphs[i.dataset.icon]+'</svg>';
   });
 
-  // Hand-lettered pixel wordmark. Keep the actual name for selection and assistive tech.
-  const title=$("#top .title");
-  if(title){
-    const letters={
-      A:["001111100","011111110","111000111","111000111","111000111","111111111","111111111","111000111","111000111","111000111","111000111"],
-      l:["1110","1110","1110","1110","1110","1110","1110","1110","1110","1111","0111"],
-      e:["00000000","00000000","00000000","01111110","11111111","11000011","11111111","11111111","11000000","11111110","01111110"],
-      n:["00000000","00000000","00000000","11011110","11111111","11100111","11100111","11100111","11100111","11100111","11100111"],
-      Y:["111000111","111000111","111000111","011101110","011101110","001111100","000111000","000111000","000111000","000111000","000111000"],
-      u:["00000000","00000000","00000000","11100111","11100111","11100111","11100111","11100111","11100111","11111111","01111011"]
-    };
-    let x=0,word="";
-    for(const char of title.textContent){
-      if(char===" "){x+=4;continue;}
-      const rows=letters[char];
-      rows.forEach((row,y)=>{
-        for(const run of row.matchAll(/1+/g))word+="M"+(x+run.index)+" "+y+"h"+run[0].length+"v1h-"+run[0].length+"z";
-      });
-      x+=rows[0].length+1;
-    }
-    title.innerHTML='<span class="sr-only">Allen Yu</span><svg viewBox="0 0 '+x+' 12" aria-hidden="true" shape-rendering="crispEdges"><path d="'+word+'" fill="var(--letter-shadow)" transform="translate(0 0.8)"/><path d="'+word+'" fill="currentColor"/></svg>';
-  }
-
   // Only greet a visitor arriving at the front door. Section and guide links go straight through.
   const welcome=$(".welcome");
   function greet(){
@@ -372,6 +349,7 @@
   document.documentElement.classList.add("island-ready");
   window.addEventListener("portfolio:progress",paint);
   greet();
+  delete document.documentElement.dataset.arrival;
   paint();
   if(trail){
     window.addEventListener("hashchange",followStop);

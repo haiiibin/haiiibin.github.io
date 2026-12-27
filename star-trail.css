@@ -56,7 +56,7 @@
 .st-rail.aligned .st-aim {filter:drop-shadow(0 0 6px #fff4b4)}
 .st-won .st-rail {visibility:hidden}
 /* Open crates. */
-.st-shed,.st-dome {position:absolute;inset:0;background:linear-gradient(0deg,#06182ec2,transparent 69%),url("/chapters.webp") 69% 33.48% / auto 408% no-repeat}
+.st-shed,.st-dome {position:absolute;inset:0;background:linear-gradient(0deg,#06182ec2,transparent 69%),url("/images/chapters.webp") 69% 33.48% / auto 408% no-repeat}
 .st-crates {position:absolute;inset:22% 7% 6%;display:grid;grid-template-columns:repeat(3,minmax(0,123px));gap:6px 3%;justify-content:center;align-content:center;justify-items:center}
 .st-game .st-box {position:relative;min-width:0;width:min(100%,13vw,123px);aspect-ratio:40/34;border:0;padding:0;background:none;filter:drop-shadow(0 4px 0 #081927a1);font:900 22px/1 var(--game-font)}
 .st-box svg {display:block;width:100%}
@@ -67,7 +67,7 @@
 .st-won .st-box:not(.open) {opacity:.46}
 .st-won .st-box.open {filter:drop-shadow(0 0 12px #ffec78)}
 /* A trace can be made with a finger, click by click, or with the keyboard. */
-.st-dome {background:radial-gradient(ellipse at center,#071735d9 1%,#0e2047aa 30%,#11275033 64%,transparent),url("/chapters.webp") 67% 99.7% / auto 408% no-repeat}
+.st-dome {background:radial-gradient(ellipse at center,#071735d9 1%,#0e2047aa 30%,#11275033 64%,transparent),url("/images/chapters.webp") 67% 99.7% / auto 408% no-repeat}
 .st-chart {position:absolute;left:50%;top:16%;height:80%;aspect-ratio:1.07;max-width:98%;transform:translateX(-50%);touch-action:none;user-select:none}
 .st-chart>svg {position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 7px #ffe876);pointer-events:none}
 .st-game .st-node {position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);height:48px;width:48px;border:0;background:none;padding:0;border-radius:50%}
