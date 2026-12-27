@@ -22,7 +22,7 @@
 .peak-route:hover {background:#ffe699}
 .hero-copy:has(.welcome:not([hidden])) .peak-route {display:none}
 .pal-resume {font-size:13px;text-decoration:underline;text-underline-offset:3px;min-height:32px}
-.chat-dock .trail-pal {position:relative;width:44px;flex:none;height:44px;isolation:isolate}
+.trail-pal {isolation:isolate}
 .trail-pal canvas {width:47px;height:auto;filter:drop-shadow(0 2px 1px #11263b40)}
 .trail-pal i {position:absolute;right:-2px;top:-3px;background:#ffdd75;color:#183643;border:1.5px solid #183643;border-radius:50%;min-width:17px;height:17px;font:800 12px/14px var(--game-font);text-align:center;box-shadow:0 1px #153345}
 .trail-pal[aria-expanded=true] i {visibility:hidden}
@@ -43,9 +43,11 @@ body:has(dialog[open],#panel.open,.menu-btn[aria-expanded=true]) .chat-dock :is(
  .chat-dock .pal-tip {position:fixed;left:auto;right:clamp(84px,calc(80px + (100vw - 1268px) / 4),164px);bottom:calc(100vh - var(--pal-y,65vh));width:305px}
 }
 @media(max-width:1279px) {
- .chat-dock:has(.trail-pal:not([hidden])) .field-badge {display:none}
- .chat-dock .trail-pal.following canvas {translate:0 -7px}
- .trail-pal canvas {transition:translate .18s ease-out}
+ .topbar .trail-pal {position:relative;flex:none;display:grid;place-items:center;width:39px;height:40px;margin-right:0;background:none;border:0;padding:0;cursor:pointer}
+ .topbar .trail-pal canvas {width:36px}
+ .topbar .trail-pal i {right:-1px;top:-3px;min-width:14px;font-size:10px;line-height:12px}
+ .topbar .trail-pal:not([hidden])+.brand .mark {display:none}
+ .chat-space .chat-dock .pal-tip {position:fixed;inset:74px auto auto 14px;width:min(320px,100% - 28px)}
 }
 @media(max-width:720px) {
  .coast-life>svg {width:157%}
@@ -171,7 +173,7 @@ html:has(#snowcap-run[open]) {overflow:hidden}
 .vista .cove-target canvas {filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px #fff578)}
 .vista[data-playing] .cove-play {opacity:0;pointer-events:none}
 .vista[data-playing] .wild canvas {animation:none}
-.vista.offshore *,body:has(dialog[open]) .vista * {animation-play-state:paused!important}
+.vista:is(.offshore,.at-rest) *,body:has(dialog[open]) .vista * {animation-play-state:paused!important}
 @media(hover:hover) {
   .cove-play:hover span {opacity:1}
   .cove-play:hover>svg {scale:1.14}
@@ -185,3 +187,21 @@ html:has(#snowcap-run[open]) {overflow:hidden}
   @keyframes cove-beat {0%,12%,25%,100%{transform:none}6%,18%{transform:translateY(-3px) scale(1.1)}}
 }
 @media print { .cove-play,.cove-stage {display:none!important} }
+
+/* Reunions, little shore stories and friendship milestones. */
+.reunion .welcome-line canvas {image-rendering:auto;object-fit:contain;aspect-ratio:10/9}
+.reunion .welcome-line #welcome-question {text-wrap:balance}
+.vista[data-scene] .wild {z-index:1}
+.vista[data-scene] .wild canvas {animation:none}
+.vista[data-scene] .map-tag {z-index:2}
+.vista .cove-item.rod {aspect-ratio:5/4;transform-origin:95% 84%;filter:drop-shadow(0 1px 0 #19374866)}
+.vista .cove-item.snooze {width:clamp(16px,1.6vw,24px)}
+.vista .cove-item.firefly {width:clamp(15px,1.5vw,24px);filter:drop-shadow(0 0 7px #fff94c)}
+.vista .cove-item.meteor {width:clamp(57px,7.5vw,120px);aspect-ratio:4/1;filter:drop-shadow(0 0 6px #85dfff)}
+.cove-note {position:absolute;left:63%;top:13%;translate:-50% -50%;max-width:44%;width:max-content;text-align:center;
+ background:var(--paper);color:var(--ink);padding:7px 13px;font:700 14px/1.35 system-ui;border:2px solid var(--edge);
+ border-radius:13px;box-shadow:0 3px 0 var(--edge);pointer-events:none;z-index:4}
+@media(max-width:720px){
+ .cove-note {left:50%;top:10.5%;max-width:91%;font-size:clamp(11px,3vw,14px);padding:5px 10px}
+}
+@media(print){.cove-note,.home-world .ask-compact,.topbar .trail-pal {display:none!important}}

@@ -22,11 +22,50 @@
 
   // Only greet a visitor arriving at the front door. Section and guide links go straight through.
   const welcome=$(".welcome");
+  const lastStop="allen.island-stop.v1";
+  const remember=stop=>{
+    try{localStorage.setItem(lastStop,stop)}catch{}
+  };
+  // Only remember island locations. Never store visited URLs, text, or contact information.
+  if(welcome)document.addEventListener("click",e=>{
+    const match=e.target.closest(".st-invite,.st-game,.peak-key,.peak-pass,.peak-route,#snowcap-run,.atlas-start,#careers,#skills,#skill-challenge,#project-map,#writing,#how-i-work,#open-source,.cove-play");
+    if(!match)return;
+    if(match.matches(".st-invite,.st-game"))remember("stars");
+    else if(match.matches(".peak-key,.peak-pass,.peak-route,#snowcap-run"))remember("snow");
+    else if(match.matches(".atlas-start,#careers"))remember("quests");
+    else if(match.matches("#skills,#skill-challenge"))remember("skills");
+    else if(match.matches(".cove-play"))remember("gifts");
+    else remember(match.id);
+  },true);
+  function destination(s){
+    let last="";
+    try{last=localStorage.getItem(lastStop)||""}catch{}
+    const cn=welcome.lang==="zh"||document.documentElement.lang.startsWith("zh");
+    const pick=(en,zh,selector)=>[cn?zh:en,()=>$(selector)?.click()];
+    const paths={
+      stars:pick("Star hunt","继续寻星",".st-invite"),
+      snow:pick("Snowcap","去雪山",".peak-key"),
+      quests:pick("Quests","职业挑战",".atlas-start"),
+      gifts:pick("Play together","一起玩",".cove-play")
+    };
+    if(Object.hasOwn(paths,last))return paths[last];
+    if(/^stop-[0-5]$/.test(last)){
+      const n=s.stamps.findIndex(v=>!v);
+      return pick(n<0?"Revisit":"Next stop",n<0?"重游小岛":"下一站","#"+(n<0?last:"stop-"+n)+" .trail-stop");
+    }
+    if(["skills","project-map","writing","how-i-work","open-source"].includes(last)){
+      return [cn?"接着逛":"Continue",()=>{location.hash=last}];
+    }
+    if(["1","2"].includes($(".vista").dataset.stars))return paths.stars;
+    return paths.gifts;
+  }
+  let returning=false;
   function greet(){
     if(!welcome||location.hash||$("dialog[open]"))return;
     const key="harbour.welcome.v1";
     try{
-      if(sessionStorage.getItem(key))return;
+      returning=guide.state().buddy>=0&&localStorage.getItem("allen.pal-rest.v1")!=="1";
+      if(sessionStorage.getItem(key)&&!returning)return;
       sessionStorage.setItem(key,"seen");
     }catch{
       if(performance.getEntriesByType("navigation")[0]?.type!=="navigate")return;
@@ -38,9 +77,14 @@
       $(".view-resume span").textContent="看职业履历";
     }
     welcome.hidden=false;
-    $(".explore").onclick=()=>{
+    $(".explore").onclick=event=>{
       welcome.hidden=true;
       $(".start").focus({preventScroll:true});
+      // The star trail also dismisses the welcome programmatically.
+      if(returning&&event.isTrusted&&guide.state().buddy>=0){
+        destination(guide.state())[1]();
+        return;
+      }
       const vista=$(".vista");
       vista.classList.add("greeted");
       $(".vista .ridge canvas").addEventListener("animationend",()=>vista.classList.remove("greeted"),{once:true});
@@ -116,6 +160,7 @@
   }
   function arrive(id,source){
     selected=id;
+    remember("stop-"+id);
     if(guide.state().stamps[id])renderTrail(guide.state());
     else guide.stamp(id);
     const focus=source==="pin"?$(".map-page"):rows[id];
@@ -125,7 +170,7 @@
   function showMap(open){
     $(".map-page").hidden=!open;
     $(".map-toggle").setAttribute("aria-expanded",String(open));
-    $(".map-toggle span").textContent=open?"Close":"Map";
+    $(".map-toggle span").textContent=open?"Close":"Journey map";
     $(".map-toggle").setAttribute("aria-label",open?"Close island map":"Open island map and passport");
   }
   function drawMap(){
@@ -307,7 +352,20 @@
   }
   function paint(){
     const state=guide.state(), n=count(state.friends), time=Number(state.night);
-    if(welcome&&!welcome.hidden)art.dot(welcome.querySelector("canvas"),state.night,true);
+    if(welcome&&!welcome.hidden){
+      const canvas=welcome.querySelector("canvas");
+      if(returning&&state.buddy>=0){
+        guide.draw(canvas,state.buddy);
+        const name=state.names[state.buddy];
+        const cn=welcome.lang==="zh"||document.documentElement.lang.startsWith("zh");
+        $("#welcome-question").textContent=cn?name+" 在等你！":name+" missed you!";
+        $(".explore span").textContent=destination(state)[0];
+        welcome.classList.add("reunion");
+      }else{
+        art.dot(canvas,state.night,true);
+        if(returning){welcome.hidden=true;returning=false}
+      }
+    }
     for(const c of [brand,mail,dot])if(c)art.dot(c,state.night,false,null,n===6&&count(state.shells)===3);
     $(".guide-key b").textContent=n+"/6";
     $(".guide-key").setAttribute("aria-label","Field guide, "+n+" of 6 friends");

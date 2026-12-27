@@ -111,6 +111,7 @@
           <div class="type"></div>
           <h2></h2>
           <p class="story"></p>
+          <div class="friendships" hidden></div>
           <div class="growth" hidden>
             <canvas width="15" height="13" aria-hidden="true"></canvas>
             <span></span>
@@ -148,6 +149,51 @@
   const shellNames = ["潮汐","珊瑚","霜雪"];
   const {friends, forms} = art;
   const key = "allen.field-notes.v1";
+  const bondKey="allen.island-bonds.v1";
+  const pair=(a,b)=>a<b?String(a)+b:String(b)+a;
+  const limit=3;
+  // Keep only the fifteen possible pairs, independent of form, language and notebook XP.
+  function readBonds(){
+    const scores={};
+    try{
+      const saved=JSON.parse(localStorage.getItem(bondKey));
+      for(let a=0;a<6;a++)for(let b=a+1;b<6;b++){
+        const k=pair(a,b),v=saved?.[k];
+        if(Number.isInteger(v)&&v>0&&v<=limit)scores[k]=v;
+      }
+    }catch{}
+    return scores;
+  }
+  let scores=readBonds();
+  const friendship=(a,b)=>scores[pair(a,b)]||0;
+  function reward(ids){
+    const earned=[],seen=new Set();
+    for(let i=1;i<ids.length;i++){
+      const a=ids[i-1],b=ids[i],k=pair(a,b);
+      if(a===b||!friends[a]||!friends[b]||seen.has(k)||scores[k]===limit)continue;
+      seen.add(k);
+      scores[k]=friendship(a,b)+1;
+      if(scores[k]===limit)earned.push([a,b]);
+    }
+    if(seen.size)try{localStorage.setItem(bondKey,JSON.stringify(scores))}catch{}
+    return earned;
+  }
+  function showBonds(id){
+    const box=$(".friendships"),cn=document.documentElement.lang.startsWith("zh");
+    box.replaceChildren();
+    friends.forEach((_,other)=>{
+      const level=friendship(id,other);
+      if(!level)return;
+      const tag=document.createElement("span"),mark=document.createElement("b");
+      mark.textContent="♥".repeat(level)+"♡".repeat(limit-level);
+      mark.setAttribute("aria-hidden","true");
+      const name=displayName(other);
+      const label=level===limit?(cn?"好友 · "+name:"Best friends · "+name):name+" "+level+"/"+limit;
+      tag.append(mark,label);
+      box.append(tag);
+    });
+    box.hidden=!box.childElementCount;
+  }
   const night = () => document.documentElement.dataset.theme === "dark";
   const localCase = document.querySelector("#sales-demo") ? 1 : 0;
   let index=localCase, view="notes", selected=0, hint=false, timer, opener, fromGuide=false;
@@ -411,6 +457,7 @@
     $(".profile .type").textContent="No. 0"+(selected+1)+" · "+kind+" · "+(selected%2?"夜间":"白天");
     $(".profile h2").textContent=known?displayName(selected):"你发现了 "+name+"!";
     $(".profile .story").textContent=grown(selected)?nextStory:story;
+    showBonds(selected);
     $(".befriend").textContent=!known?offer:progress.buddy===selected?"和 Dot 同行":"带上它";
     $(".secondary").textContent=fromGuide?"返回图鉴":"查看伙伴";
     $(".growth").hidden=!known;
@@ -551,21 +598,25 @@
   $(".erase").onclick=()=>{$(".confirm-erase").hidden=false;$(".erase-no").focus()};
   $(".erase-no").onclick=()=>{$(".confirm-erase").hidden=true;$(".erase").focus()};
   $(".erase-yes").onclick=()=>{
-    progress=empty();cases.reset();window.dispatchEvent(new Event("portfolio:clear-roles"));
+    scores={};progress=empty();cases.reset();window.dispatchEvent(new Event("portfolio:clear-roles"));
     // The notebook also opens on articles and tools, where the island scripts are absent.
     try {
-      for(const slot of [key,"allen.star-trail.v1","allen.snowcap.best.v1","allen.pal-rest.v1"])localStorage.removeItem(slot);
+      for(const slot of [key,bondKey,"allen.island-stop.v1","allen.star-trail.v1","allen.snowcap.best.v1","allen.pal-rest.v1"])localStorage.removeItem(slot);
     } catch {}
     paintOutside();switchTo("list");$(".dex").focus();
   };
   window.addEventListener("storage",e=>{
+    if(e.key===bondKey||e.key===null){
+      scores=readBonds();
+      if(book.open&&view==="meet")showBonds(selected);
+    }
     if(e.key!==key&&e.key!==null)return;
     progress=read();if(!e.newValue)cases.reset();paintOutside();
     if(book.open)paint();
   });
   window.addEventListener("pageshow",e=>{
     if(!e.persisted||!canSave)return;
-    progress=read();paintOutside();if(book.open)paint();
+    scores=readBonds();progress=read();paintOutside();if(book.open)paint();
   });
   window.addEventListener("portfolio:art",()=>{
     paintOutside();
@@ -607,7 +658,7 @@
   // The trail, project pages and guide share one notebook and one set of portraits.
   window.harbourGuide={
     state:()=>({...structuredClone(progress),canSave,night:night(),names:friends.map((_,id)=>displayName(id))}),
-    draw:drawFriend,
+    draw:drawFriend,friendship,reward,
     // One completion per habitat. Shells and career badges keep their own rules.
     train(id){
       if(!Number.isInteger(id)||id<0||id>=progress.skills.length||progress.skills[id])return false;

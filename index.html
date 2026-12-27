@@ -83,48 +83,49 @@ document.documentElement.classList.add("js");
   document.head.append(bay);
   // Reserve the welcome area before the deferred scripts run.
   try {
-    if(!location.hash&&!sessionStorage.getItem("harbour.welcome.v1"))html.dataset.arrival="";
+    if(!location.hash&&(!sessionStorage.getItem("harbour.welcome.v1")||
+      (localStorage.getItem("allen.pal-rest.v1")!=="1"&&JSON.parse(localStorage.getItem("allen.field-notes.v1"))?.buddy>=0)))html.dataset.arrival="";
     if(localStorage.getItem("allen.star-trail.v1")==="3")html.dataset.homeStars="";
     if(/^[0-8]$/.test(localStorage.getItem("allen.snowcap.best.v1")||""))html.dataset.homeLift="";
   } catch {}
 })();
 </script>
-<link rel="stylesheet" href="site.css?v=harbour2">
-<link rel="stylesheet" href="chat.css">
-<link rel="stylesheet" href="field-notes.css?v=lab1">
-<link rel="stylesheet" href="world.css?v=harbour2">
-<script defer src="site.js?v=lab1"></script>
-<script defer src="portfolio.js?v=harbour2"></script>
-<script defer src="chat.js?v=atlas1"></script>
+<link rel="stylesheet" href="site.css?v=7ed3642ebb">
+<link rel="stylesheet" href="chat.css?v=3756beae1e">
+<link rel="stylesheet" href="field-notes.css?v=8a918a831a">
+<link rel="stylesheet" href="world.css?v=0760010491">
+<script defer src="site.js?v=96d0dc182b"></script>
+<script defer src="portfolio.js?v=bbf074b7ee"></script>
+<script defer src="chat.js?v=d8146653b1"></script>
 <link rel="preload" as="image" href="/images/friends-base.webp" fetchpriority="low">
-<script defer src="coast.js?v=2"></script>
-<script defer src="field-notes.js?v=harbour2"></script>
-<script defer src="world.js?v=harbour2"></script>
-<script defer src="/skills.js?v=observatory1"></script>
-<link rel="stylesheet" href="discovery.css?v=lab1">
-<script defer src="discovery.js?v=lab1"></script>
-<link rel="stylesheet" href="/star-trail.css?v=2">
-<script defer src="/star-trail.js?v=2"></script>
-<link rel="stylesheet" href="/island-life.css?v=harbour2">
-<script defer src="/snowcap.js?v=1"></script>
-<script defer src="/island-life.js?v=harbour2"></script>
-<script defer src="/island-play.js?v=1"></script>
+<script defer src="coast.js?v=e71d831cd7"></script>
+<script defer src="field-notes.js?v=2b33e5928e"></script>
+<script defer src="world.js?v=264de4f96e"></script>
+<script defer src="/skills.js?v=d27f507a05"></script>
+<link rel="stylesheet" href="discovery.css?v=60ee5f7c54">
+<script defer src="discovery.js?v=8ef3f7d697"></script>
+<link rel="stylesheet" href="/star-trail.css?v=9673135471">
+<script defer src="/star-trail.js?v=97fdd712a0"></script>
+<link rel="stylesheet" href="/island-life.css?v=fa0a45c6f0">
+<script defer src="/snowcap.js?v=cff2e55990"></script>
+<script defer src="/island-life.js?v=75c954477e"></script>
+<script defer src="/island-play.js?v=3a064d699b"></script>
 <!-- languages -->
 <link rel="alternate" hreflang="en" href="https://haiiibin.github.io/">
 <link rel="alternate" hreflang="zh-Hans" href="https://haiiibin.github.io/zh/">
 <link rel="alternate" hreflang="x-default" href="https://haiiibin.github.io/">
 <link rel="alternate" type="application/rss+xml" title="Allen Yu · English" href="https://haiiibin.github.io/feed.xml">
-<link rel="stylesheet" href="/language.css?v=reader2">
-<script defer src="/language.js?v=2"></script>
-<link rel="stylesheet" href="/roles.css?v=atlas1">
-<script defer src="/roles.js?v=atlas1"></script>
+<link rel="stylesheet" href="/language.css?v=978982b23b">
+<script defer src="/language.js?v=d24e56ed2c"></script>
+<link rel="stylesheet" href="/roles.css?v=0adcf78c24">
+<script defer src="/roles.js?v=8270998ea2"></script>
 <!-- /languages -->
 </head>
 <body class="home-world">
 <nav class="topbar" aria-label="Main">
   <div class="tb-in">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true"><canvas width="40" height="36"></canvas></span>Allen Yu</a>
-    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">Menu</button>
     <div class="navlinks" id="navlinks">
       <a href="#career">Experience</a>
       <a href="#writing">Writing</a>
@@ -179,6 +180,7 @@ document.documentElement.classList.add("js");
         <button type="button" data-book="list" aria-label="Meet the six harbour friends"><span class="party"></span><span class="party-count">0/6 friends</span></button>
         <button type="button" data-book="notes" class="shell-count"><canvas width="15" height="13"></canvas><span>0/3 shells</span></button>
       </div>
+      <div class="chat-space"></div>
       <div class="contact">
         <a class="copy-email" href="mailto:haibiny123@gmail.com">haibiny123@gmail.com</a>
         <a href="https://www.linkedin.com/in/haiiibin" target="_blank" rel="noopener">LinkedIn</a>
@@ -191,12 +193,9 @@ document.documentElement.classList.add("js");
     <div class="world-head">
       <h2 class="world-title">Experience &amp; education</h2>
       <button type="button" class="map-toggle play" aria-expanded="false" aria-controls="island-map">
-        <i data-icon="compass"></i><span>Map</span>
+        <i data-icon="compass"></i><span>Journey map</span>
       </button>
     </div>
-    <button type="button" class="atlas-start play" aria-haspopup="dialog" hidden>
-      <canvas aria-hidden="true"></canvas><span>Career map</span><small></small><b>0/6</b>
-    </button>
     <div class="trail-layout">
       <div class="map-page play" id="island-map" hidden>
         <button type="button" class="passport" aria-haspopup="dialog"><i data-icon="stamp"></i><span>Passport</span><b>0/6</b></button>
@@ -243,6 +242,9 @@ document.documentElement.classList.add("js");
       </li>
     </ol>
     </div>
+    <button type="button" class="atlas-start play" aria-haspopup="dialog" hidden>
+      <canvas aria-hidden="true"></canvas><span>Career quests</span><small></small><b>0/6</b>
+    </button>
   </section>
 
   <section id="writing" aria-labelledby="writing-heading">

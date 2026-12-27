@@ -53,7 +53,7 @@
     dock.querySelector(".chat-ask").setAttribute("aria-label","Ask about Allen or send a message");
     dock.querySelector(".chat-mail").setAttribute("aria-label","Message Allen");
     document.querySelector("#themeBtn").before(dock);
-  }else document.body.append(dock);
+  }else (document.querySelector(".chat-space")||document.body).append(dock);
   document.body.append(box);
   const $ = selector => box.querySelector(selector);
   const chat = $("#qa"), form = $("#letter"), input = $(".compose input"), log = $(".bubbles");
@@ -80,8 +80,8 @@
       "Try the voting rules, change a weighted average, cut a short storyboard or check the sales file. All four demos run in your browser.",
       "你可以试试智能体投票、加权平均成本、剪辑分镜和销售数据清洗。四个演示都直接在浏览器里运行。","lab/","Open the lab"],
     ["island",/harbour island|evol(ve|ution)|passport|shell|postcard|collect.*stamp|island trail|field guide|meet.*friend|budskip|moondrift|pipbee|lumibell|puffpeak|duskquill|精灵|进化|明信片|集章|贝壳|护照/,
-      "Open Map under Experience and choose a stop to meet a friend. Collect six stamps for a postcard. Solve the three Field notes puzzles to earn shells for evolution.",
-      "在 Experience 里点 Map，选一个地标就能盖章、结交精灵。完成 Field notes 的三个小任务可以获得进化用的贝壳。六站走完，就能带走一张有随行伙伴的明信片。","#career","Explore the island"],
+      "Open Journey map under Experience and choose a stop to meet a friend. Collect six stamps for a postcard. Solve the three Field notes puzzles to earn shells for evolution.",
+      "在“经历”里点“经历地图”，选一个地标就能盖章、结交精灵。完成 Field notes 的三个小任务可以获得进化用的贝壳。六站走完，就能带走一张有随行伙伴的明信片。","#career","Explore the island"],
 
     ["contact",/contact|联系方式|reach (him|you|allen)|get in touch|collaborat|email|e-mail|linkedin|send (a )?message|say hi|联系|留言|邮箱|合作|发消息/,
       "Use Message Allen to send a note with your reply email. Your questions here stay private. You can also connect on LinkedIn.",
@@ -245,7 +245,8 @@
       scrollToReply();
     }
   }
-  if(!professional && document.querySelector("main.reading")){
+  const home=document.querySelector(".chat-space");
+  if(!professional && (home||document.querySelector("main.reading"))){
     const trigger=document.createElement("button");
     trigger.className="ask-compact";
     trigger.type="button";
@@ -255,7 +256,14 @@
     trigger.innerHTML=icon.ask;
     trigger.onclick=()=>open(false,trigger);
     document.querySelector("#themeBtn").before(trigger);
-    document.querySelector(".reading .site-footer").before(dock);
+    if(home){
+      trigger.hidden=true;
+      // Observe the entire region below the header, including the dock on short screens.
+      const watch=new IntersectionObserver(([e])=>{
+        trigger.hidden=e.intersectionRatio>.7 || e.boundingClientRect.top>70;
+      },{rootMargin:"-60px 0px 1500px",threshold:[0,.7,1]});
+      watch.observe(home);
+    }else document.querySelector(".reading .site-footer").before(dock);
   }
   reset();
   dock.querySelector(".chat-ask").onclick=e=>open(false,e.currentTarget);
@@ -274,7 +282,7 @@
   document.addEventListener("keydown",event=>{
     if(event.key!=="/" || event.isComposing || event.altKey||event.metaKey||event.ctrlKey||
       event.target.matches("input,textarea,select,[contenteditable=true]")||document.querySelector("dialog[open],#panel.open"))return;
-    event.preventDefault();open(false,dock.querySelector(".chat-ask"));
+    event.preventDefault();open(false,document.querySelector(".home-world .ask-compact:not([hidden])")||dock.querySelector(".chat-ask"));
   });
   window.visualViewport?.addEventListener("resize",fit);
   window.visualViewport?.addEventListener("scroll",fit);

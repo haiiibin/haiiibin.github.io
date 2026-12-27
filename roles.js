@@ -47,7 +47,7 @@
   atlas.id="careers";atlas.setAttribute("aria-labelledby","atlas-title");
   atlas.innerHTML=`
     <header class="atlas-head">
-      <div><small>HARBOUR ISLAND</small><h2 id="atlas-title">${t("Career map","职业地图")}</h2></div>
+      <div><small>HARBOUR ISLAND</small><h2 id="atlas-title">${t("Career quests","职业挑战")}</h2></div>
       <button class="atlas-theme" aria-label="${t("Switch day or night","切换昼夜")}"></button>
       <button class="atlas-close" aria-label="${t("Close","关闭")}">×</button>
     </header>
@@ -90,7 +90,7 @@
     stamp.innerHTML="<canvas aria-hidden='true'></canvas>";
     stamp.onclick=()=>choose(i);stamps.push(stamp);
   });
-  const openLabel=t("Career map","职业地图");
+  const openLabel=t("Career quests","职业挑战");
   const guideLink=linkButton("role-guide",openLabel+" ↗",book.querySelector(".souvenirs"));
   const exit=$(".return-path");
   const back=exit?linkButton("role-back",openLabel,exit):null;

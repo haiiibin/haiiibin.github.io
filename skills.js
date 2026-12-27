@@ -70,10 +70,7 @@
       active=active===axis?null:axis;
       renderRadar();
       if(!active)return;
-      const dock=document.querySelector(".chat-dock")?.getBoundingClientRect();
-      const bottom=dock?.height?Math.min(innerHeight,dock.top):innerHeight;
-      const bounds=list.getBoundingClientRect();
-      if(bounds.bottom>bottom-12)list.scrollIntoView({block:"nearest",behavior:"instant"});
+      if(list.getBoundingClientRect().bottom>innerHeight-12)list.scrollIntoView({block:"nearest",behavior:"instant"});
     });
     g.addEventListener("keydown",e=>{
       if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!e.repeat)g.dispatchEvent(new Event("click"))}

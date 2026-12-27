@@ -35,7 +35,7 @@
 
   let visible=true, drag=null, timer, ambient, next=0;
   const animations=new Set();
-  const unavailable=()=>!visible||document.hidden||document.querySelector("dialog[open],#panel.open");
+  const unavailable=()=>!visible||document.hidden||document.querySelector("dialog[open],#panel.open,.menu-btn[aria-expanded=true]");
   const id=button=>Number(button.dataset.friend);
   const measure=()=>{
     const box=bay.getBoundingClientRect();
@@ -45,14 +45,17 @@
     });
   };
   function stop(){
-    clearTimeout(timer);clearTimeout(ambient);
+    clearTimeout(timer);clearTimeout(ambient);clearTimeout(hideNote);
+    note.hidden=true;
+    delete bay.dataset.scene;
     for(const motion of animations)motion.cancel();
     animations.clear();layer.replaceChildren();
     for(const b of group)b.classList.remove("cove-target");
     delete bay.dataset.playing;
+    schedule();
   }
   function animate(el,keys,duration,delay=0,easing="ease-out"){
-    const a=el.animate(keys,{duration,delay,easing,fill:"both"});
+    const a=el.animate(keys,{duration,delay,easing,fill:el.parentElement===layer?"both":"none"});
     animations.add(a);
     a.onfinish=()=>{animations.delete(a);a.cancel();if(el.parentElement===layer)el.remove()};
   }
@@ -121,8 +124,143 @@
       ],710,delay+762);
     }
     if(kind!=="greeting")spoken.textContent=captions.join(cn?"。":". ")+ (cn?"。":".");
-    timer=setTimeout(stop,reduced.matches?1900:(order.length-2)*1020+1520);
+    timer=setTimeout(()=>finish(kind,ids,order),reduced.matches?1500:(order.length-2)*1020+1520);
   }
+  // A completed, visitor-initiated exchange counts once per pair, in either direction.
+  const note=document.createElement("span");
+  note.className="cove-note";
+  note.hidden=true;
+  bay.append(note);
+  let hinted=false,hideNote,idle,turn=0;
+  const friends=()=>[[0,1],[1,2],[2,0]].filter(([a,b])=>guide.friendship(id(group[a]),id(group[b]))===3);
+  function tell(message){
+    clearTimeout(hideNote);
+    note.textContent=message;
+    note.hidden=false;
+    spoken.textContent=message;
+    hideNote=setTimeout(()=>{note.hidden=true},3400);
+  }
+  function finish(kind,ids,order){
+    stop();
+    if(kind==="greeting"){schedule(5700);return}
+    if(unavailable())return;
+    if(order.some((slot,i)=>id(group[slot])!==ids[i]))return;
+    const earned=guide.reward(ids);
+    if(kind==="exchange")try{localStorage.setItem("allen.island-stop.v1","gifts")}catch{}
+    const level=guide.friendship(ids[0],ids[1]);
+    if(earned.length){
+      const names=guide.state().names;
+      const pair=earned[0].map(n=>group.findIndex(b=>id(b)===n));
+      const who=earned[0].map(n=>names[n]).join(cn?" 和 ":" & ");
+      tell(earned.length>1?text("New friends! Beach ball unlocked.","新朋友们解锁了沙滩排球！"):
+        who+text(" are friends!"," 成为好友啦！"));
+      if(!reduced.matches)perform("volley",pair);
+    }else if(kind==="relay"&&!hinted){
+      hinted=true;
+      tell(text("Drag between friends to trade gifts","从一只精灵拖到另一只，互送礼物"));
+    }else if(level<3){
+      tell("♥".repeat(level)+"♡".repeat(3-level)+text("  "+(3-level)+" more to be friends","  再送 "+(3-level)+" 次成为好友"));
+    }else if(kind==="exchange"&&!reduced.matches){
+      perform("volley",order.slice(0,2));
+    }else{
+      tell(text("♥ Best friends","♥ 好友一起玩"));
+    }
+  }
+
+  // Short, self-contained sequences. Positions are measured once per scene.
+  const ball=icon('<circle cx="10" cy="10" r="9" fill="#fff8d5" stroke="#183944" stroke-width="2"/><path fill="#ff794f" d="M2 10Q3 2 10 2L9 8Q5 8 2 10M9 8Q16 5 18 11Q16 18 10 18Q14 12 9 8"/><path fill="#18bdb2" d="M9 8Q5 13 10 18Q3 17 2 10Q5 8 9 8"/><circle cx="9" cy="8" r="2" fill="#ffcd43"/>');
+  const fish=icon('<path fill="#ffb64e" stroke="#143545" stroke-width="1.5" d="M1 4 7 8Q13 2 19 10Q14 18 7 12L1 16 3 10Z"/><path fill="#fff2c2" d="M8 11H16L13 13H9Z"/><path fill="#173846" d="M14 8h2v2h-2z"/>');
+  const zed=icon('<path fill="#fff7c2" stroke="#243052" stroke-linejoin="round" stroke-width="1.6" d="M3 2H17V6L9 14H17V18H3V14L11 6H3Z"/>');
+  const shift=(x,y,r=0,s=1)=>"translate3d("+x+"px,"+y+"px,0) rotate("+r+"deg) scale("+s+")";
+  function perform(scene,pair){
+    if(reduced.matches||unavailable()||drag||bay.dataset.playing)return;
+    clearTimeout(idle);
+    const p=measure(),w=bay.clientWidth,h=bay.clientHeight,small=matchMedia("(max-width:720px)").matches;
+    const lift=Math.min(h*.08,34);
+    const motion=(i,frames,ms)=>animate(group[i],frames.map(([offset,x,y,r,s])=>({offset,transform:shift(x,y,r,s)})),ms,0,"ease-in-out");
+    const scatter=(at,count,delay)=>{
+      for(let i=0;i<count;i++){
+        const side=i%2?1:-1;
+        animate(token(glint,"spark"),[
+          {opacity:0,transform:pose(at.x,at.y,.35)},
+          {opacity:1,transform:pose(at.x+side*(6+i*3),at.y-lift,1.1),offset:.4},
+          {opacity:0,transform:pose(at.x+side*(12+i*5),at.y-lift*.6,.35)}
+        ],560,delay+60*i);
+      }
+    };
+    bay.dataset.scene=scene;
+    let duration=3500;
+    if(scene==="volley"){
+      const [a,b]=pair;
+      for(let pass=0;pass<4;pass++){
+        const [from,to]=pass%2?[b,a]:[a,b];
+        const d=Math.sign(p[to].x-p[from].x);
+        hop(from,d,pass*810,false,h);
+        arc(ball,p[from],p[to],pass*810+145,guide.state().night,h);
+      }
+      hop(a,1,3020,true,h);
+      scatter(p[a],5,3220);
+      duration=4160;
+    }else if(scene==="chase"){
+      const a=p[0],b=p[2],dx=b.x-a.x,dy=b.y-a.y;
+      const route=[[0,0,0,0],[.19,dx*.54,-lift,9],[.41,dx*.95,dy*.30,12],[.55,dx*.58,dy*.36,-6],[.77,-dx*.3,dy*.35,-14],[1,0,0,0]];
+      motion(0,route,3600);
+      motion(2,[[0,0,0],[.27,-dx*.08,-lift*.4,-9],[.52,-dx*.19,-lift,6],[.75,-dx*.05,0,-6],[1,0,0]],3600);
+      animate(token(glint,"firefly"),route.map(([offset,x,y])=>({
+        offset,transform:pose(a.x+x+lift*.65,a.y+y-lift*.8,1.1,offset*280),
+        opacity:offset===0||offset===1?0:1
+      })),3230,0,"ease-in-out");
+      duration=3680;
+    }else if(scene==="fishing"){
+      const a=p[1],len=Math.min(a.size*1.28,a.x*.68);
+      const rod=token('<svg viewBox="0 0 100 80"><path d="M98 68Q56 22 13 13" stroke="#173343" stroke-width="6" fill="none"/><path d="M98 68Q56 22 13 13" stroke="#ffc65c" stroke-width="3" fill="none"/><path d="M13 13V65" stroke="#fff" stroke-width="2" fill="none"/><path fill="#ff5844" stroke="#16394c" stroke-width="2" d="M8 60h10v10H8z"/><path fill="#fff" d="M9 65h8v4H9z"/></svg>',"rod");
+      rod.style.width=len+"px";
+      const cast=pose(a.x-len*.78,a.y-len*.22);
+      animate(rod,[{opacity:0,transform:cast+" rotate(25deg)"},{opacity:1,transform:cast,offset:.15},{transform:cast+" rotate(-4deg)",offset:.55},{opacity:1,transform:cast,offset:.63},{opacity:0,transform:cast+" rotate(30deg)",offset:.84},{opacity:0,transform:cast}],3600,0,"linear");
+      const x=a.x-len*1.15,y=a.y+len*.03;
+      animate(token(fish,"catch"),[{opacity:0,transform:pose(x,y,.4,-40)},{opacity:1,transform:pose(x,y-lift*.9,.91,-35),offset:.25},{opacity:1,transform:pose(x+len*.42,y-2*lift,1.14,8),offset:.52},{opacity:1,transform:pose(x+len*.72,y-lift*1.85,1.1,30),offset:.71},{opacity:0,transform:pose(a.x,a.y,.72,60)}],1120,2200,"linear");
+      scatter({x,y},4,2190);
+      hop(1,-1,2710,true,h);
+      duration=3650;
+    }else if(scene==="nap"){
+      const a=p[2];
+      motion(2,[[0,0,0],[.2,0,a.size*.09,12,.94],[.43,0,a.size*.05,10,.98],[.66,0,a.size*.1,12,.94],[.87,0,a.size*.05,10,.98],[1,0,0]],4100);
+      for(let i=0;i<3;i++){
+        const x=a.x-a.size*.26,y=a.y-a.size*.18;
+        animate(token(zed,"snooze"),[{opacity:0,transform:pose(x,y,.46)},{opacity:1,transform:pose(x-12,y-lift,.8,-7),offset:.44},{opacity:0,transform:pose(x-20,y-lift*2,1.18,8)}],1710,550+i*670);
+      }
+      duration=4200;
+    }else{
+      // Settle along the shore beneath the lighthouse. Keep landmark buttons clear.
+      const center=w*(small ? .166 : .472),horizon=h*(small ? .662 : .68);
+      const gap=w*(small ? .099 : .058);
+      for(let i=0;i<3;i++){
+        const dx=center+[0,-gap,gap][i]-p[i].x;
+        const dy=horizon+(i===0?-lift*.83:0)-p[i].y;
+        motion(i,[[0,0,0],[.15,dx*.57,dy*.58-lift,-7,.9],[.28,dx,dy,-6,.77],[.53,dx,dy-4,7,.77],[.73,dx,dy,4,.77],[.86,dx*.45,dy*.55-lift,7,.9],[1,0,0]],5600);
+      }
+      for(let i=0;i<3;i++){
+        const x=w*(small ? .78 : .86)-i*w*.084,y=h*(.07+i*.043);
+        const meteor=token('<svg viewBox="0 0 80 20"><path fill="#c2fbff" d="M0 9 79 1 19 12 4 13Z"/><path fill="#fff4ac" d="m10 0 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg>',"meteor");
+        animate(meteor,[{opacity:0,transform:pose(x,y,.5,-16)},{opacity:1,transform:pose(x-.09*w,y+.055*h,1,-16),offset:.45},{opacity:0,transform:pose(x-.25*w,y+.15*h,.6,-16)}],1130,1410+i*620,"ease-in");
+      }
+      duration=5670;
+    }
+    timer=setTimeout(stop,duration);
+  }
+  function schedule(wait=13500){
+    clearTimeout(idle);
+    if(unavailable()||reduced.matches||drag||bay.dataset.playing||bay.dataset.scene)return;
+    idle=setTimeout(()=>{
+      if(bay.querySelector(":focus-visible")||(matchMedia("(hover:hover)").matches&&bay.querySelector(".wild:hover")))return schedule();
+      const pairs=friends();
+      const choices=guide.state().night?["stargaze","nap","chase"]:["fishing","chase","nap"];
+      if(pairs.length)choices.splice(1,0,"volley");
+      const scene=choices[turn++%choices.length];
+      perform(scene,pairs.length?pairs[turn%pairs.length]:null);
+    },wait);
+  }
+
   function relay(){
     const first=next++%3,delta=guide.state().night?2:1;
     share([0,1,2,3].map(k=>(first+k*delta)%3),"relay");
@@ -135,7 +273,7 @@
     ambient=setTimeout(()=>{if(!drag&&!reduced.matches)share(guide.state().night?[1,0]:[0,2],"greeting")},580);
   }
   document.querySelector(".explore")?.addEventListener("click",greet);
-  window.addEventListener("portfolio:theme",()=>{cancelDrag();stop();greet()});
+  window.addEventListener("portfolio:theme",()=>{cancelDrag();stop();turn=0;greet()});
 
   // Tap still opens a portrait. Dragging horizontally passes a gift to a chosen neighbour.
   function cancelDrag(){
@@ -181,25 +319,36 @@
     button.addEventListener("pointerup",e=>{
       if(drag?.source!==button||drag.pointer!==e.pointerId)return;
       const {item,to}=drag;drag=null;
-      if(!item)return;
+      if(!item){schedule();return}
       // Suppress only the synthetic click following this drag.
       suppressClick=true;
       if(to>=0)share([i,to,i],"exchange");else stop();
     });
     for(const ev of ["lostpointercapture","pointercancel"])button.addEventListener(ev,cancelDrag);
   }
-  const pause=()=>{if(unavailable()){cancelDrag();stop()}};
+  function watch(){
+    const resting=!!unavailable();
+    bay.classList.toggle("at-rest",resting);
+    if(resting){cancelDrag();stop()}
+    else schedule(7400);
+  }
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
-    bay.classList.toggle("offshore",!visible);
-    pause();
+    watch();
   }).observe(bay);
-  document.addEventListener("visibilitychange",pause);
-  document.addEventListener("beforetoggle",e=>{if(e.newState==="open"&&e.target.tagName==="DIALOG"){cancelDrag();stop()}},true);
+  document.addEventListener("visibilitychange",watch);
+  document.addEventListener("toggle",event=>{if(event.target.tagName==="DIALOG")watch()},true);
+  document.addEventListener("close",watch,true);
+  const menu=document.querySelector(".menu-btn");
+  if(menu)new MutationObserver(watch).observe(menu,{attributes:true,attributeFilter:["aria-expanded"]});
+  document.addEventListener("beforetoggle",e=>{
+    if(e.newState==="open"&&e.target.tagName==="DIALOG"){cancelDrag();stop()}
+  },true);
+  window.addEventListener("pageshow",watch);
   window.addEventListener("resize",()=>{cancelDrag();stop()});
   document.addEventListener("keydown",e=>{
-    if(e.key==="Escape"&&bay.dataset.playing){cancelDrag();stop()}
+    if(e.key==="Escape"&&(bay.dataset.playing||bay.dataset.scene||!note.hidden)){cancelDrag();stop()}
   });
   reduced.addEventListener("change",()=>{cancelDrag();stop()});
-  window.addEventListener("portfolio:clear-roles",()=>{cancelDrag();stop();next=0});
+  window.addEventListener("portfolio:clear-roles",()=>{cancelDrag();stop();next=turn=0;hinted=false});
 })();

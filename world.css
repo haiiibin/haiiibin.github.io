@@ -121,7 +121,51 @@ button {touch-action:manipulation}
 .party canvas {width:clamp(27px,2.72vw,39px);height:auto}
 .party canvas:not(.known) {filter:saturate(.72);opacity:.86}
 .party canvas.known {filter:drop-shadow(0 2px 0 #edb541)}
-.belt-inner .contact {margin-top:0;gap:22px}
+.belt-inner .contact {margin-top:0;gap:14px}
+.belt-inner .contact a {display:inline-flex;align-items:center;min-height:34px}
+.home-world {--dock-space:0px}
+.home-world .atlas-start {margin:14px 0 0}
+.chat-space {flex:1 1 270px;max-width:370px;min-width:260px;min-height:50px}
+.chat-space .chat-dock {position:relative;inset:auto;width:100%;border:1px solid var(--axis);box-shadow:0 2px 0 var(--axis);background:var(--plane);border-radius:14px;padding:4px 8px;gap:6px}
+.chat-space .chat-dock .chat-mail {border-radius:9px;border-color:var(--hair);padding-inline:9px}
+.chat-space .chat-dock .chat-ask {font-size:14px;gap:5px}
+.chat-space :is(.more,kbd) {display:none}
+.home-world .ask-compact {display:grid;flex:none;width:36px;height:36px;place-items:center;color:var(--paper);background:var(--ink);border-radius:50%;border:0;cursor:pointer;padding:0}
+.home-world .ask-compact svg {width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.home-world .map-tag:before {content:"";position:absolute;inset:-7px 0}
+@media (min-width:1025px) and (max-width:1210px){
+ .expedition .party canvas {width:24px}
+ .belt-inner .expedition {gap:10px}
+ .belt-inner .expedition .shell-count {padding-left:10px}
+ .belt-inner .expedition button,.belt-inner .contact a {font-size:13px}
+}
+@media (max-width:1024px) {
+ .home-world .belt-inner {display:flex;flex-wrap:wrap;justify-content:center;padding:5px 0 14px;gap:1px 20px}
+ .chat-space {order:3;flex:none;width:min(100%,540px);margin-top:4px;min-height:50px}
+}
+@media (max-width:1200px) {
+ .home-world .topbar .tb-in:has(.ask-compact:not([hidden])) {column-gap:7px}
+ .home-world .guide-key b,.home-world .guide-key span {display:none}
+}
+@media (min-width:661px) and (max-width:900px) {
+ .home-world .topbar .tb-in:has(.ask-compact:not([hidden])) .navlinks {gap:7px}
+ .home-world .topbar .tb-in:has(.ask-compact:not([hidden])) .navlinks a {font-size:12px}
+}
+@media (max-width:660px) {
+ .home-world .topbar .locale {min-width:30px;text-align:center}
+ .home-world .topbar .guide-key {min-width:32px}
+ .home-world .expedition .shell-count {min-height:40px}
+}
+@media (max-width:389px) {
+ .home-world .topbar .tb-in:has(.ask-compact:not([hidden])) {column-gap:4px}
+ .home-world .topbar .tb-in:has(.ask-compact:not([hidden])) .brand {font-size:14px;gap:2px}
+ .home-world .topbar .tb-in:has(.ask-compact:not([hidden])) .locale {min-width:22px}
+ .home-world .topbar .tb-in:has(.ask-compact:not([hidden])) .menu-btn {font-size:0;gap:0;min-width:32px;justify-content:center}
+ .home-world .topbar .tb-in:has(.ask-compact:not([hidden])) .menu-btn:after {font-size:19px;content:"☰"}
+ .home-world .topbar .tb-in:has(.ask-compact:not([hidden])) .menu-btn[aria-expanded=true]:after {content:"×"}
+ .home-world .chat-space .chat-dock {gap:4px}
+ .home-world .chat-space .chat-mail {padding-inline:6px}
+}
 .contact a {font-size:14px;font-weight:600;text-underline-offset:4px}
 .kicker,.section-title {font:700 13px/1.45 var(--game-font);text-transform:uppercase;letter-spacing:.1em;color:var(--exp-strong)}
 .kicker {display:inline-flex;gap:8px;align-items:center}
@@ -276,7 +320,7 @@ button {touch-action:manipulation}
 .chat-dock .field-badge {background:transparent}
 #conversation .chat-head canvas {width:39px;flex:none}
 #conversation .chat-head {background:var(--paper)}
-body:has(.chat-dock):not(:has(dialog[open],#panel.open))::after {height:62px;background:linear-gradient(transparent,var(--plane))}
+body.home-world:has(.chat-dock)::after {display:none}
 .reading .journal-cover {position:relative;display:flex;align-items:center;margin:0 0 28px}
 .journal-cover>div {display:grid;gap:8px;position:relative;padding:18px 0 18px 24px}
 .reading .journal-cover a {font:700 13px var(--game-font);color:inherit}

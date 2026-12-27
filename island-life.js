@@ -53,7 +53,7 @@
     shortcut.querySelector("span").textContent=best===null?t("Snowboard","滑单板"):t("Best ","最佳 ")+best+"/8";
     route.querySelector("span").textContent=invitation+" ↗";
   }
-  // A single moving control docks in the chat bar on compact screens.
+  // The companion takes the avatar position on small screens.
   const pet=btn("trail-pal",'<canvas aria-hidden="true"></canvas><i aria-hidden="true">!</i>');
   const tip=document.createElement("aside");
   tip.className="pal-tip";tip.id="pal-tips";tip.hidden=true;
@@ -64,7 +64,15 @@
   pet.setAttribute("aria-controls",tip.id);pet.setAttribute("aria-expanded","false");
   ui(".pal-close").setAttribute("aria-label",t("Close hint","收起提示"));
   ui(".pal-nap").textContent=t("Rest","休息");
-  dock.prepend(pet);dock.append(tip);
+  pet.hidden=true;
+  const compact=matchMedia("(max-width:1279px)");
+  function placePet(){
+    if(compact.matches)$(".topbar .brand").before(pet);
+    else dock.prepend(pet);
+  }
+  dock.append(tip);
+  placePet();
+  compact.addEventListener("change",()=>{dismiss();placePet();queue()});
   const restKey="allen.pal-rest.v1";
   const resting=()=>{try{return localStorage.getItem(restKey)==="1"}catch{return false}};
   let rest=resting(),pal=-1,buddy=guide.state().buddy,frame=0,stopTimer,current=-1,previousY=scrollY;
@@ -81,7 +89,7 @@
   function hint(){
     const state=guide.state();
     const tasks=[
-      [t("Each stop has a stamp. Which one shall we visit?","每一站都有一枚印章。一起去地图上看看？"),t("Journey map","旅程地图"),()=>{if($(".map-page").hidden)$(".map-toggle").click();$(".map-page").scrollIntoView({block:"center"})}],
+      [t("Each stop has a stamp. Which one shall we visit?","每一站都有一枚印章。一起去地图上看看？"),t("Journey map","经历地图"),()=>{if($(".map-page").hidden)$(".map-toggle").click();$(".map-page").scrollIntoView({block:"center"})}],
       [t("The lighthouse keeps two sets of numbers. Let's reconcile them.","灯塔有两本账，我们去找找差额从哪儿来。"),t("Check the ledger","核对账本"),()=>guide.open(pet,0)],
       [t("Two copies of one sale? I can show you the order.","好像有一笔订单重复了。一起查一下？"),t("Check orders","查订单"),()=>guide.open(pet,1)],
       [t("Pick a tool to see how it works.","想亲手试试这些工具？去实验室看看。"),t("Visit the lab","去实验室"),()=>location.assign("lab/")],
@@ -128,12 +136,12 @@
     let at=-1;
     for(let i=0;i<bounds.length&&bounds[i].top<=limit;i++)at=i;
     if(scrollY+innerHeight>=endY-8)at=list.length-1;
-    const lesson=$(".st-game")?.getBoundingClientRect();
+    const lesson=at>=0&&$(".st-game")?.getBoundingClientRect();
     const visible=!rest&&at>=0&&!(lesson&&lesson.top<innerHeight*.75&&lesson.bottom>innerHeight*.28);
     if(pet.hidden===visible)pet.hidden=!visible;
     if(!visible){if(current!==-1)dismiss();current=-1;return}
     const moved=current!==at;
-    if(!reduced.matches&&innerWidth>=1280){
+    if(!reduced.matches&&!compact.matches){
       const r=bounds[at];
       const fraction=Math.min(1,Math.max(0,(limit-r.top)/r.height));
       pet.style.setProperty("--height",Math.round(innerHeight*(.64-.18*Math.sin(Math.PI*fraction)))+"px");
@@ -142,7 +150,7 @@
     if(!tip.hidden&&Math.abs(delta)>3)dismiss();
     if(!tip.hidden)return;
     if(reduced.matches)return;
-    if(moved||Math.abs(delta)>1){
+    if(moved||(!compact.matches&&Math.abs(delta)>1)){
       const offset=Math.min(44,Math.abs(delta)*.65+7)*Math.sign(delta);
       pet.style.setProperty("--lag",offset+"px");
       pet.classList.add("following");
@@ -166,7 +174,6 @@
     resume.hidden=!rest;
     landscape();queue();
   }
-  pet.hidden=true;
   window.addEventListener("scroll",queue,{passive:true});
   window.addEventListener("resize",measure);
   window.addEventListener("storage",e=>{if(e.key===restKey||!e.key){rest=resting();update()}});

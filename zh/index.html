@@ -84,48 +84,49 @@ document.documentElement.classList.add("js");
   document.head.append(bay);
   // Reserve the welcome area before the deferred scripts run.
   try {
-    if(!location.hash&&!sessionStorage.getItem("harbour.welcome.v1"))html.dataset.arrival="";
+    if(!location.hash&&(!sessionStorage.getItem("harbour.welcome.v1")||
+      (localStorage.getItem("allen.pal-rest.v1")!=="1"&&JSON.parse(localStorage.getItem("allen.field-notes.v1"))?.buddy>=0)))html.dataset.arrival="";
     if(localStorage.getItem("allen.star-trail.v1")==="3")html.dataset.homeStars="";
     if(/^[0-8]$/.test(localStorage.getItem("allen.snowcap.best.v1")||""))html.dataset.homeLift="";
   } catch {}
 })();
 </script>
-<link href="/site.css?v=harbour2" rel="stylesheet"/>
-<link href="/chat.css" rel="stylesheet"/>
-<link href="/field-notes.css?v=lab1" rel="stylesheet"/>
-<link href="/world.css?v=harbour2" rel="stylesheet"/>
-<script defer="" src="site.js?v=lab1"></script>
-<script defer="" src="portfolio.js?v=harbour2"></script>
-<script defer="" src="chat.js?v=atlas1"></script>
+<link href="/site.css?v=7ed3642ebb" rel="stylesheet"/>
+<link href="/chat.css?v=3756beae1e" rel="stylesheet"/>
+<link href="/field-notes.css?v=8a918a831a" rel="stylesheet"/>
+<link href="/world.css?v=0760010491" rel="stylesheet"/>
+<script defer="" src="site.js?v=87a592eb0d"></script>
+<script defer="" src="portfolio.js?v=fac1c11e13"></script>
+<script defer="" src="chat.js?v=383dd41b17"></script>
 <link as="image" fetchpriority="low" href="/images/friends-base.webp" rel="preload"/>
-<script defer="" src="coast.js?v=2"></script>
-<script defer="" src="field-notes.js?v=harbour2"></script>
-<script defer="" src="world.js?v=harbour2"></script>
-<script defer="" src="/skills.js?v=observatory1"></script>
-<link href="/discovery.css?v=lab1" rel="stylesheet"/>
-<script defer="" src="discovery.js?v=lab1"></script>
-<link href="/star-trail.css?v=2" rel="stylesheet"/>
-<script defer="" src="/star-trail.js?v=2"></script>
-<link href="/island-life.css?v=harbour2" rel="stylesheet"/>
-<script defer="" src="/snowcap.js?v=1"></script>
-<script defer="" src="/island-life.js?v=harbour2"></script>
-<script defer="" src="/island-play.js?v=1"></script>
+<script defer="" src="coast.js?v=4535e6f8d2"></script>
+<script defer="" src="field-notes.js?v=cf8ab89bf0"></script>
+<script defer="" src="world.js?v=00a7ba1d9c"></script>
+<script defer="" src="/skills.js?v=d27f507a05"></script>
+<link href="/discovery.css?v=60ee5f7c54" rel="stylesheet"/>
+<script defer="" src="discovery.js?v=a5da033bd7"></script>
+<link href="/star-trail.css?v=9673135471" rel="stylesheet"/>
+<script defer="" src="/star-trail.js?v=97fdd712a0"></script>
+<link href="/island-life.css?v=fa0a45c6f0" rel="stylesheet"/>
+<script defer="" src="/snowcap.js?v=cff2e55990"></script>
+<script defer="" src="/island-life.js?v=75c954477e"></script>
+<script defer="" src="/island-play.js?v=3a064d699b"></script>
 <!-- languages -->
 <link rel="alternate" hreflang="en" href="https://haiiibin.github.io/">
 <link rel="alternate" hreflang="zh-Hans" href="https://haiiibin.github.io/zh/">
 <link rel="alternate" hreflang="x-default" href="https://haiiibin.github.io/">
 <link rel="alternate" type="application/rss+xml" title="Allen Yu · 中文" href="https://haiiibin.github.io/zh/feed.xml">
-<link rel="stylesheet" href="/language.css?v=reader2">
-<script defer src="/language.js?v=2"></script>
-<link rel="stylesheet" href="/roles.css?v=atlas1">
-<script defer src="/roles.js?v=atlas1"></script>
+<link rel="stylesheet" href="/language.css?v=978982b23b">
+<script defer src="/language.js?v=d24e56ed2c"></script>
+<link rel="stylesheet" href="/roles.css?v=0adcf78c24">
+<script defer src="/roles.js?v=8270998ea2"></script>
 <!-- /languages -->
 </head>
 <body class="home-world">
 <nav aria-label="主导航" class="topbar">
 <div class="tb-in">
 <a class="brand" href="#top"><span aria-hidden="true" class="mark"><canvas height="36" width="40"></canvas></span>Allen Yu</a>
-<button aria-controls="navlinks" aria-expanded="false" class="menu-btn" type="button">菜单</button>
+<button aria-controls="navlinks" aria-expanded="false" aria-label="菜单" class="menu-btn" type="button">菜单</button>
 <div class="navlinks" id="navlinks">
 <a href="#career">经历</a>
 <a href="#writing">文章</a>
@@ -180,6 +181,7 @@ document.documentElement.classList.add("js");
 <button aria-label="认识六只海港精灵" data-book="list" type="button"><span class="party"></span><span class="party-count">伙伴 0/6</span></button>
 <button class="shell-count" data-book="notes" type="button"><canvas height="13" width="15"></canvas><span>贝壳 0/3</span></button>
 </div>
+<div class="chat-space"></div>
 <div class="contact">
 <a class="copy-email" href="mailto:haibiny123@gmail.com">haibiny123@gmail.com</a>
 <a href="https://www.linkedin.com/in/haiiibin" rel="noopener" target="_blank">LinkedIn</a>
@@ -191,12 +193,9 @@ document.documentElement.classList.add("js");
 <div class="world-head">
 <h2 class="world-title">工作与教育经历</h2>
 <button aria-controls="island-map" aria-expanded="false" class="map-toggle play" type="button">
-<i data-icon="compass"></i><span>地图</span>
+<i data-icon="compass"></i><span>经历地图</span>
 </button>
 </div>
-<button aria-haspopup="dialog" class="atlas-start play" hidden="" type="button">
-<canvas aria-hidden="true"></canvas><span>职业地图</span><small></small><b>0/6</b>
-</button>
 <div class="trail-layout">
 <div class="map-page play" hidden="" id="island-map">
 <button aria-haspopup="dialog" class="passport" type="button"><i data-icon="stamp"></i><span>护照</span><b>0/6</b></button>
@@ -243,6 +242,9 @@ document.documentElement.classList.add("js");
 </li>
 </ol>
 </div>
+<button aria-haspopup="dialog" class="atlas-start play" hidden="" type="button">
+<canvas aria-hidden="true"></canvas><span>职业挑战</span><small></small><b>0/6</b>
+</button>
 </section>
 <section aria-labelledby="writing-heading" id="writing">
 <div class="region light">
