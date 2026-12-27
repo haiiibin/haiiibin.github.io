@@ -238,3 +238,75 @@ html:has(#snowcap-run[open]) {overflow:hidden}
  @keyframes tide-point {to{transform:translateY(-6px)}}
 }
 @media print {.tide-bottle,.tide-letter {display:none!important}}
+
+/* The daily sky is painted behind the controls. Only the small motifs move. */
+#top[data-sky=season] {--sky-wash:#dfedffac;--sky-tint:#e6f5ff;--night-wash:#50559980}
+#top[data-sky=gold] {--sky-wash:#ff946ab5;--sky-tint:#ffe5c5;--night-wash:#ab3a747a}
+#top[data-sky=rain] {--sky-wash:#7f99cada;--sky-tint:#dce3ff;--night-wash:#3d479487}
+#top[data-sky=mist] {--sky-wash:#bceae9c7;--sky-tint:#dff4ef;--night-wash:#415b8e96}
+#top[data-sky=fair] {--sky-wash:#87f5ea45;--sky-tint:#c2f8ef;--night-wash:#0922774d}
+.sky-weather {position:absolute;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(var(--sky-wash),transparent 53%);contain:strict}
+[data-theme=dark] .sky-weather {background:linear-gradient(var(--night-wash),transparent 58%)}
+.sky-weather svg {position:absolute;display:block;overflow:visible;fill:white}
+.sky-flake {width:clamp(5px,.59vw,11px);opacity:.89}
+.sky-cloud {width:clamp(70px,13vw,240px);opacity:.7}
+.sky-weather .sky-flock {width:clamp(51px,6vw,107px);fill:#304968}
+.sky-glint {width:clamp(7px,.85vw,15px);fill:#fff9aa}
+.sky-weather .sky-lantern,[data-theme=dark] .sky-weather .sky-flock {display:none}
+[data-theme=dark] .sky-weather .sky-lantern {display:block;width:clamp(10px,1.45vw,26px);filter:drop-shadow(0 0 5px #ffb662)}
+[data-theme=dark] .sky-weather .sky-cloud {opacity:.32}
+[data-sky=rain] .sky-weather:after {content:"";position:absolute;top:5%;left:54%;width:21%;aspect-ratio:2;opacity:.73;pointer-events:none;
+ background:radial-gradient(ellipse 50% 100% at bottom,transparent 77%,#a6dfff 78% 82%,#9bffb8 83% 87%,#ffec90 88% 92%,#ff9d80 93% 97%,transparent 98%)}
+[data-theme=dark] [data-sky=rain] .sky-weather:after {opacity:.36;filter:hue-rotate(84deg)}
+.sky-ride {position:absolute;z-index:1;left:49.7%;top:12%;translate:-50% -50%;display:grid;place-items:center;background:none;padding:0;border:0;cursor:pointer;
+ width:clamp(44px,4.8vw,87px);height:clamp(48px,6vw,112px);border-radius:45%;touch-action:manipulation}
+.sky-ride svg {display:block;width:92%;height:100%;overflow:visible;filter:drop-shadow(0 2px 0 #0d39452b)}
+[data-theme=dark] .sky-ride svg {filter:drop-shadow(0 0 5px #ffde8799)}
+.sky-ride:focus-visible {outline:3px solid #ffdf69;outline-offset:2px;box-shadow:0 0 0 6px #163548}
+.sky-ride:active svg {scale:.91}
+@media (hover:hover){.sky-ride:hover svg {scale:1.1}}
+.vista[data-playing=flight] .sky-ride svg {animation-play-state:paused}
+.vista .sky-pass {position:absolute;z-index:6;top:9%;left:55%;width:min(340px,42%);padding:0 14px 11px;background:#fff9e5;color:#153646;
+ border:2px solid #153646;border-radius:13px;box-shadow:0 4px #153646,0 12px 20px #142b4036;font:600 14px/1.4 system-ui,sans-serif}
+.sky-date {display:flex;align-items:center;padding:0 32px 0 0;min-height:35px;font:750 12px/1.3 system-ui,sans-serif;letter-spacing:.045em;border-bottom:2px dashed #c3bca0}
+.sky-pass button {padding:0;cursor:pointer;background:none;border:0;color:inherit}
+.sky-pass .sky-close {position:absolute;right:3px;top:0;width:36px;height:36px;font:700 21px/1 system-ui}
+.sky-body {display:flex;align-items:center;gap:12px;min-height:80px;padding-block:9px}
+.sky-body canvas {width:59px;height:59px;flex:none}
+.sky-body b {font-weight:800;color:#12625d}
+.sky-body p {margin:2px 0 0;color:inherit;line-height:1.36;font-size:14px}
+.sky-pass .sky-go {display:block;width:100%;min-height:38px;border-radius:8px;background:#ffda71;border:2px solid #153646;box-shadow:0 2px #153646;font:750 14px system-ui}
+.sky-go:is(:hover,:focus-visible) {background:#ffbe59}
+.sky-pass button:focus-visible {outline:3px solid #1c659b;outline-offset:2px}
+[data-theme=dark] .sky-pass {background:#142949;color:#fffadc;border-color:#a6d7e3;box-shadow:0 4px #071833,0 12px 30px #020a1a66}
+[data-theme=dark] .sky-body b {color:#79ead7}
+[data-theme=dark] .sky-go {color:#153646}
+@media(max-width:720px) {
+ #top[data-sky] {background:linear-gradient(var(--sky-tint),#9ce7fc 58%)}
+ [data-theme=dark] #top[data-sky] {background:linear-gradient(var(--night-wash),transparent 62%),#03113a}
+ .sky-ride {left:70.7%;top:14%;width:clamp(44px,9vw,62px);height:clamp(44px,11vw,76px)}
+ .sky-ride svg {width:76%;height:92%}
+ .vista .st-sky .st-star:nth-child(3) {left:57%;top:7%}
+ .vista .sky-pass {top:52%;left:50%;translate:-50% -50%;width:min(92%,342px);font-size:13px;padding:0 12px 10px}
+ .sky-body {min-height:68px;gap:10px;padding-block:7px}
+ .sky-body canvas {width:50px;height:50px}
+ .sky-body p {font-size:13px}
+ .sky-date {font-size:11px;letter-spacing:.015em}
+ [data-sky=rain] .sky-weather:after {left:24%;width:29%;top:7%}
+ .sky-weather .sky-flock {translate:-18vw 0}
+}
+@media(prefers-reduced-motion:no-preference) {
+ .sky-ride svg {animation:sky-bob 6.4s ease-in-out infinite}
+ .sky-flake {animation:sky-flurry 8.3s linear infinite}
+ [data-sky=rain] .sky-flake {animation-duration:2.6s}
+ .sky-cloud {animation:sky-drift 17s ease-in-out alternate infinite}
+ .sky-flock {animation:sky-drift 10s ease-in-out alternate infinite}
+ .sky-lantern {animation:sky-lantern 7s ease-in-out alternate infinite}
+ @keyframes sky-lantern {to{transform:translate(54%,60%)}}
+ .sky-glint {animation:sky-glimmer 4.8s ease-in-out alternate infinite}
+ @keyframes sky-bob {0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(6%) rotate(4deg)}}
+ @keyframes sky-flurry {0%{opacity:0;transform:translate(2vw,-4vw)}25%,60%{opacity:.92}100%{opacity:0;transform:translate(-3vw,9vw)}}
+ @keyframes sky-drift {from{transform:translateX(-14%)}to{transform:translate(18%,10%)}}
+ @keyframes sky-glimmer {from{transform:scale(.5);opacity:.25}to{transform:scale(1.1);opacity:1}}
+}
+@media print {.sky-ride,.sky-weather,.sky-pass {display:none!important}}

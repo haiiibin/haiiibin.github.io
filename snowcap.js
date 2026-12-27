@@ -319,8 +319,20 @@
     function reset(){
       stop();scene="ready";score=gate=combo=tick=pulse=position=speed=0;yaw=.17;
       distance=8;results=[];trail=[];call.hidden=true;
-      course=[-.46,.13,.58,-.22,-.62,.18,.59,-.39].map(x=>(run%2?-1:1)*x);
-      if(practice)course=course.map(x=>x<-.26?-.56:x>.26?.56:0);
+      const gates=[-.46,.13,.58,-.22,-.62,.18,.59,-.39];
+      const header=q(".sc-header span");
+      if(practice){
+        header.textContent=t("NORTH SHORE  /  PRACTICE","北岸雪山 · 逐旗练习");
+        course=gates.map(x=>(run%2?-1:1)*(x<-.26?-.56:x>.26?.56:0));
+      }else{
+        // Every timed retry on this local date has the same gates. Never move them mid-run.
+        const now=new Date(),month=now.getMonth(),date=now.getDate();
+        const day=Date.UTC(now.getFullYear(),month,date)/86400000;
+        const label=zh?(month+1)+"月"+date+"日":now.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+        header.textContent=t("NORTH SHORE  /  ","今日雪道 · ")+label;
+        if(day%4>=2)gates.reverse();
+        course=gates.map((x,i)=>x*(day%2?-1:1)*(1-((day+i*3)%7)*.02));
+      }
       controls();draw();
     }
     function finish(){

@@ -46,7 +46,7 @@
   };
   function stop(){
     clearTimeout(timer);clearTimeout(ambient);clearTimeout(hideNote);
-    putBack();
+    putBack();closeTicket();
     note.hidden=true;
     delete bay.dataset.scene;
     for(const motion of animations)motion.cancel();
@@ -384,6 +384,153 @@
     timer=setTimeout(stop,3300);
   }
 
+  // Compare local calendar dates, not elapsed hours. DST can make a day 23 or 25 hours.
+  const balloon=document.createElement("button");
+  balloon.type="button";
+  balloon.className="sky-ride";
+  balloon.setAttribute("aria-expanded","false");
+  balloon.innerHTML='<svg aria-hidden="true" viewBox="0 0 36 46" shape-rendering="crispEdges">'+
+    '<path fill="#203146" d="M12 1h12v2h5v3h3v4h2v12h-2v4h-3v3h-3v3h-2v6h-1v6h-2v1h-6v-1h-2v-6h-1v-6h-2v-3H7v-3H4v-4H2V10h2V6h3V3h5z"/>'+
+    '<path fill="var(--silk)" d="M12 3h12v2h5v3h2v4h1v9h-2v4h-3v3h-3v2H12v-2H9v-3H6v-4H4v-9h1V8h2V5h5z"/>'+
+    '<path fill="#fff1b0" d="M13 4h3v2h-2v5h-1v9h1v5h1v4h-2v-3h-2v-3H9v-5H8v-7h2V7h3zM20 4h3v3h3v4h2v7h-1v5h-2v3h-2v3h-2v-4h1v-5h1v-9h-1V6h-2z"/>'+
+    '<path fill="#21183d" opacity=".27" d="M31 13h1v8h-2v4h-3v3h-3v2H12v-2H9v-3H6v-4h5v2h13v-2h4v-4h3z"/>'+
+    '<path fill="#fff" d="M7 10h2v3H7zm4-4h3v2h-3z"/><path fill="#ffce4c" d="M4 16h28v2H4zM14 30h8v2h-8zM15 39h6v4h-6z"/>'+
+    '<path fill="#8c4f31" d="M14 39h2v4h-2zm2 3h6v1h-6z"/><path fill="#ffe882" d="M14 33h8v4h-8z"/><path fill="#ff822c" d="M17 34h2v4h-2z"/></svg>';
+  const air=document.createElement("div");
+  air.className="sky-weather";
+  air.setAttribute("aria-hidden","true");
+  bay.prepend(air);
+  bay.append(balloon);
+
+  // Seven sails, six pilots, five skies and eight routes move on different cycles.
+  const sails=["#ff664b","#23bdb2","#b388fb","#f98a33","#599bfd","#f05d94","#5dc977"];
+  const seasons=[["Snow flurries","细雪"],["Cherry blossoms","樱花雨"],["Summer seeds","蒲公英"],["Maple breeze","枫叶风"]];
+  const skies=["season","gold","rain","mist","fair"];
+  let dateKey,midnight,forecast,pilot,ticket;
+  const lights='<path fill="#512c49" d="M4 0h6v2h2v3h2v7h-2v3h-2v2H8v3H6v-3H4v-2H2v-3H0V5h2V2h2z"/><path fill="#ff875a" d="M4 3h6v2h2v7h-2v2H4v-2H2V5h2z"/><path fill="#ffe480" d="M5 4h4v9H5zM6 17h2v3H6z"/>';
+  const wing='<path d="M0 0h4v2h3v2h2V2h3V0h4v2h-3v2h-3v2H6V4H3V2H0z"/>';
+  const starlet='<path d="M4 0h2v3h2v1h2v2H7v1H6v3H4V7H3V6H0V4h2V3h2z"/>';
+  const cloud='<path fill="#fff" d="M0 13h5v-3h7V7h5V3h6V0h11v3h5v4h4v2h9v3h6v2H0z"/><path fill="#c6e0fc" d="M13 13v-3h5V8h4v4h8v-2h5V7h4v4h6v2z"/>';
+  function skyArt(kind,season){
+    const flake=[
+      '<path d="M4 0h2v3h2V2h2v2H7v2h3v2H8V7H6v3H4V7H2v1H0V6h3V4H0V2h2v1h2z"/>',
+      '<path fill="#ff8ab1" d="M0 2h4V0h5v5H7v3H2V6H0z"/><path fill="#ffdfec" d="M1 2h3v2h3V1H4v2H1z"/>',
+      '<path d="M0 1h3v2h1V0h2v3h1V1h3v2H8v2H6v5H4V5H2V3H0z"/>',
+      '<path fill="#e86731" d="M0 3h3V0l3 3 4-2-1 5H6v2H4v2H3V7H1z"/><path fill="#ffbf42" d="M1 4h4V2h1v4H2z"/>'
+    ][season];
+    const motif=(body,w,h,cls,x,y,delay)=>
+      '<svg viewBox="0 0 '+w+' '+h+'" class="'+cls+'" style="left:'+x+'%;top:'+y+'%;animation-delay:-'+delay+'s" shape-rendering="crispEdges">'+body+'</svg>';
+    if(kind==="season"||kind==="rain"){
+      const drop=kind==="rain"?'<path fill="#dcfaff" d="M6 0h2v4H6v4H4v4H2V8h2V4h2z"/>':flake;
+      return Array.from({length:9},(_,i)=>motif(drop,10,12,"sky-flake",3+(i*31)%94,4+(i*17)%46,i*1.7)).join("");
+    }
+    if(kind==="mist")return [[5,27],[44,21],[74,32]].map(([x,y],i)=>motif(cloud,58,14,"sky-cloud",x,y,i*4)).join("");
+    if(kind==="gold"){
+      const flock=[0,1,2].map(i=>'<g transform="translate('+i*19+' '+[11,2,8][i]+')">'+wing+'</g>').join("");
+      return motif(flock,55,18,"sky-flock",24,12,0)+motif(cloud,58,14,"sky-cloud",78,16,2)+
+        [[9,15],[28,8],[83,14]].map(([x,y],i)=>motif(lights,14,20,"sky-lantern",x,y,i*1.6)).join("");
+    }
+    return [[12,13],[36,8],[55,26],[73,8],[85,31]].map(([x,y],i)=>motif(starlet,10,10,"sky-glint",x,y,i*.9)).join("");
+  }
+  function calendar(){
+    clearTimeout(midnight);
+    if(document.hidden)return;
+    const now=new Date(),year=now.getFullYear(),month=now.getMonth(),day=now.getDate();
+    const next=new Date(year,month,day+1);
+    midnight=setTimeout(calendar,Math.max(1000,next-now+80));
+    const key=Date.UTC(year,month,day)/86400000;
+    if(key===dateKey)return;
+    dateKey=key;
+    const season=Math.floor((month+1)%12/3),weather=key%skies.length,kind=skies[weather];
+    forecast=[
+      [seasons[season],["Sunset","晚霞"],["Sunshower","太阳雨"],["Sea mist","海雾"],["Clear","晴空"]][weather],
+      [["Moonlight","月色"],["Lanterns","灯火"],["Night rain","夜雨"],["Sea mist","夜雾"],["Starlight","星夜"]][weather]
+    ];
+    pilot=(key+3)%6;
+    bay.parentElement.dataset.sky=kind;
+    air.innerHTML=skyArt(kind,season);
+    balloon.style.setProperty("--silk",sails[(key+3)%sails.length]);
+    balloon.setAttribute("aria-label",text("Today's balloon route","今日热气球航线"));
+    balloon.title=balloon.getAttribute("aria-label");
+  }
+  calendar();
+  document.addEventListener("visibilitychange",calendar);
+  window.addEventListener("pageshow",calendar);
+  window.addEventListener("pagehide",()=>clearTimeout(midnight));
+
+  function closeTicket(){
+    if(!ticket)return;
+    ticket.remove();ticket=null;
+    balloon.setAttribute("aria-expanded","false");
+  }
+  function routes(night){
+    return [
+      [text("A bottle washed up at the pier.","码头漂来一封信，看看谁在等它。"),text("Open bottle","捞漂流瓶"),".tide-bottle"],
+      [text("Who gets a vote on the AI team?","五位 AI 队友，谁有投票权？"),text("Try the puzzle","试一题"),"#skill-2"],
+      [text("Three friends packed gifts for each other.","三只精灵都带了礼物，来接力吧。"),text("Pass gifts","传礼物"),".cove-play"],
+      [text("Where did Allen study and work?","沿着山路，看看 Allen 在哪儿读书和工作。"),text("Explore map","看经历地图"),".map-toggle"],
+      [text("A sale was counted twice. Can you spot it?","同一笔订单算了两次，帮我找找？"),text("Check the books","对账去"),"#skill-1"],
+      [text("Choose a job with an island friend.","挑个精灵搭档，一起试试新职业。"),text("Pick a role","选职业"),".atlas-start"],
+      [bay.dataset.stars==="3"?text("All three stars are home. Time to celebrate!","星星都回家了，去看庆典吧！"):
+        text("Three stars are hiding on the island.","有三颗星星藏在岛上，陪我找找？"),text("Follow the stars","去看星星"),".st-invite"],
+      [night?text("Moonlight on the slopes. Race me down?","月光照亮了雪道，要比一场吗？"):
+        text("Eight gates to the harbour. Ride with me?","穿过八道旗门，跟我滑到海边吧。"),text("Hit the slopes","去滑单板"),".peak-key"]
+    ];
+  }
+  function board(){
+    if(unavailable()||drag)return;
+    if(ticket){stop();return}
+    stop();
+    calendar();
+    clearTimeout(idle);
+    const s=guide.state(),date=new Date();
+    const [invitation,label,selector]=routes(s.night)[dateKey%8];
+    const day=cn?(date.getMonth()+1)+"月"+date.getDate()+"日":date.toLocaleDateString("en-CA",{month:"short",day:"numeric"});
+    const weather=forecast[Number(s.night)][Number(cn)];
+    bay.dataset.playing="flight";
+    balloon.setAttribute("aria-expanded","true");
+    ticket=document.createElement("div");
+    ticket.setAttribute("role","group");
+    ticket.className="sky-pass";
+    ticket.setAttribute("aria-label",balloon.title);
+    ticket.innerHTML='<button class="sky-close" type="button" aria-label="'+text("Close ticket","收起机票")+'">×</button>'+
+      '<div class="sky-date"></div><div class="sky-body"><canvas aria-hidden="true"></canvas><div><b></b><p></p></div></div>'+
+      '<button class="sky-go" type="button"></button>';
+    const find=selector=>ticket.querySelector(selector);
+    find(".sky-date").textContent=text("ISLAND AIR","海岛航线")+" · "+day+" · "+weather;
+    guide.draw(find("canvas"),pilot);
+    find("b").textContent=s.names[pilot];
+    find("p").textContent=invitation;
+    find(".sky-go").textContent=label+" →";
+    find(".sky-close").onclick=()=>{stop();balloon.focus({preventScroll:true})};
+    find(".sky-go").onclick=()=>{
+      stop();
+      balloon.focus({preventScroll:true});
+      const action=document.querySelector(selector);
+      if(!action)return;
+      if(selector===".map-toggle"){
+        if(action.getAttribute("aria-expanded")!=="true")action.click();
+        action.focus({preventScroll:true});
+        document.getElementById("career").scrollIntoView({block:"start"});
+      }else action.click();
+    };
+    bay.append(ticket);
+    spoken.textContent=[find(".sky-date").textContent,s.names[pilot],invitation].join(" · ");
+    find(".sky-go").focus({preventScroll:true});
+    if(!reduced.matches){
+      animate(ticket,[{opacity:0,transform:"translateY(-7px) scale(.96)"},{opacity:1,transform:"none"}],180);
+      const waving=group.findIndex(b=>id(b)===pilot);
+      hop(waving<0?2:waving,1,20,false,bay.clientHeight);
+    }
+  }
+  balloon.onclick=board;
+  document.addEventListener("pointerdown",e=>{
+    if(ticket&&!ticket.contains(e.target)&&!balloon.contains(e.target))stop();
+  },true);
+  document.addEventListener("focusin",e=>{
+    if(ticket&&!ticket.contains(e.target)&&!balloon.contains(e.target))stop();
+  });
+
   function relay(){
     const first=next++%3,delta=guide.state().night?2:1;
     share([0,1,2,3].map(k=>(first+k*delta)%3),"relay");
@@ -489,6 +636,7 @@
     size={width,height};
   }).observe(bay);
   document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&ticket){stop();balloon.focus({preventScroll:true});return}
     if(e.key==="Escape"&&recipient){cancelLetter();return}
     if(e.key==="Escape"&&(bay.dataset.playing||bay.dataset.scene||!note.hidden)){cancelDrag();stop()}
   });
