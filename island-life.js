@@ -11,22 +11,27 @@
     b.type="button";b.className=cls;b.innerHTML=html;return b;
   };
   const stars=()=>Number(bay.dataset.stars)||0;
-  const scene=document.createElement("div");
-  scene.className="coast-life";
-  scene.setAttribute("aria-hidden","true");
-  const spokes=Array.from({length:10},(_,i)=>'<g transform="rotate('+36*i+')"><path d="M-2 3V-37H2V3" fill="#643820" stroke="#372633" stroke-width="1.5"/><path d="M-1-9V-34" stroke="#de9a53" stroke-width="1.6"/><path d="M-7-39H6V-34H-7Z" fill="#a25e34" stroke="#462831" stroke-width="2"/></g>').join("");
-  scene.innerHTML='<svg viewBox="0 0 1366 574" preserveAspectRatio="none" width="100%" height="100%">'+
-    '<defs><linearGradient id="coast-light"><stop stop-color="#ffec96" stop-opacity="0"/><stop offset="1" stop-color="#fff4c0"/></linearGradient><radialGradient id="coast-lamp"><stop stop-color="#fff"/><stop offset=".37" stop-color="#fff4a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffc33e" stop-opacity="0"/></radialGradient></defs>'+
-    '<g class="coast-beacon"><path class="coast-ray" fill="url(#coast-light)" d="M617 226L417 145V244L617 234Z"/><circle cx="618" cy="230" r="29" fill="url(#coast-lamp)"/><path d="M606 235v-9h23v9Z" fill="#fff5a9" opacity=".85"/>'+
-    '<g class="coast-glint" fill="#fff7c1"><path d="M595 417h32v2h-32zm-26 8h23v2h-23zm18 10h34v2h-34zm-35 8h14v2h-14zm9 17h23v2h-23zm25-8h20v2h-20z"/></g></g>'+
-    '<g class="coast-mill"><g transform="translate(1266 376) skewY(-6) scale(.78 1)"><g class="coast-wheel"><circle r="34" fill="#291f27" fill-opacity=".77" stroke="#613928" stroke-width="5"/>'+spokes+'<circle r="33" fill="none" stroke="#cf8851" stroke-width="2"/><circle r="8" fill="#b16b32" stroke="#362736" stroke-width="3"/><circle r="4" fill="#f6c171"/></g></g>'+
-    '<path class="coast-wash" d="M1261 381l-3 24-11 11h42l-13-11-5-24Z" fill="#90ecff" opacity=".6"/><g class="coast-foam" fill="#eaffff"><path d="M1246 412h5v4h-5zm8-9h3v5h-3zm13 3h5v6h-5zm9-9h4v4h-4zm8 14h6v5h-6zm11-5h3v3h-3z"/></g></g>'+
-    '<g class="coast-link"><path d="M596 89L670 66 732 87 783 65 842 48 897 57" fill="none" stroke="#fff9c6" stroke-opacity=".84" stroke-width="1.5" stroke-dasharray="3 4"/><g fill="#fff8a9"><circle cx="670" cy="66" r="3"/><circle cx="732" cy="87" r="3"/><circle cx="842" cy="48" r="3"/></g></g>'+
-    '<g class="coast-link small-sky"><path d="M690 110L765 73 826 89 897 63 965 72 1025 58 1106 88" fill="none" stroke="#fff9c6" stroke-opacity=".85" stroke-width="2" stroke-dasharray="4 5"/><g fill="#fff8a9"><circle cx="765" cy="73" r="4"/><circle cx="826" cy="89" r="4"/><circle cx="1025" cy="58" r="4"/></g></g>'+
-    '<g class="coast-route"><path d="M711 142L864 115 935 108" stroke="#213950" stroke-width="2.5" fill="none"/><g stroke="#294052" stroke-width="4"><path d="M713 140v30m-10-28h21m210-36v40m-10-38h21"/></g>'+
-    '<g class="coast-car"><path d="M0 0v13m-7-13H7" fill="none" stroke="#23384c" stroke-width="4"/><path d="M-14 13H14L18 19V38L13 42H-13L-18 38V19Z" fill="#e8553c" stroke="#1d2c42" stroke-width="3"/><path d="M-14 19h12v12h-12zm16 0h12v12H2z" fill="#fcf0c6" stroke="#572e2c" stroke-width="2"/><path d="M-14 37h27" stroke="#ffbc4d" stroke-width="2"/></g></g>'+
-    '<g class="coast-finish" transform="translate(852 90)"><path d="M0 10V-17" stroke="#16384b" stroke-width="3"/><path d="M0-17L24-11 0-4Z" fill="#ffcc46" stroke="#592f30" stroke-width="2"/></g></svg>';
-  bay.prepend(scene);
+  // Build the overlay once, when a visitor actually lights the first landmark.
+  function drawLandmarks(){
+    const scene=document.createElement("div");
+    scene.className="coast-life";
+    scene.setAttribute("aria-hidden","true");
+    const spokes=Array.from({length:10},(_,i)=>'<g transform="rotate('+36*i+')"><path d="M-2 3V-37H2V3" fill="#643820" stroke="#372633" stroke-width="1.5"/><path d="M-1-9V-34" stroke="#de9a53" stroke-width="1.6"/><path d="M-7-39H6V-34H-7Z" fill="#a25e34" stroke="#462831" stroke-width="2"/></g>').join("");
+    scene.innerHTML='<svg viewBox="0 0 1366 574" preserveAspectRatio="none" width="100%" height="100%">'+
+      '<defs><linearGradient id="coast-light"><stop stop-color="#ffec96" stop-opacity="0"/><stop offset="1" stop-color="#fff4c0"/></linearGradient><radialGradient id="coast-lamp"><stop stop-color="#fff"/><stop offset=".37" stop-color="#fff4a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffc33e" stop-opacity="0"/></radialGradient></defs>'+
+      '<g class="coast-beacon"><path class="coast-ray" fill="url(#coast-light)" d="M617 226L417 145V244L617 234Z"/><circle cx="618" cy="230" r="29" fill="url(#coast-lamp)"/><path d="M606 235v-9h23v9Z" fill="#fff5a9" opacity=".85"/>'+
+      '<g class="coast-glint" fill="#fff7c1"><path d="M595 417h32v2h-32zm-26 8h23v2h-23zm18 10h34v2h-34zm-35 8h14v2h-14zm9 17h23v2h-23zm25-8h20v2h-20z"/></g></g>'+
+      '<g class="coast-mill"><g transform="translate(1266 376) skewY(-6) scale(.78 1)"><g class="coast-wheel"><circle r="34" fill="#291f27" fill-opacity=".77" stroke="#613928" stroke-width="5"/>'+spokes+'<circle r="33" fill="none" stroke="#cf8851" stroke-width="2"/><circle r="8" fill="#b16b32" stroke="#362736" stroke-width="3"/><circle r="4" fill="#f6c171"/></g></g>'+
+      '<path class="coast-wash" d="M1261 381l-3 24-11 11h42l-13-11-5-24Z" fill="#90ecff" opacity=".6"/><g class="coast-foam" fill="#eaffff"><path d="M1246 412h5v4h-5zm8-9h3v5h-3zm13 3h5v6h-5zm9-9h4v4h-4zm8 14h6v5h-6zm11-5h3v3h-3z"/></g></g>'+
+      '<g class="coast-link"><path d="M596 89L670 66 732 87 783 65 842 48 897 57" fill="none" stroke="#fff9c6" stroke-opacity=".84" stroke-width="1.5" stroke-dasharray="3 4"/><g fill="#fff8a9"><circle cx="670" cy="66" r="3"/><circle cx="732" cy="87" r="3"/><circle cx="842" cy="48" r="3"/></g></g>'+
+      '<g class="coast-link small-sky"><path d="M690 110L765 73 826 89 897 63 965 72 1025 58 1106 88" fill="none" stroke="#fff9c6" stroke-opacity=".85" stroke-width="2" stroke-dasharray="4 5"/><g fill="#fff8a9"><circle cx="765" cy="73" r="4"/><circle cx="826" cy="89" r="4"/><circle cx="1025" cy="58" r="4"/></g></g>'+
+      '<g class="coast-route"><path d="M711 142L864 115 935 108" stroke="#213950" stroke-width="2.5" fill="none"/><g stroke="#294052" stroke-width="4"><path d="M713 140v30m-10-28h21m210-36v40m-10-38h21"/></g>'+
+      '<g class="coast-car"><path d="M0 0v13m-7-13H7" fill="none" stroke="#23384c" stroke-width="4"/><path d="M-14 13H14L18 19V38L13 42H-13L-18 38V19Z" fill="#e8553c" stroke="#1d2c42" stroke-width="3"/><path d="M-14 19h12v12h-12zm16 0h12v12H2z" fill="#fcf0c6" stroke="#572e2c" stroke-width="2"/><path d="M-14 37h27" stroke="#ffbc4d" stroke-width="2"/></g></g>'+
+      '<g class="coast-finish" transform="translate(852 90)"><path d="M0 10V-17" stroke="#16384b" stroke-width="3"/><path d="M0-17L24-11 0-4Z" fill="#ffcc46" stroke="#592f30" stroke-width="2"/></g></svg>';
+    bay.prepend(scene);
+    return scene;
+  }
+  let landmarks;
   const passIcon='<svg viewBox="0 0 24 20" width="22" height="19" aria-hidden="true"><path d="M1 18 10 2l5 9 3-5 5 12Z" fill="#65b3bb" stroke="#183b50" stroke-width="1.8" stroke-linejoin="round"/><path d="m6 10 4-7 4 7-4-2z" fill="#fff"/></svg>';
   const peak=btn("peak-key",'<span aria-hidden="true">✦</span>');
   const shortcut=btn("peak-pass",passIcon+'<span></span>');
@@ -46,6 +51,7 @@
     bay.classList.toggle("lift-on",discovered);
     bay.classList.toggle("sky-linked",n===3||s.skills[2]||s.shells[2]);
     bay.classList.toggle("summit-flag",best!==null&&best>=5);
+    if(!landmarks&&bay.matches(".beacon-on,.mill-on,.lift-on,.sky-linked"))landmarks=drawLandmarks();
     shortcut.hidden=route.hidden=!discovered;
     const invitation=t("Ride Snowcap Pass","去雪山滑单板");
     peak.title=discovered?invitation:t("A glint on the summit","山顶有什么在发光");
@@ -116,18 +122,22 @@
   document.addEventListener("keydown",e=>{if(!tip.hidden&&e.key==="Escape"){e.preventDefault();dismiss(true)}});
   tip.addEventListener("focusout",e=>{if(e.relatedTarget&&!tip.contains(e.relatedTarget)&&e.relatedTarget!==pet)dismiss()});
   // Read positions only when the layout changes, never once per landmark per scroll.
-  let bounds=[],endY=0;
+  let bounds=[],endY=0,lesson=null;
   function measure(){
     const y=scrollY;
     bounds=list.map(el=>{
       const r=el.getBoundingClientRect();
       return {top:r.top+y,height:Math.max(1,r.height)};
     });
+    const game=$(".st-game")?.getBoundingClientRect();
+    lesson=game&&{top:game.top+y,bottom:game.bottom+y};
     endY=document.documentElement.scrollHeight;
     queue();
   }
   const changes=new ResizeObserver(measure);
   for(const el of [...list,$(".wrap"),$("#top"),$(".harbour-belt")])changes.observe(el);
+  // The hunt moves one game between chapters, even when their heights match.
+  for(const area of document.querySelectorAll("#writing .region,#how-i-work .region,#skills .region"))changes.observe(area);
   function track(){
     frame=0;
     const delta=scrollY-previousY;previousY=scrollY;
@@ -136,8 +146,7 @@
     let at=-1;
     for(let i=0;i<bounds.length&&bounds[i].top<=limit;i++)at=i;
     if(scrollY+innerHeight>=endY-8)at=list.length-1;
-    const lesson=at>=0&&$(".st-game")?.getBoundingClientRect();
-    const visible=!rest&&at>=0&&!(lesson&&lesson.top<innerHeight*.75&&lesson.bottom>innerHeight*.28);
+    const visible=!rest&&at>=0&&!(lesson&&lesson.top<scrollY+innerHeight*.75&&lesson.bottom>scrollY+innerHeight*.28);
     if(pet.hidden===visible)pet.hidden=!visible;
     if(!visible){if(current!==-1)dismiss();current=-1;return}
     const moved=current!==at;
@@ -145,19 +154,19 @@
       const r=bounds[at];
       const fraction=Math.min(1,Math.max(0,(limit-r.top)/r.height));
       pet.style.setProperty("--height",Math.round(innerHeight*(.64-.18*Math.sin(Math.PI*fraction)))+"px");
-    }else pet.style.removeProperty("--height");
+    }else if(pet.style.getPropertyValue("--height"))pet.style.removeProperty("--height");
     if(moved){current=at;pet.dataset.area=String(at);dismiss()}
     if(!tip.hidden&&Math.abs(delta)>3)dismiss();
     if(!tip.hidden)return;
     if(reduced.matches)return;
-    if(moved||(!compact.matches&&Math.abs(delta)>1)){
+    if(!compact.matches&&(moved||Math.abs(delta)>1)){
       const offset=Math.min(44,Math.abs(delta)*.65+7)*Math.sign(delta);
       pet.style.setProperty("--lag",offset+"px");
       pet.classList.add("following");
       clearTimeout(stopTimer);
       stopTimer=setTimeout(()=>{pet.style.setProperty("--lag","0px");pet.classList.remove("following")},165);
-      if(moved)pet.querySelector("canvas").animate([{translate:"0 5px"},{translate:"0 -12px",rotate:"-6deg"},{translate:"0 0"}],{duration:440,easing:"ease-out"});
     }
+    if(moved)pet.querySelector("canvas").animate([{translate:"0 5px"},{translate:"0 -12px",rotate:"-6deg"},{translate:"0 0"}],{duration:440,easing:"ease-out"});
   }
   function queue(){if(!frame)frame=requestAnimationFrame(track)}
   function update(){

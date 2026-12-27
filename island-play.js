@@ -46,6 +46,7 @@
   };
   function stop(){
     clearTimeout(timer);clearTimeout(ambient);clearTimeout(hideNote);
+    putBack();
     note.hidden=true;
     delete bay.dataset.scene;
     for(const motion of animations)motion.cancel();
@@ -55,9 +56,10 @@
     schedule();
   }
   function animate(el,keys,duration,delay=0,easing="ease-out"){
-    const a=el.animate(keys,{duration,delay,easing,fill:el.parentElement===layer?"both":"none"});
+    const transient=el.classList.contains("cove-item");
+    const a=el.animate(keys,{duration,delay,easing,fill:transient?"both":"none"});
     animations.add(a);
-    a.onfinish=()=>{animations.delete(a);a.cancel();if(el.parentElement===layer)el.remove()};
+    a.onfinish=()=>{animations.delete(a);a.cancel();if(transient)el.remove()};
   }
   function token(art,kind=""){
     const item=document.createElement("i");
@@ -252,6 +254,7 @@
     clearTimeout(idle);
     if(unavailable()||reduced.matches||drag||bay.dataset.playing||bay.dataset.scene)return;
     idle=setTimeout(()=>{
+      if(unavailable()||drag||bay.dataset.playing||bay.dataset.scene)return;
       if(bay.querySelector(":focus-visible")||(matchMedia("(hover:hover)").matches&&bay.querySelector(".wild:hover")))return schedule();
       const pairs=friends();
       const choices=guide.state().night?["stargaze","nap","chase"]:["fishing","chase","nap"];
@@ -259,6 +262,126 @@
       const scene=choices[turn++%choices.length];
       perform(scene,pairs.length?pairs[turn%pairs.length]:null);
     },wait);
+  }
+
+  // One letter at a time. This activity doesn't write to the visitor's notebook.
+  const bottle=document.createElement("button");
+  bottle.type="button";
+  bottle.className="tide-bottle";
+  bottle.title=text("Message in a bottle","捞起漂流瓶");
+  bottle.setAttribute("aria-label",bottle.title);
+  bottle.setAttribute("aria-expanded","false");
+  bottle.innerHTML='<svg viewBox="0 0 34 32" aria-hidden="true" shape-rendering="crispEdges">'+
+    '<path fill="#173550" d="M19 1h8v3h3v7h-3v4h-3v7h-3v3h-3v3H6v-3H3V14h3v-3h3V8h7V5h3z"/>'+
+    '<path fill="#ed9752" d="M21 3h5v3h2v3h-4V7h-3z"/><path fill="#5bdadf" d="M18 7h3v3h4v3h-3v8h-3v2h-3v3H7v-3H5v-8h3v-3h3v-2h7z"/>'+
+    '<path fill="#fff9cc" d="M7 17h3v-3h3v-2h4v3h3v3h-3v3h-3v2h-4v-3H7z"/><path fill="#ed5254" d="M11 16h5v4h-5z"/>'+
+    '<path fill="#fff" d="M9 12h4v2H9zm-3 3h2v4H6zm12-7h2v2h-2zM27 17h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/>'+
+    '<path fill="#1b6880" d="M0 26h24v3H0zM8 30h11v2H8z"/><path fill="#d4fffc" d="M0 25h8v2H0zm12 2h10v2H12zM5 29h5v2H5z"/></svg>';
+  const letter=document.createElement("div");
+  letter.id="tide-letter";
+  letter.className="cove-note tide-letter";
+  letter.hidden=true;
+  letter.innerHTML='<span></span><button type="button" aria-label="'+text("Put the letter back","放回漂流瓶")+'">×</button>';
+  bay.append(bottle,letter);
+  bottle.setAttribute("aria-controls",letter.id);
+  let recipient=null,letters=0;
+  function putBack(){
+    if(!recipient)return;
+    recipient.classList.remove("tide-friend");
+    recipient.removeAttribute("aria-describedby");
+    recipient=null;
+    letter.hidden=true;
+    bottle.setAttribute("aria-expanded","false");
+  }
+  function cancelLetter(){
+    stop();
+    bottle.focus({preventScroll:true});
+  }
+  letter.lastElementChild.onclick=cancelLetter;
+  bottle.onclick=e=>{
+    if(recipient){cancelLetter();return}
+    if(unavailable()||drag)return;
+    stop();
+    const state=guide.state();
+    const first=group.findIndex(b=>id(b)===state.buddy);
+    recipient=group[((first<0?1:first)+letters)%3];
+    const n=id(recipient),name=state.names[n],gift=gifts[n];
+    const clue=text("Give "+gift[0]+" to "+name,"点 "+name+"，送出"+gift[0]);
+    letter.firstElementChild.innerHTML=gift[1];
+    letter.firstElementChild.append(clue);
+    letter.hidden=false;
+    recipient.classList.add("tide-friend");
+    recipient.setAttribute("aria-describedby","tide-letter");
+    bottle.setAttribute("aria-expanded","true");
+    bay.dataset.playing="letter";
+    spoken.textContent=clue;
+    if(!e.detail)recipient.focus({preventScroll:true});
+  };
+
+  // The orca rises through the waterline. Only the whale and spray move, never the map.
+  function breach(night,slot){
+    const box=bay.getBoundingClientRect(),start=bottle.getBoundingClientRect();
+    const w=box.width,h=box.height,small=matchMedia("(max-width:720px)").matches;
+    const scale=Math.min(small ? w*.147 : w*.067,130);
+    const x=w*(small ? .145 : .421),y=h*(small ? .794 : .805);
+    const n=id(group[slot]),name=guide.state().names[n];
+    const from={x:start.left-box.left+start.width/2,y:start.top-box.top+start.height/2};
+    const p=measure()[slot];
+    const sky=night?"#a5a4ff":"#183957",belly=night?"#fff1bd":"#e6ffff";
+    const whale=token('<svg viewBox="0 0 58 36" shape-rendering="crispEdges">'+
+      '<path fill="#12263f" d="M0 19h6v2h3v3h3v-4h3v-3h4v-4h4V9h-2V5h-2V2h6v2h4v3h3v4h11v2h5v2h4v3h3v3h3v6h-3v3h-5v2h-8v2H28v-2h-7v-2h-5v-2h-6v3H6v2H0v-5h4v-3H2v-3H0Z"/>'+
+      '<path fill="'+sky+'" d="M3 21h3v2h3v3h5v-5h3v-2h4v-4h5V9h-2V5h2v2h3v6h13v2h5v2h4v3h3v3h2v3h-3v2H28v-2H16v1H9v2H5v2H2v-2h4v-5H3z"/>'+
+      '<path fill="'+belly+'" d="M30 19h3v-2h7v4h-3v2h-7zM17 26h7v2h13v-2h16v2h-4v2h-8v2H29v-2h-7v-2h-5z"/>'+
+      '<path fill="#0e1e39" d="M42 21h4v4h-4zM26 26h9v4h-3v4h-4v2h-6v-3h2v-3h2zM49 24h6v2h-6z"/>'+
+      '<path fill="#80d6f5" d="M20 17h4v2h-4zm8-4h8v2h-8z"/><path fill="white" d="M42 21h2v2h-2z"/></svg>',"orca");
+    whale.style.width=scale+"px";
+    const skyArt=night
+      ? '<path d="M5 43 14 21 36 14 57 4 79 18 92 37" fill="none" stroke="#abeaff" stroke-width="1.5"/>'+
+        [[5,43],[14,21],[36,14],[57,5],[79,18],[92,37]].map(([u,v])=>
+          '<path fill="#fff4b7" transform="translate('+u+' '+v+')" d="M0-5 1.5-1.5 5 0 1.5 1.5 0 5-1.5 1.5-5 0-1.5-1.5Z"/>').join("")
+      : ["#ff8270","#ffe483","#68ebcd"].map((c,i)=>
+        '<path fill="none" stroke-width="3" stroke="'+c+'" d="M'+(3+i*3)+' 50a'+(47-i*3)+' '+(47-i*3)+' 0 0 1 '+(94-i*6)+' 0"/>').join("");
+    const arcLight=token('<svg viewBox="0 0 100 50">'+skyArt+'</svg>',"sea-bow");
+    const bow=pose(x,y-scale*.47);
+    arcLight.style.width=scale*1.91+"px";
+    const message=night?text(name+" called the moon orca!",name+" 唤来了月光鲸！"):
+      text(name+" spotted an orca!",name+" 发现了虎鲸！");
+    tell(message);
+    bay.dataset.scene="orca";
+    if(reduced.matches){
+      whale.style.transform=pose(x,y-scale*.38,1,-8);
+      arcLight.style.transform=bow;
+    }else{
+      arc(gifts[n][1],from,p,0,night,h);
+      hop(slot,-1,445,true,h);
+      // The friend on the shoreline jumps at the splash, after the whale has passed.
+      for(const [i,delay] of [[0,1070],[2,1340],[1,2240]])hop(i,-1,delay,true,h);
+      const jump=Array.from({length:25},(_,i)=>{
+        const u=i/24;
+        return {transform:pose(x+scale*(u-.5)*1.25,y+scale*(.39-3.85*u*(1-u)),1,-43+u*89),opacity:i===0||i===24?0:1};
+      });
+      const surface=document.createElement("div");
+      surface.className="tide-surface";
+      layer.append(surface);
+      surface.append(whale);
+      animate(whale,jump,1760,720,"linear");
+      animate(arcLight,[{opacity:0,transform:bow+" scale(.35)"},{opacity:.92,transform:bow,offset:.32},
+        {opacity:.94,transform:bow,offset:.7},{opacity:0,transform:bow}],2160,565);
+      for(const side of [-1,1]){
+        const sx=x+side*scale*.43,when=side<0?710:2130;
+        const ring=token("","sea-ring");
+        ring.style.width=scale*.86+"px";
+        animate(ring,[{opacity:0,transform:pose(sx,y,.25)},{opacity:1,transform:pose(sx,y,.6),offset:.2},
+          {opacity:0,transform:pose(sx,y,1.28)}],790,when);
+        for(let k=-1;k<=1;k++){
+          const rise=scale*(k===0 ? .52 : .34),dx=scale*k*.31;
+          animate(token(glint,night?"spark moon":"spark spray"),[
+            {opacity:0,transform:pose(sx,y,.4)},{opacity:1,transform:pose(sx+dx*.54,y-rise,1.1),offset:.42},
+            {opacity:0,transform:pose(sx+dx,y,.3)}],620,when+(k+1)*44);
+        }
+      }
+    }
+    timer=setTimeout(stop,3300);
   }
 
   function relay(){
@@ -287,8 +410,9 @@
     let suppressClick=false;
     button.addEventListener("pointerdown",e=>{
       if(e.button!==0||!e.isPrimary||drag)return;
-      stop();
       suppressClick=false;
+      if(recipient)return;
+      stop();
       button.setPointerCapture(e.pointerId);
       drag={x:e.clientX,y:e.clientY,pointer:e.pointerId,source:button,to:-1};
     });
@@ -312,6 +436,18 @@
       }
     });
     button.addEventListener("click",e=>{
+      if(recipient){
+        e.preventDefault();e.stopImmediatePropagation();
+        if(button!==recipient){
+          recipient.focus({preventScroll:true});
+          spoken.textContent=letter.firstElementChild.textContent;
+          if(!reduced.matches)hop(group.indexOf(recipient),1,0,false,bay.clientHeight);
+          return;
+        }
+        stop();letters++;
+        breach(guide.state().night,i);
+        return;
+      }
       if(!suppressClick||!e.detail)return;
       suppressClick=false;
       e.preventDefault();e.stopImmediatePropagation();
@@ -345,10 +481,22 @@
     if(e.newState==="open"&&e.target.tagName==="DIALOG"){cancelDrag();stop()}
   },true);
   window.addEventListener("pageshow",watch);
-  window.addEventListener("resize",()=>{cancelDrag();stop()});
+  // A phone's address bar can resize the viewport without moving the island.
+  let size;
+  new ResizeObserver(([entry])=>{
+    const {width,height}=entry.contentRect;
+    if(size&&(size.width!==width||size.height!==height)){cancelDrag();stop()}
+    size={width,height};
+  }).observe(bay);
   document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&recipient){cancelLetter();return}
     if(e.key==="Escape"&&(bay.dataset.playing||bay.dataset.scene||!note.hidden)){cancelDrag();stop()}
   });
-  reduced.addEventListener("change",()=>{cancelDrag();stop()});
-  window.addEventListener("portfolio:clear-roles",()=>{cancelDrag();stop();next=turn=0;hinted=false});
+  reduced.addEventListener("change",()=>{
+    // Media changes may arrive after a new, already static delivery has begun.
+    if(animations.size){stop();return}
+    if(reduced.matches)clearTimeout(ambient);
+    schedule();
+  });
+  window.addEventListener("portfolio:clear-roles",()=>{cancelDrag();stop();next=turn=letters=0;hinted=false});
 })();

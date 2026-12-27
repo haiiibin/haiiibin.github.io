@@ -205,3 +205,36 @@ html:has(#snowcap-run[open]) {overflow:hidden}
  .cove-note {left:50%;top:10.5%;max-width:91%;font-size:clamp(11px,3vw,14px);padding:5px 10px}
 }
 @media(print){.cove-note,.home-world .ask-compact,.topbar .trail-pal {display:none!important}}
+
+/* A little post office in the shallows. */
+.tide-bottle {position:absolute;left:42.1%;top:79%;translate:-50% -50%;width:clamp(44px,4vw,65px);height:48px;display:grid;place-items:center;border:0;padding:0;background:none;cursor:pointer;z-index:1}
+.tide-bottle svg {width:78%;filter:drop-shadow(0 0 3px #fffbb5)}
+.tide-bottle:focus-visible {outline:3px solid #fff4a4;outline-offset:1px;border-radius:50%}
+.tide-bottle:active svg {scale:.87}
+.vista[data-scene=orca] .tide-bottle,.vista[data-playing]:not([data-playing=letter]) .tide-bottle {visibility:hidden}
+.vista .tide-letter:not([hidden]) {display:flex;gap:4px;align-items:center;padding:0 0 0 10px;top:11%;left:58%}
+.tide-letter span {display:flex;align-items:center;gap:7px}
+.tide-letter svg {width:22px;flex:none}
+.tide-letter button {background:transparent;color:inherit;border:0;padding:0;font:700 21px/1 system-ui;min-height:36px;width:36px;cursor:pointer;pointer-events:auto}
+.vista .tide-friend canvas {filter:drop-shadow(0 0 3px white) drop-shadow(0 0 6px #ffd01a)}
+.tide-friend:after {content:"";position:absolute;left:50%;bottom:98%;translate:-50%;width:20px;height:13px;background:#ffe15c;clip-path:polygon(0 0,100% 0,50% 100%)}
+.vista .cove-item.orca {aspect-ratio:58/36;z-index:1;filter:drop-shadow(0 1px 0 #fff9)}
+.vista .cove-item.sea-bow {aspect-ratio:2;filter:drop-shadow(0 0 4px #fff9);transform-origin:center bottom}
+.vista .cove-item.spray {filter:brightness(2)}
+.vista .cove-item.sea-ring {aspect-ratio:5;border:2px solid #eaffff;border-radius:50%;filter:none}
+.vista[data-scene=orca] .cove-stage {z-index:0}
+.tide-surface {position:absolute;inset:0 0 19.5%;overflow:hidden}
+[data-theme=dark] .tide-bottle svg,[data-theme=dark] .vista .cove-item.orca {filter:drop-shadow(0 0 6px #89ffff)}
+@media(max-width:720px) {
+ .tide-bottle {left:max(22px,6.4%);top:77%;height:44px}
+ .tide-bottle svg {width:clamp(24px,7vw,36px)}
+ .vista .tide-letter:not([hidden]) {left:50%;top:13%;max-width:97%}
+ .tide-surface {bottom:20.6%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .tide-bottle svg {animation:tide-rock 3.7s ease-in-out infinite}
+ .tide-friend:after {animation:tide-point .76s ease-in-out infinite alternate}
+ @keyframes tide-rock {0%,100%{transform:rotate(-7deg)}50%{transform:translateY(-4px) rotate(6deg)}}
+ @keyframes tide-point {to{transform:translateY(-6px)}}
+}
+@media print {.tide-bottle,.tide-letter {display:none!important}}
