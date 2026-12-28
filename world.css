@@ -618,7 +618,7 @@ html:not(.island-ready) .career li {padding:15px 0}
   html.js:not(.island-ready) .home-world .party {width:152px}
 }
 @media (prefers-reduced-motion:no-preference) {
-  .home-world .transcript pre.read {animation:lines-in .32s steps(8,end)}
+  .home-world .transcript pre.tr-revealed {animation:lines-in .32s steps(8,end)}
   @keyframes lines-in {from{clip-path:inset(0 0 87%)}to{clip-path:inset(0)}}
 }
 

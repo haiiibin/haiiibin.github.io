@@ -94,7 +94,7 @@ document.documentElement.classList.add("js");
 <link href="/site.css?v=7ed3642ebb" rel="stylesheet"/>
 <link href="/chat.css?v=3756beae1e" rel="stylesheet"/>
 <link href="/field-notes.css?v=8a918a831a" rel="stylesheet"/>
-<link href="/world.css?v=0760010491" rel="stylesheet"/>
+<link href="/world.css?v=2908d11b56" rel="stylesheet"/>
 <script defer="" src="site.js?v=87a592eb0d"></script>
 <script defer="" src="portfolio.js?v=fac1c11e13"></script>
 <script defer="" src="chat.js?v=383dd41b17"></script>
@@ -472,7 +472,7 @@ document.documentElement.classList.add("js");
   // Keep the full example in the document, even during the optional reveal.
   const typeVisiblePanel=()=>{
     const pre=document.querySelector('.transcript [role="tabpanel"]:not([hidden]) pre');
-    if(pre&&!pre.classList.contains("read"))pre.classList.add("read");
+    pre?.classList.add("tr-revealed");
   };
   let transcriptSeen=false;
 
