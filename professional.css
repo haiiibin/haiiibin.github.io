@@ -54,6 +54,9 @@ html:not(.js) .topbar {position:static}
 .networks a:hover,.contact a:hover {color:var(--exp-strong);text-decoration:underline;text-underline-offset:5px}
 .summary a {font-weight:550;white-space:nowrap;color:var(--exp-strong);text-decoration:underline;text-decoration-color:var(--axis);text-underline-offset:4px}
 .summary:lang(zh-Hans) .academic {display:block}
+@media (min-width:721px) and (max-width:1366px) {
+  .intro .summary:lang(zh-Hans) {text-wrap:balance}
+}
 .summary a:hover {text-decoration-color:var(--accent)}
 .panorama {position:relative;width:100%;max-width:462px;justify-self:end;align-self:center;isolation:isolate}
 .coastline {display:block;width:100%;aspect-ratio:1.85;height:auto;object-fit:cover;border-radius:3px}
@@ -136,6 +139,12 @@ html:not(.js) .topbar {position:static}
   .expertise a,.networks a,.selected-work a {min-height:42px;align-content:center;text-wrap:balance}
   .expertise a {display:block;padding-block:10px}
   .profile .selected-work a {align-items:center}
+}
+@media screen and (any-pointer:coarse) and (min-width:721px) and (max-width:920px) {
+  .selected-work {grid-template-columns:27% minmax(0,1fr);gap:0 18px;padding-block:10px}
+  .profile .selected-work h2 {grid-area:1/1/4/2;align-self:start;padding-top:12px}
+  .profile .selected-work a {grid-column:2;justify-content:space-between;min-height:44px}
+  .selected-work a+a {border-top:1px solid var(--hair)}
 }
 .reading {padding-top:46px}
 .reading .eyebrow {line-height:1.6;letter-spacing:.11em}
@@ -245,6 +254,9 @@ html:not(.js) .topbar {position:static}
   .chat-dock .chat-ask {min-height:38px}
   .chat-ask .chat-badge {width:32px;height:32px}
   .chat-dock svg {width:17px;height:17px}
+}
+@media screen and (any-pointer:coarse) and (min-width:721px) and (max-width:1020px) {
+  .js .tb-in:not(:has(.chat-dock))::after {flex-basis:40px}
 }
 @media(min-width:661px) and (max-width:790px) {
   .topbar .island-link {font-size:12px;gap:4px}

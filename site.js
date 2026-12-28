@@ -22,6 +22,8 @@
   const nav = document.querySelector(".topbar");
   const menu = nav.querySelector(".menu-btn");
   function closeMenu(){ menu.setAttribute("aria-expanded","false"); }
+  // A hidden menu button need not lose focus when iPad Split View changes size.
+  matchMedia("(max-width:660px)").addEventListener("change",closeMenu);
   menu.addEventListener("click", () => {
     menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
   });

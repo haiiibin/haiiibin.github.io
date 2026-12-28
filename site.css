@@ -422,6 +422,14 @@
   .topbar .brand:hover::after { transform:translateY(-50%); }
   .topbar .theme-btn { min-width:36px;min-height:36px; }
 }
+@media screen and (any-pointer:coarse) {
+  #pmChips .tl-chip,.radar-chips button.tl-chip,.transcript .tr-tab,
+  .bench input[type=range] { min-height:44px; }
+}
+@media screen and (any-pointer:coarse) and (min-width:721px) {
+  .topbar .theme-btn,.topbar .guide-key,.topbar .locale,.topbar .ask-compact,
+  .topbar .chat-dock .chat-ask { min-width:40px;min-height:40px; }
+}
 @media screen and (min-width:661px) {
   main :focus-visible { scroll-margin-block:92px 100px; }
 }

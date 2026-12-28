@@ -251,6 +251,10 @@ html:has(#snowcap-run[open]) {overflow:hidden}
 .sky-flake {width:clamp(5px,.59vw,11px);opacity:.89}
 .sky-cloud {width:clamp(70px,13vw,240px);opacity:.7}
 .sky-weather .sky-flock {width:clamp(51px,6vw,107px);fill:#304968}
+@media (min-width:721px) and (max-width:1100px) {
+  .sky-weather .sky-flock {translate:12vw -10px}
+  .vista .tide-bottle {top:76%}
+}
 .sky-glint {width:clamp(7px,.85vw,15px);fill:#fff9aa}
 .sky-weather .sky-lantern,[data-theme=dark] .sky-weather .sky-flock {display:none}
 [data-theme=dark] .sky-weather .sky-lantern {display:block;width:clamp(10px,1.45vw,26px);filter:drop-shadow(0 0 5px #ffb662)}

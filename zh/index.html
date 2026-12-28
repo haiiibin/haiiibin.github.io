@@ -77,18 +77,29 @@ document.documentElement.classList.add("js");
   } catch(e){ document.documentElement.setAttribute("data-theme", "light"); }
   const html=document.documentElement;
   const time=html.dataset.theme==="dark"?"night":"day";
-  const standard=matchMedia("(max-resolution: 1dppx)").matches;
-  let size="wide";
-  if(matchMedia("(max-width: 720px)").matches || standard && matchMedia("(max-width: 1140px)").matches) size="small";
-  else if(standard && matchMedia("(max-width: 1440px)").matches) size="medium";
+  const small=matchMedia("(max-width:720px), (max-width:1140px) and (max-resolution:1dppx)");
+  const medium=matchMedia("(max-width:1440px) and (max-resolution:1dppx), (pointer:coarse) and (max-width:1280px) and (max-height:1280px)");
+  const touch=matchMedia("(pointer:coarse)");
+  const sizes=["small","medium","wide"];
+  let loaded=-1;
+  function selectBay(){
+    const next=small.matches?0:medium.matches?1:2;
+    // A narrower split pane can keep showing the sharper image already in memory.
+    if(next===loaded || (touch.matches && next<loaded))return;
+    loaded=next;
+    html.dataset.baySize=sizes[next];
+  }
+  selectBay();
+  for(const query of [small,medium,touch])query.addEventListener("change",selectBay);
   const bay=document.createElement("link");
   bay.rel="preload";bay.as="image";bay.fetchPriority="high";
-  bay.href="/images/bay-"+time+"-"+size+".webp";
+  bay.href="/images/bay-"+time+"-"+html.dataset.baySize+".webp";
   document.head.append(bay);
   const friends=document.createElement("link");
   friends.rel="preload";friends.as="image";friends.fetchPriority="low";
   friends.id="friend-sprites";
-  friends.href=standard||size==="small"?"/images/friends-base-small.webp":"/images/friends-base.webp";
+  const compactFriends=matchMedia("(max-resolution:1dppx), (pointer:coarse) and (max-width:940px)").matches;
+  friends.href=compactFriends||small.matches?"/images/friends-base-small.webp":"/images/friends-base.webp";
   document.head.append(friends);
   // Reserve the welcome area before the deferred scripts run.
   try {
@@ -99,11 +110,11 @@ document.documentElement.classList.add("js");
   } catch {}
 })();
 </script>
-<link href="/site.css?v=6eef5811c8" rel="stylesheet"/>
+<link href="/site.css?v=e9f6fee140" rel="stylesheet"/>
 <link href="/chat.css?v=7a453b8d65" rel="stylesheet"/>
 <link href="/field-notes.css?v=8a918a831a" rel="stylesheet"/>
-<link href="/world.css?v=e6fd58ff5c" rel="stylesheet"/>
-<script defer="" src="site.js?v=87a592eb0d"></script>
+<link href="/world.css?v=b7d0fabbdf" rel="stylesheet"/>
+<script defer="" src="site.js?v=e77f76fac5"></script>
 <script defer="" src="portfolio.js?v=ddd51bad5c"></script>
 <script defer="" src="chat.js?v=171d9e05a3"></script>
 <script defer="" src="coast.js?v=86acbad8c0"></script>
@@ -114,7 +125,7 @@ document.documentElement.classList.add("js");
 <script defer="" src="discovery.js?v=543df6322e"></script>
 <link href="/star-trail.css?v=9673135471" rel="stylesheet"/>
 <script defer="" src="/star-trail.js?v=97fdd712a0"></script>
-<link href="/island-life.css?v=d52af64594" rel="stylesheet"/>
+<link href="/island-life.css?v=4d4323b1d9" rel="stylesheet"/>
 <script defer="" src="/snowcap.js?v=944d701eba"></script>
 <script defer="" src="/island-life.js?v=81bcc27e62"></script>
 <script defer="" src="/island-play.js?v=7aab81667c"></script>
@@ -528,7 +539,7 @@ document.documentElement.classList.add("js");
       const control=event.target.closest("#themeBtn,.map-toggle,.map-tag.academy,.st-invite,.show-guide");
       if(!control)return;
       const night=document.documentElement.dataset.theme==="dark";
-      const width=matchMedia("(max-width:720px)").matches?"small":"wide";
+      const width=document.documentElement.dataset.baySize;
       const asset=control.id==="themeBtn"?"bay-"+(night?"day":"night")+"-"+width:
         control.matches(".show-guide")?"friends-grown":
         control.matches(".st-invite")?"chapters":"trail-"+(night?"night":"day");
