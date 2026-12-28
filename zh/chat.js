@@ -282,7 +282,14 @@
   document.addEventListener("keydown",event=>{
     if(event.key!=="/" || event.isComposing || event.altKey||event.metaKey||event.ctrlKey||
       event.target.matches("input,textarea,select,[contenteditable=true]")||document.querySelector("dialog[open],#panel.open"))return;
-    event.preventDefault();open(false,document.querySelector(".home-world .ask-compact:not([hidden])")||dock.querySelector(".chat-ask"));
+    event.preventDefault();
+    // A keyboard shortcut should return to the link or control the reader left.
+    const trigger=document.activeElement;
+    if(trigger && trigger!==document.body) open(false,trigger);
+    else {
+      const compact=document.querySelector(".ask-compact");
+      open(false,compact?.getClientRects().length ? compact : dock.querySelector(".chat-ask"));
+    }
   });
   window.visualViewport?.addEventListener("resize",fit);
   window.visualViewport?.addEventListener("scroll",fit);

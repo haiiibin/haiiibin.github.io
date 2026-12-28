@@ -13,19 +13,22 @@
 
   // ---- Tooltip ----
   const tip = document.getElementById("tip");
+  let tipSize;
   function tlTip(title, dates, gist, ev){
     tip.innerHTML = '<div class="t-name">'+title+'</div><div class="t-meta">'+dates+'</div>'+(gist?'<div class="t-meta" style="margin-top:3px">'+gist+'</div>':'');
+    tipSize=tip.getBoundingClientRect();
     tip.style.opacity = 1; moveTip(ev);
   }
   function moveTip(ev){
+    if(!tipSize)return;
     const pad=14; let x=ev.clientX+pad, y=ev.clientY+pad;
-    const r=tip.getBoundingClientRect();
+    const r=tipSize;
     if(x+r.width>window.innerWidth-8) x=ev.clientX-r.width-pad;
     if(y+r.height>window.innerHeight-8) y=ev.clientY-r.height-pad;
     x=Math.max(8,x); y=Math.max(8,y);
-    tip.style.left=x+"px"; tip.style.top=y+"px";
+    tip.style.transform="translate("+x+"px,"+y+"px)";
   }
-  function hideTip(){ tip.style.opacity=0; }
+  function hideTip(){ tipSize=null; tip.style.opacity=0; }
 
   // ---- Detail panel ----
   const panel = document.getElementById("panel");

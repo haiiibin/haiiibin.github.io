@@ -17,9 +17,10 @@
 .score [data-value="0"] {background:#81919d}
 .score [data-value="-1"] {background:#d76047}
 .film {border-radius:9px;aspect-ratio:2.28;position:relative;background:var(--ink2) center 46%/cover;overflow:hidden}
-.film[data-shot="0"] {background-image:url(bay-day.webp)}
-.film[data-shot="1"] {background-image:url(professional/snowboard-yellow.webp);background-position:58% 54%}
-.film[data-shot="2"] {background-image:url(bay-night.webp)}
+.film[data-shot="0"] {background-image:url(images/bay-day-small.webp)}
+.film[data-shot="1"] {background-image:url(images/lab-snow.webp);background-position:58% 54%}
+.film[data-shot="2"] {background-image:url(images/bay-night-small.webp)}
+.film.waiting {background-image:none}
 .film span {position:absolute;bottom:10px;left:12px;right:auto;padding:5px 9px;border-radius:5px;background:#102539e6;color:#fff;font-size:12px}
 #timeline {margin:14px 0}
 #timeline [data-shot="1"] {background:#df992b}

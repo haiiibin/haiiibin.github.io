@@ -60,7 +60,7 @@
     background:var(--exp); animation: blink 1.05s steps(1) infinite; }
   @keyframes blink { 0%,55% { opacity:1; } 56%,100% { opacity:0; } }
   /* Tooltip */
-  #tip { position:fixed; pointer-events:none; z-index:40; max-width:260px;
+  #tip { position:fixed; top:0; left:0; width:max-content; pointer-events:none; z-index:40; max-width:260px;
     background:var(--surface); color:var(--ink); border:1px solid var(--border);
     border-radius:10px; padding:9px 11px; box-shadow:var(--shadow); font-size:12.5px; opacity:0; transition:opacity .1s; }
   #tip .t-name { font-weight:700; margin-bottom:3px; }
@@ -421,7 +421,12 @@
   .topbar .brand::after { display:block;inset:50% 0 auto;height:40px;background:none;transform:translateY(-50%); }
   .topbar .brand:hover::after { transform:translateY(-50%); }
   .topbar .theme-btn { min-width:36px;min-height:36px; }
-  #panel { height:100dvh;overscroll-behavior:contain;padding-top:0;scroll-padding-top:54px; }
+}
+@media screen and (min-width:661px) {
+  main :focus-visible { scroll-margin-block:92px 100px; }
+}
+@media screen and (any-pointer:coarse), screen and (max-width:720px), screen and (max-height:480px) {
+  body #panel { height:100dvh;overscroll-behavior:contain;padding-top:0;scroll-padding-top:54px; }
   #panel .panel-head { display:flex;align-items:center;justify-content:space-between;gap:6px;
     position:sticky;top:0;z-index:1;background:var(--surface);padding-top:6px; }
   #panel .close { order:1;flex:none; }

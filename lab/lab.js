@@ -37,9 +37,20 @@
   const still = document.querySelector(".film"), play = find("play-cut");
   const titles = ["Harbour by day", "A snowboarder in the mountains", "Harbour at night"];
   let timer, playing = false;
+  // Fetch the first still shortly before the storyboard comes into view.
+  if ("IntersectionObserver" in window) {
+    still.classList.add("waiting");
+    const observer=new IntersectionObserver(([entry])=>{
+      if (!entry.isIntersecting) return;
+      still.classList.remove("waiting");
+      observer.disconnect();
+    },{rootMargin:"600px 0px"});
+    observer.observe(still);
+  }
   const shots = () => buttons.filter(b => b.getAttribute("aria-pressed")==="true");
   function frame(button) {
     const k = buttons.indexOf(button);
+    if (playing) still.classList.remove("waiting");
     still.dataset.shot = k;
     still.setAttribute("aria-label",titles[k] || "No shots selected");
     still.firstElementChild.textContent = k < 0 ? "Choose a shot" : "0"+(k+1)+" / "+titles[k];

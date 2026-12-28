@@ -6,6 +6,8 @@ html:has(#conversation[open]) { overflow:hidden }
 body:has(#conversation[open]) .chat-dock, body:has(#panel.open) .chat-dock { visibility:hidden }
 body:has(.chat-dock):not(:has(dialog[open],#panel.open))::after { content:""; position:fixed; z-index:27; inset:auto 0 0; height:var(--dock-space); background:linear-gradient(transparent,var(--plane) 26%); pointer-events:none }
 body:has(.chat-dock) main.wrap { padding-bottom:calc(var(--dock-space) + 26px) }
+/* Let the article dock sit above the page fade, including its focus ring. */
+.wrap.reading:has(>.chat-dock) { z-index:auto }
 .chat-dock,#conversation { position:fixed; margin:0 auto; inset:auto 0 calc(18px + env(safe-area-inset-bottom)); width:min(590px,calc(100% - 30px)); background:var(--surface); color:var(--ink); font:14px/1.5 system-ui,-apple-system,sans-serif; border:1px solid var(--border); box-shadow:0 3px 6px #0e274713,0 9px 35px #0e27471c,0 0 0 4px color-mix(in srgb,var(--surface) 62%,transparent) }
 :where(.chat-dock,#conversation) :is(button,a):focus-visible { outline:2px solid var(--exp); outline-offset:2px }
 :where(.chat-dock,#conversation) button { font:inherit; color:inherit; border:none; padding:0; background:none; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px; min-height:40px; border-radius:20px }

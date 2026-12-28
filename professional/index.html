@@ -76,14 +76,14 @@ document.documentElement.classList.add("js");
   } catch(e){ document.documentElement.setAttribute("data-theme", "light"); }
 })();
 </script>
-<link rel="stylesheet" href="../site.css?v=bf306b050b">
-<link rel="stylesheet" href="../chat.css?v=3756beae1e">
-<link rel="stylesheet" href="../professional.css?v=83c045ac55">
+<link rel="stylesheet" href="../site.css?v=6eef5811c8">
+<link rel="stylesheet" href="../chat.css?v=7a453b8d65">
+<link rel="stylesheet" href="../professional.css?v=0eef386e76">
 <script defer src="../site.js?v=96d0dc182b"></script>
-<script defer src="../chat.js?v=d8146653b1"></script>
-<script defer src="../portfolio.js?v=65823bfb28"></script>
+<script defer src="../chat.js?v=0720ae4b80"></script>
+<script defer src="../portfolio.js?v=2394a17422"></script>
 <script defer src="winter.js?v=ab0634201d"></script>
-<link rel="stylesheet" href="../discovery.css?v=6ad89f21c7">
+<link rel="stylesheet" href="../discovery.css?v=fde9edac43">
 <!-- languages -->
 <link rel="alternate" hreflang="en" href="https://haiiibin.github.io/professional/">
 <link rel="alternate" hreflang="zh-Hans" href="https://haiiibin.github.io/zh/professional/">
@@ -128,6 +128,7 @@ document.documentElement.classList.add("js");
     <div class="panorama">
       <picture>
         <source media="(max-width: 720px)" srcset="/images/vancouver-mobile.webp">
+        <source srcset="/images/vancouver-standard.webp 1x, /images/vancouver-mobile.webp 2x, /professional/vancouver-kit.webp 3x">
         <img class="coastline" src="vancouver-kit.webp" width="1839" height="855" alt="A snowboarder in a yellow jacket above Vancouver’s harbour and skyline." fetchpriority="high">
       </picture>
       <canvas id="snow" aria-hidden="true" hidden></canvas>

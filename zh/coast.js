@@ -222,7 +222,7 @@ window.portfolioArt = (() => {
  // Each strip contains six square cells. Only request the grown strip when used.
  // Reuse the initial choice when the screen rotates during loading.
  const baseArt=document.getElementById("friend-sprites")?.href ||
-   (matchMedia("(max-width: 720px)").matches?"/images/friends-base-small.webp":"/images/friends-base.webp");
+   (matchMedia("(max-width: 720px), (max-resolution: 1dppx)").matches?"/images/friends-base-small.webp":"/images/friends-base.webp");
  const strips=["base","grown"].map(form=>{
    const image=new Image();
    image.decoding="async";

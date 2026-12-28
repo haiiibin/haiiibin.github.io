@@ -136,7 +136,6 @@ html:not(.js) .topbar {position:static}
   .expertise a,.networks a,.selected-work a {min-height:42px;align-content:center;text-wrap:balance}
   .expertise a {display:block;padding-block:10px}
   .profile .selected-work a {align-items:center}
-  body #panel {padding-top:0}
 }
 .reading {padding-top:46px}
 .reading .eyebrow {line-height:1.6;letter-spacing:.11em}
@@ -157,6 +156,12 @@ html:not(.js) .topbar {position:static}
 @media screen and (min-width:1021px) {
   body:has(.wrap.profile) .chat-ask .chat-badge {width:46px;height:46px}
   body:has(.wrap.profile) .chat-ask:hover .chat-badge {background:var(--exp-strong)}
+}
+@media screen and (min-width:1021px) and (max-width:1280px) {
+  /* Keep the trigger entirely in the gutter beside the article. */
+  .chat-dock {right:12px;padding:0;border:0}
+  .chat-dock :is(.chat-mail,.chat-ask>span:not(.chat-badge)) {display:none}
+  .chat-ask .chat-badge {width:44px;height:44px}
 }
 @media(min-width:661px) and (max-width:940px) {
   :root {--pad:4vw}

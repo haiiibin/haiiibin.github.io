@@ -37,9 +37,20 @@
   const still = document.querySelector(".film"), play = find("play-cut");
   const titles = ["日间海港", "山间的单板滑雪者", "海港夜色"];
   let timer, playing = false;
+  // Fetch the first still shortly before the storyboard comes into view.
+  if ("IntersectionObserver" in window) {
+    still.classList.add("waiting");
+    const observer=new IntersectionObserver(([entry])=>{
+      if (!entry.isIntersecting) return;
+      still.classList.remove("waiting");
+      observer.disconnect();
+    },{rootMargin:"600px 0px"});
+    observer.observe(still);
+  }
   const shots = () => buttons.filter(b => b.getAttribute("aria-pressed")==="true");
   function frame(button) {
     const k = buttons.indexOf(button);
+    if (playing) still.classList.remove("waiting");
     still.dataset.shot = k;
     still.setAttribute("aria-label",titles[k] || "未选择镜头");
     still.firstElementChild.textContent = k < 0 ? "请选择一个镜头" : "0"+(k+1)+" / "+titles[k];
