@@ -253,6 +253,9 @@ button {touch-action:manipulation}
 .skill-party .skill-terms {margin:0 0 5px}
 .skill-party a,.skill-projects a,#skill-challenge footer a {font-size:14px;line-height:1.5;font-weight:650;color:var(--exp-strong);text-underline-offset:4px;scroll-margin-block:100px}
 .skill-party a {display:inline-block}
+@media screen and (any-pointer:coarse), screen and (max-width:720px) {
+  .skill-party a,.skill-projects a {display:inline-flex;align-items:center;min-height:42px;text-wrap:balance}
+}
 .radar-col {border-left:1px solid var(--hair);padding:4px 0 4px clamp(20px,3vw,40px)}
 .radar-overview {display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}
 .radar-overview h3 {margin:0;font-size:18px;letter-spacing:-.02em}
@@ -324,6 +327,9 @@ body.home-world:has(.chat-dock)::after {display:none}
 .reading .journal-cover {position:relative;display:flex;align-items:center;margin:0 0 28px}
 .journal-cover>div {display:grid;gap:8px;position:relative;padding:18px 0 18px 24px}
 .reading .journal-cover a {font:700 13px var(--game-font);color:inherit}
+@media screen and (any-pointer:coarse), screen and (max-width:720px) {
+  .reading .journal-cover a {padding-block:12px;margin-block:-12px}
+}
 .journal-cover b {font:650 25px var(--book-font)}
 .reading header .quest {margin-top:4px}
 .return-path {margin-top:36px;font:650 14px/1.5 system-ui;justify-content:flex-start;flex-wrap:wrap}

@@ -36,8 +36,8 @@
     const project = document.getElementById(id);
     const related = projects.filter(p => p !== project);
     panel.innerHTML =
-      '<button class="close" aria-label="Close">×</button>' +
-      '<div class="p-type">'+esc(topics[project.dataset.topic])+'</div>' +
+      '<div class="panel-head"><button class="close" aria-label="Close">×</button>' +
+      '<div class="p-type">'+esc(topics[project.dataset.topic])+'</div></div>' +
       '<div class="p-name" id="panelTitle">'+esc(projectName(project))+'</div>' +
       '<div class="p-date">'+esc(project.dataset.date)+'</div>';
     panel.append(project.querySelector(".proj-body").cloneNode(true));

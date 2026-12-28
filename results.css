@@ -52,7 +52,7 @@
 #clear-file{margin-left:auto;color:var(--exp-strong);background:none;border:0;padding-inline:3px}
 .settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:5px 0}
 .sheet-choice,.settings label{display:grid;gap:6px;min-width:0}
-.settings .tick{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-height:30px}
+.settings .tick{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-height:40px}
 .tick input{width:18px;height:18px;accent-color:var(--exp-strong);margin:0}
 #check-status:not(:empty){padding:13px;background:var(--exp-wash);border-radius:8px;margin:12px 0}
 .report-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 15px;margin:20px 0 14px}

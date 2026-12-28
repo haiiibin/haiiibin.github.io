@@ -220,12 +220,15 @@ window.portfolioArt = (() => {
   ];
 
  // Each strip contains six square cells. Only request the grown strip when used.
+ // Reuse the initial choice when the screen rotates during loading.
+ const baseArt=document.getElementById("friend-sprites")?.href ||
+   (matchMedia("(max-width: 720px)").matches?"/images/friends-base-small.webp":"/images/friends-base.webp");
  const strips=["base","grown"].map(form=>{
    const image=new Image();
    image.decoding="async";
    image.fetchPriority=form==="base"?"low":"auto";
    image.onload=()=>window.dispatchEvent(new Event("portfolio:art"));
-   return {image,url:new URL("/images/friends-"+form+".webp",document.currentScript.src).href};
+   return {image,url:form==="base"?baseArt:"/images/friends-grown.webp"};
  });
  const painted=new WeakMap();
 

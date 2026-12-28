@@ -76,13 +76,13 @@ document.documentElement.classList.add("js");
   } catch(e){ document.documentElement.setAttribute("data-theme", "light"); }
 })();
 </script>
-<link rel="stylesheet" href="../site.css?v=7ed3642ebb">
+<link rel="stylesheet" href="../site.css?v=bf306b050b">
 <link rel="stylesheet" href="../chat.css?v=3756beae1e">
-<link rel="stylesheet" href="../professional.css?v=bfcad48302">
+<link rel="stylesheet" href="../professional.css?v=83c045ac55">
 <script defer src="../site.js?v=96d0dc182b"></script>
 <script defer src="../chat.js?v=d8146653b1"></script>
-<script defer src="../portfolio.js?v=bbf074b7ee"></script>
-<script defer src="winter.js?v=95c774c8e4"></script>
+<script defer src="../portfolio.js?v=65823bfb28"></script>
+<script defer src="winter.js?v=ab0634201d"></script>
 <link rel="stylesheet" href="../discovery.css?v=6ad89f21c7">
 <!-- languages -->
 <link rel="alternate" hreflang="en" href="https://haiiibin.github.io/professional/">
@@ -126,7 +126,10 @@ document.documentElement.classList.add("js");
       </div>
     </div>
     <div class="panorama">
-      <img class="coastline" src="vancouver-kit.webp" width="1839" height="855" alt="A snowboarder in a yellow jacket above Vancouver’s harbour and skyline." fetchpriority="high">
+      <picture>
+        <source media="(max-width: 720px)" srcset="/images/vancouver-mobile.webp">
+        <img class="coastline" src="vancouver-kit.webp" width="1839" height="855" alt="A snowboarder in a yellow jacket above Vancouver’s harbour and skyline." fetchpriority="high">
+      </picture>
       <canvas id="snow" aria-hidden="true" hidden></canvas>
       <button class="snowboarder" type="button" aria-label="Snowboarder, toggle snowfall" aria-pressed="false" aria-controls="snow" hidden><span>Let it snow</span></button>
     </div>

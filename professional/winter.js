@@ -2,14 +2,9 @@
 (() => {
   const scene = document.querySelector(".panorama");
   const snow = scene.querySelector("#snow");
-  const ctx = snow.getContext("2d");
-  if (!ctx) return;
   const rider = scene.querySelector(".snowboarder");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const flakes = Array.from({length: 134}, () => ({
-    x: Math.random(), y: Math.random(), depth: Math.random(), phase: Math.random() * Math.PI * 2
-  }));
-  let active = false, visible = true, frame, previous = 0;
+  let ctx, flakes, active = false, visible = true, frame, previous = 0;
 
   function draw(now) {
     const dt = Math.min((now - previous) / 1000, .05);
@@ -34,11 +29,33 @@
   function refresh() {
     cancelAnimationFrame(frame);
     if (!active || !visible || document.hidden) return;
+    const scale = Math.min(devicePixelRatio, 2);
+    const width = Math.round(scene.clientWidth * scale);
+    const height = Math.round(scene.clientHeight * scale);
+    if (snow.width !== width || snow.height !== height) {
+      snow.width = width;
+      snow.height = height;
+    }
     previous = performance.now();
     draw(previous);
   }
 
   function toggle() {
+    if (!ctx) {
+      ctx = snow.getContext("2d");
+      if (!ctx) { rider.hidden = true; return; }
+      flakes = Array.from({length: 134}, () => ({
+        x: Math.random(), y: Math.random(), depth: Math.random(), phase: Math.random() * Math.PI * 2
+      }));
+      new ResizeObserver(refresh).observe(scene);
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        refresh();
+      }).observe(scene);
+      reduced.addEventListener("change", refresh);
+      window.addEventListener("portfolio:theme", refresh);
+      document.addEventListener("visibilitychange", refresh);
+    }
     active = !active;
     snow.hidden = !active;
     rider.setAttribute("aria-pressed", String(active));
@@ -46,15 +63,6 @@
     refresh();
   }
 
-  snow.width = 1280;
-  snow.height = 640;
   rider.hidden = false;
   rider.addEventListener("click", toggle);
-  reduced.addEventListener("change", refresh);
-  window.addEventListener("portfolio:theme", refresh);
-  document.addEventListener("visibilitychange", refresh);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    refresh();
-  }).observe(scene);
 })();
