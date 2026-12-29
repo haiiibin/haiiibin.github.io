@@ -43,7 +43,7 @@
   }
   const has=k=>memory.done.includes(k),score=r=>Number(has(r[4][0]))+Number(has(r[5][0]));
   const levels=[t("Explorer","探索者"),t("Apprentice","见习"),t("Specialist","专精")];
-  const atlas=document.createElement("dialog");
+  const atlas=window.portfolioDialog();
   atlas.id="careers";atlas.setAttribute("aria-labelledby","atlas-title");
   atlas.innerHTML=`
     <header class="atlas-head">

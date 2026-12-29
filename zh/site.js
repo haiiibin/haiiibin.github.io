@@ -2,6 +2,55 @@
   "use strict";
   const professional = document.documentElement.classList.contains("professional");
   const base = new URL("./",document.currentScript.src);
+  // Older embedded engines expose only the MediaQueryList listener API.
+  window.portfolioWatchMedia = (query, listener) => {
+    if(query.addEventListener) query.addEventListener("change",listener);
+    else query.addListener(listener);
+  };
+  // Some embedded browsers can render the site but have no native modal dialog.
+  window.portfolioDialog = () => {
+    const box=document.createElement("dialog");
+    if(typeof box.showModal==="function")return box;
+    box.classList.add("fallback-dialog");
+    box.setAttribute("role","dialog");
+    box.setAttribute("aria-modal","true");
+    box.tabIndex=-1;
+    if(!("open" in box))Object.defineProperty(box,"open",{get:()=>box.hasAttribute("open")});
+    const shade=document.createElement("div");
+    shade.className="dialog-shade";
+    let previous;
+    function cancel(){
+      if(box.dispatchEvent(new Event("cancel",{cancelable:true})))box.close();
+    }
+    shade.onclick=cancel;
+    box.showModal=()=>{
+      if(box.open)return;
+      previous=document.activeElement;
+      document.documentElement.classList.add("dialog-open");
+      box.before(shade);
+      box.setAttribute("open","");
+      box.focus({preventScroll:true});
+    };
+    box.close=()=>{
+      if(!box.open)return;
+      box.removeAttribute("open");
+      shade.remove();
+      if(!document.querySelector(".fallback-dialog[open]"))document.documentElement.classList.remove("dialog-open");
+      previous?.focus({preventScroll:true});
+      box.dispatchEvent(new Event("close"));
+    };
+    box.addEventListener("keydown",e=>{
+      if(e.key==="Escape"){e.stopPropagation();cancel()}
+      if(e.key!=="Tab")return;
+      const targets=[...box.querySelectorAll("a[href],button,input,textarea,select,[tabindex]")]
+        .filter(el=>el.tabIndex>=0&&!el.disabled&&el.getClientRects().length);
+      const start=targets[0]||box, end=targets[targets.length-1]||box;
+      if(e.target===box||e.target===(e.shiftKey?start:end)){
+        e.preventDefault();(e.shiftKey?end:start).focus();
+      }
+    });
+    return box;
+  };
 
   // Resolve shared links from the site root, including links created after page load.
   window.portfolioLink = path => {
@@ -21,11 +70,50 @@
   // Navigation
   const nav = document.querySelector(".topbar");
   const menu = nav.querySelector(".menu-btn");
-  function closeMenu(){ menu.setAttribute("aria-expanded","false"); }
+  if(!menu.hasAttribute("aria-label"))menu.setAttribute("aria-label",menu.textContent.trim());
+  let deferredFit=false;
+  function closeMenu(){
+    menu.setAttribute("aria-expanded","false");
+    if(deferredFit)fitNavigation();
+  }
   // A hidden menu button need not lose focus when iPad Split View changes size.
-  matchMedia("(max-width:660px)").addEventListener("change",closeMenu);
+  window.portfolioWatchMedia(matchMedia("(max-width:660px)"),closeMenu);
+  window.addEventListener("pageshow",closeMenu);
+  // A WebView can increase text size independently of the width in CSS pixels.
+  // Measure only when the available space, font metrics or visible controls change.
+  const bar=nav.querySelector(".tb-in");
+  function fitNavigation(){
+    deferredFit=menu.getAttribute("aria-expanded")==="true";
+    if(deferredFit)return;
+    nav.classList.remove("crowded");
+    const guide=bar.querySelector(".guide-key");
+    if(bar.scrollWidth>bar.clientWidth+1 || bar.offsetHeight>82 ||
+       (guide && guide.scrollWidth>guide.clientWidth+2)) nav.classList.add("crowded");
+  }
+  document.addEventListener("DOMContentLoaded",()=>{
+    fitNavigation();
+    if(!window.ResizeObserver){
+      window.addEventListener("resize",fitNavigation);
+      return;
+    }
+    const sizes=new WeakMap();
+    let pending=0;
+    const watch=new ResizeObserver(entries=>{
+      let changed=false;
+      for(const {target,contentRect} of entries){
+        const last=sizes.get(target);
+        if(last && (last.width!==contentRect.width || last.height!==contentRect.height))changed=true;
+        if(target===bar && !nav.classList.contains("crowded") && bar.offsetHeight>82)changed=true;
+        sizes.set(target,contentRect);
+      }
+      if(changed && !pending)pending=requestAnimationFrame(()=>{pending=0;fitNavigation()});
+    });
+    watch.observe(bar);
+    bar.querySelectorAll(".locale,.ask-compact,.brand,.navlinks").forEach(el=>watch.observe(el));
+  },{once:true});
   menu.addEventListener("click", () => {
-    menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+    if(menu.getAttribute("aria-expanded")==="true")closeMenu();
+    else menu.setAttribute("aria-expanded","true");
   });
   document.addEventListener("click", e => {
     if(!nav.contains(e.target) || e.target.closest("a")) closeMenu();

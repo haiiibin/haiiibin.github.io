@@ -48,7 +48,7 @@
       quests:pick("Quests","职业挑战",".atlas-start"),
       gifts:pick("Play together","一起玩",".cove-play")
     };
-    if(Object.hasOwn(paths,last))return paths[last];
+    if(Object.prototype.hasOwnProperty.call(paths,last))return paths[last];
     if(/^stop-[0-5]$/.test(last)){
       const n=s.stamps.findIndex(v=>!v);
       return pick(n<0?"Revisit":"Next stop",n<0?"重游小岛":"下一站","#"+(n<0?last:"stop-"+n)+" .trail-stop");
@@ -278,8 +278,8 @@
     if(passport.open)renderPassport(state);
   }
   function createPassport(){
-    passport=document.createElement("dialog");
-    passport.className="passport-book";passport.setAttribute("aria-labelledby","passport-title");
+    passport=window.portfolioDialog();
+    passport.classList.add("passport-book");passport.setAttribute("aria-labelledby","passport-title");
     passport.innerHTML=`
       <div class="passport-in">
         <div class="book-head"><span class="kicker">Harbour Island</span><button class="dismiss" aria-label="Close passport">×</button></div>

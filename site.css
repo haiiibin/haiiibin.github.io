@@ -123,6 +123,9 @@
   .transcript .c-prompt { color:var(--exp); font-weight:700; }
   .transcript .c-cmd { color:var(--exp-strong); font-weight:600; }
   .transcript .c-agent { color:var(--ink); font-weight:600; }
+  .transcript .tr-rows { display:grid; grid-template-columns:max-content minmax(0,1fr);
+    align-items:start; column-gap:1.5ch; white-space:normal; }
+  .transcript .tr-rows .c-agent { white-space:nowrap; }
   .transcript .c-dot { color:var(--proj); }
   .transcript .c-key { color:var(--ink); font-weight:600; }
   .transcript .c-mut { color:var(--ink2); }
@@ -434,10 +437,18 @@
   main :focus-visible { scroll-margin-block:92px 100px; }
 }
 @media screen and (any-pointer:coarse), screen and (max-width:720px), screen and (max-height:480px) {
-  body #panel { height:100dvh;overscroll-behavior:contain;padding-top:0;scroll-padding-top:54px; }
+  body #panel { height:100vh;height:100dvh;overscroll-behavior:contain;padding-top:0;scroll-padding-top:54px; }
   #panel .panel-head { display:flex;align-items:center;justify-content:space-between;gap:6px;
     position:sticky;top:0;z-index:1;background:var(--surface);padding-top:6px; }
   #panel .close { order:1;flex:none; }
   #panel .p-links li { min-height:42px; }
 }
 .reading .ledger button[hidden] { display:none }
+html.dialog-open { overflow:hidden; }
+.dialog-shade { position:fixed;inset:0;background:#04182d88;z-index:1000; }
+dialog.fallback-dialog:not([open]) { display:none !important; }
+dialog.fallback-dialog[open] { position:fixed;inset:0;z-index:1001;overflow:auto;max-height:92vh; }
+@media(max-width:480px) {
+  .reading .ledger :is(div,button) {flex-wrap:wrap}
+  .reading .ledger :is(b,button span:last-child) {margin-inline-start:auto}
+}

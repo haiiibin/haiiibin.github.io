@@ -275,7 +275,7 @@ button {touch-action:manipulation}
 .skill-projects {display:flex;justify-content:center;gap:4px 18px;flex-wrap:wrap;margin:8px auto 0;scroll-margin-block:110px}
 .skill-projects:empty {display:none}
 .skill-projects a {padding:4px 0}
-#skill-challenge {box-sizing:border-box;max-width:min(475px,calc(100% - 26px));width:100%;max-height:88dvh;overflow:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);padding:clamp(16px,4vw,26px);margin:auto;border:2px solid var(--edge);border-radius:18px;box-shadow:0 5px 0 var(--edge),0 16px 72px #071d3144}
+#skill-challenge {box-sizing:border-box;max-width:min(475px,calc(100% - 26px));width:100%;max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);padding:clamp(16px,4vw,26px);margin:auto;border:2px solid var(--edge);border-radius:18px;box-shadow:0 5px 0 var(--edge),0 16px 72px #071d3144}
 #skill-challenge::backdrop {background:#061c2b85}
 #skill-challenge header,#skill-challenge footer {display:flex;align-items:center;gap:13px}
 #skill-challenge header {padding-bottom:14px;border-bottom:1px solid var(--hair)}
@@ -292,7 +292,7 @@ button {touch-action:manipulation}
   #skill-challenge header canvas {max-width:48px}
 }
 @media screen and (max-height:640px) {
-  #skill-challenge {max-height:calc(100dvh - 28px);padding-bottom:15px}
+  #skill-challenge {max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);padding-bottom:15px}
   #skill-challenge h2 {margin:12px 0 6px;font-size:23px}
   #skill-challenge p {margin-block:6px 12px}
 }
@@ -344,7 +344,7 @@ body.home-world:has(.chat-dock)::after {display:none}
 .reading header .quest {margin-top:4px}
 .return-path {margin-top:36px;font:650 14px/1.5 system-ui;justify-content:flex-start;flex-wrap:wrap}
 .return-path button {margin-left:auto}
-.passport-book {width:min(640px,100% - 22px);padding:0;background:var(--paper);border:2px solid var(--edge);border-radius:18px;color:var(--ink);max-height:calc(100dvh - 30px);overscroll-behavior:contain;scrollbar-width:thin}
+.passport-book {width:min(640px,100% - 22px);padding:0;background:var(--paper);border:2px solid var(--edge);border-radius:18px;color:var(--ink);max-height:calc(100vh - 30px);max-height:calc(100dvh - 30px);overscroll-behavior:contain;scrollbar-width:thin}
 .passport-book::backdrop {background:#04182d88;backdrop-filter:blur(5px)}
 .passport-in {padding:0 24px 24px}
 .book-head {background:var(--paper);position:sticky;top:0;padding:10px 0 4px;z-index:1}
@@ -526,6 +526,10 @@ html:not(.island-ready) .career li {padding:15px 0}
   .belt-inner {flex-direction:column;padding-block:7px 12px;gap:5px}
   .belt-inner .contact {gap:16px}
   .expedition {gap:9px;width:100%;justify-content:center}
+  .expedition button:first-child,.party,.party canvas {min-width:0}
+  .expedition .party {flex-shrink:1}
+  .expedition .party canvas {object-fit:contain}
+  .trail-stop .c-date {white-space:normal}
   .expedition button {gap:6px}
   .expedition .shell-count {padding-left:8px}
   .party canvas {width:clamp(22px,6.45vw,34px)}

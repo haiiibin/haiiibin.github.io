@@ -164,7 +164,7 @@
   ];
   // Habitat IDs stay stable when the visible cards are reordered.
   const cards=tasks.map((_,i)=>root.querySelector('.skill-party [data-resident="'+i+'"]').closest("article"));
-  const modal=document.createElement("dialog");
+  const modal=window.portfolioDialog();
   modal.id="skill-challenge";
   modal.setAttribute("aria-labelledby","challenge-title");
   modal.setAttribute("aria-describedby","challenge-situation");

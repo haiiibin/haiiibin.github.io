@@ -18,7 +18,7 @@
   dock.setAttribute("aria-label","Ask or contact Allen");
   dock.innerHTML = '<button type="button" class="chat-ask" aria-haspopup="dialog" aria-controls="conversation"><span class="chat-badge">'+icon.ask+'</span><span>Ask about Allen<span class="more">’s work</span>…</span><kbd aria-hidden="true">/</kbd></button>'+
     '<button type="button" class="chat-mail" aria-haspopup="dialog" aria-controls="conversation">'+icon.mail+'<span>Message<span class="more"> Allen</span></span></button>';
-  const box = document.createElement("dialog");
+  const box = window.portfolioDialog();
   box.id = "conversation";
   box.setAttribute("aria-label","Portfolio guide and messages");
   box.innerHTML = `
@@ -223,12 +223,25 @@
     while(log.children.length>25) log.firstElementChild.remove();
     scrollToReply();
   }
+  const note=$(".chat-note span"), fullNote=note.textContent;
+  const briefNote=document.documentElement.lang.startsWith("zh")?"仅在本机问答":"On-device Q&A";
+  let fitFrame=0;
   function fit() {
-    if(!box.open || !window.visualViewport) return;
+    if(!box.open) return;
     const v=window.visualViewport;
-    const bottom=Math.max(0,window.innerHeight-v.height-v.offsetTop);
-    box.style.bottom="calc("+bottom+"px + min(12px,2dvh) + env(safe-area-inset-bottom))";
-    box.style.maxHeight="min(630px, calc("+Math.floor(v.height)+"px - 30px - env(safe-area-inset-bottom)))";
+    const height=Math.floor(v?.height || window.innerHeight);
+    const bottom=Math.max(0,Math.round(window.innerHeight-height-(v?.offsetTop || 0)));
+    const short=height<430;
+    if(box.classList.contains("short")!==short){
+      box.classList.toggle("short",short);
+      note.textContent=short?briefNote:fullNote;
+      note.title=short?fullNote:"";
+    }
+    box.style.bottom="calc("+(bottom+(short?6:12))+"px + env(safe-area-inset-bottom))";
+    box.style.maxHeight="min(630px, calc("+(height-(short?12:30))+"px - env(safe-area-inset-bottom)))";
+  }
+  function queueFit(){
+    if(box.open && !fitFrame)fitFrame=requestAnimationFrame(()=>{fitFrame=0;fit()});
   }
   function open(mail,trigger) {
     if (!box.open) opener=trigger || document.activeElement;
@@ -291,8 +304,9 @@
       open(false,compact?.getClientRects().length ? compact : dock.querySelector(".chat-ask"));
     }
   });
-  window.visualViewport?.addEventListener("resize",fit);
-  window.visualViewport?.addEventListener("scroll",fit);
+  (window.visualViewport || window).addEventListener("resize",queueFit);
+  window.visualViewport?.addEventListener("scroll",queueFit);
+  window.addEventListener("pageshow",queueFit);
   $(".compose").addEventListener("submit",e=>{
     e.preventDefault();
     const text=input.value.trim();

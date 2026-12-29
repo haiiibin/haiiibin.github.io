@@ -284,7 +284,7 @@
     function prop(art,size,frames,kind="",absolute=false){
       const node=token(art,"day-prop "+kind);
       node.style.width=Math.round(u*size)+"px";
-      const start=frames[0][0],span=frames.at(-1)[0]-start;
+      const start=frames[0][0],span=frames[frames.length-1][0]-start;
       const keys=frames.map(([t,dx,dy,s=1,r=0,opacity=1])=>({
         offset:(t-start)/span,opacity,transform:pose(...(absolute?[dx,dy]:point(dx,dy)),s,r)
       }));
@@ -857,7 +857,7 @@
     if(e.key==="Escape"&&recipient){cancelLetter();return}
     if(e.key==="Escape"&&(bay.dataset.playing||bay.dataset.scene||!note.hidden)){cancelDrag();stop()}
   });
-  reduced.addEventListener("change",()=>{
+  window.portfolioWatchMedia(reduced,()=>{
     // Media changes may arrive after a new, already static delivery has begun.
     if(animations.size){stop();return}
     if(reduced.matches)clearTimeout(ambient);

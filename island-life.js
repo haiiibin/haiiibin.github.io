@@ -78,7 +78,7 @@
   }
   dock.append(tip);
   placePet();
-  compact.addEventListener("change",()=>{dismiss();placePet();queue()});
+  window.portfolioWatchMedia(compact,()=>{dismiss();placePet();queue()});
   const restKey="allen.pal-rest.v1";
   const resting=()=>{try{return localStorage.getItem(restKey)==="1"}catch{return false}};
   let rest=resting(),pal=-1,buddy=guide.state().buddy,frame=0,stopTimer,current=-1,previousY=scrollY;

@@ -52,7 +52,7 @@
         visible = entry.isIntersecting;
         refresh();
       }).observe(scene);
-      reduced.addEventListener("change", refresh);
+      window.portfolioWatchMedia(reduced, refresh);
       window.addEventListener("portfolio:theme", refresh);
       document.addEventListener("visibilitychange", refresh);
     }

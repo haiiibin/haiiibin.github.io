@@ -54,7 +54,7 @@
 #field-notes .inkfin canvas {width:48px;height:auto;image-rendering:pixelated}
 #field-notes .profile .actions {display:flex;flex-wrap:wrap;gap:8px}
 #field-notes .profile .actions .souvenir {flex-basis:100%}
-#pocket-print {width:min(560px,93vw);padding:16px;color:var(--ink);background:var(--surface);border:1px solid var(--hair);border-radius:16px;box-sizing:border-box;max-height:92dvh;overflow:auto}
+#pocket-print {width:min(560px,93vw);padding:16px;color:var(--ink);background:var(--surface);border:1px solid var(--hair);border-radius:16px;box-sizing:border-box;max-height:92vh;max-height:92dvh;overflow:auto}
 #pocket-print::backdrop {background:#03162c9e}
 #pocket-print header,#pocket-print footer {display:flex;gap:9px;align-items:center;flex-wrap:wrap}
 #pocket-print header {justify-content:space-between}

@@ -8,7 +8,7 @@ body:has(#careers[open]){overflow:hidden}
 .role-guide,.role-profile{color:var(--exp-strong);font:700 13px/1.5 system-ui;padding:4px 0;text-align:left;text-decoration:underline;text-underline-offset:3px}
 .role-profile{display:block;text-transform:none;letter-spacing:normal}
 .role-note{position:fixed;z-index:44;top:78px;right:max(16px,calc(50% - 500px));padding:12px 18px;border:2px solid var(--edge);border-radius:12px;background:var(--sand);color:#123e40;font:700 14px system-ui;box-shadow:0 3px 0 var(--edge);max-width:calc(100vw - 32px)}
-#careers{position:fixed;inset:0;width:min(948px,95vw);max-width:none;max-height:92dvh;margin:auto;padding:0;color:var(--ink);background:var(--paper);border:3px solid var(--edge);border-radius:20px;font:500 15px/1.45 system-ui;box-shadow:0 6px 0 var(--edge),0 22px 60px #071d3170;overscroll-behavior:contain}
+#careers{position:fixed;inset:0;width:min(948px,95vw);max-width:none;max-height:92vh;max-height:92dvh;margin:auto;padding:0;color:var(--ink);background:var(--paper);border:3px solid var(--edge);border-radius:20px;font:500 15px/1.45 system-ui;box-shadow:0 6px 0 var(--edge),0 22px 60px #071d3170;overscroll-behavior:contain}
 #careers::backdrop{background:#031d32aa;backdrop-filter:blur(3px)}
 #careers :focus-visible{outline:3px solid var(--exp-strong);outline-offset:3px}
 #careers [hidden]{display:none!important}
@@ -58,12 +58,12 @@ body:has(#careers[open]){overflow:hidden}
 .role-stamp.earned canvas{background:#ffda72;filter:none;opacity:1}
 .return-path .role-back{margin-left:0}
 @media(max-width:740px){
-  #careers{width:min(510px,96vw);border-width:2px;max-height:94dvh;border-radius:15px}
+  #careers{width:min(510px,96vw);border-width:2px;max-height:94vh;max-height:94dvh;border-radius:15px}
   .atlas-head,.atlas-foot{padding:10px 14px}
   .atlas-head small{display:none}
   #careers h2{font-size:21px}
   .atlas-layout{display:block}
-  .atlas-scene{min-height:0;height:clamp(246px,36dvh,310px);border:0;border-bottom:2px solid var(--edge)}
+  .atlas-scene{min-height:0;height:clamp(246px,36vh,310px);height:clamp(246px,36dvh,310px);border:0;border-bottom:2px solid var(--edge)}
   .atlas-pin canvas{width:49px;height:49px;border-width:2px}
   #careers .atlas-pin{font-size:11px}
   .atlas-pin span{padding:2px 4px;border-width:1.5px}

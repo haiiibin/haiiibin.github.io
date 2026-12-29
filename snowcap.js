@@ -38,7 +38,7 @@
     }
   };
   function createRun(){
-    const dialog=document.createElement("dialog");
+    const dialog=window.portfolioDialog();
     dialog.id="snowcap-run";dialog.setAttribute("aria-labelledby","snowcap-title");
     dialog.innerHTML='<div class="sc-header"><div><span>HARBOUR ISLAND &nbsp; / &nbsp; NORTH SHORE</span><h2 id="snowcap-title">'+t("Snowcap Pass","雪峰山口")+'</h2></div><div class="sc-actions"><button class="sc-pause" hidden></button><button class="sc-close" aria-label="'+t("Close trail","离开雪道")+'">×</button></div></div>'+
       '<div class="sc-mountain"><canvas class="sc-slope" role="img" aria-label="'+t("Snowboard slalom overlooking Vancouver","俯瞰温哥华海湾的单板回转雪道")+'"></canvas><div class="sc-hud"><span class="sc-count"></span><div class="sc-dots" aria-hidden="true"></div><span class="sc-best"></span></div><div class="sc-call" hidden></div>'+
@@ -445,7 +445,7 @@
     }};
     window.addEventListener("blur",pauseRun);
     document.addEventListener("visibilitychange",()=>{if(document.hidden)pauseRun()});
-    motion.addEventListener("change",()=>{if(motion.matches)pauseRun()});
+    window.portfolioWatchMedia(motion,()=>{if(motion.matches)pauseRun()});
     new ResizeObserver(resize).observe(view);
     window.addEventListener("portfolio:progress",()=>{if(dialog.open)updatePal()});
     return {

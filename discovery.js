@@ -34,7 +34,7 @@
   }
   const whale=document.querySelector(".inkfin canvas");
   if(whale)inkfin(whale);
-  const popup=document.createElement("dialog");
+  const popup=window.portfolioDialog();
   popup.id="pocket-print";popup.setAttribute("aria-labelledby","print-name");
   popup.innerHTML='<header><h2 id="print-name"></h2><button type="button" class="card-action">Close</button></header><canvas width="1200" height="720" role="img"></canvas><footer><a class="card-action" download>Save PNG</a><button class="card-action send" type="button" hidden>Share</button><button class="card-action link" type="button">Copy link</button></footer><small role="status"></small>';
   document.body.append(popup);

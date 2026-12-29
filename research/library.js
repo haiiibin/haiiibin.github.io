@@ -58,7 +58,7 @@
   }
   function render(){
     year=period.value;
-    const group=rows.map(row=>({...row,p:year==="latest"?row.points.filter(p=>p.value!=null).at(-1):row.points.find(p=>p.year===+year)}))
+    const group=rows.map(row=>({...row,p:year==="latest"?row.points.slice().reverse().find(p=>p.value!=null):row.points.find(p=>p.year===+year)}))
       .sort((a,b)=>(b.p?.value??-Infinity)-(a.p?.value??-Infinity));
     const signed=group.some(r=>r.p?.value<0);
     const scale=Math.max(...group.map(r=>Math.abs(r.p?.value||0)),1);
@@ -164,9 +164,9 @@
       const series=Object.fromEntries(Object.keys(markets).map(k=>[k,{}]));
       for(const obs of observations){
         const {date:y,value:v,countryiso3code:k}=obs;
-        if(!Object.hasOwn(markets,k)||obs.indicator.id!==code||!/^\d{4}$/.test(y)||+y<2018||+y>now)throw Error();
+        if(!Object.prototype.hasOwnProperty.call(markets,k)||obs.indicator.id!==code||!/^\d{4}$/.test(y)||+y<2018||+y>now)throw Error();
         if(v===null)continue;
-        if(!Number.isFinite(v)||v<0||v>100||Object.hasOwn(series[k],y))throw Error();
+        if(!Number.isFinite(v)||v<0||v>100||Object.prototype.hasOwnProperty.call(series[k],y))throw Error();
         series[k][y]=v;
       }
       if(Object.keys(markets).some(k=>Object.keys(series[k]).length<3||Math.max(...Object.keys(series[k]))<Math.max(...Object.keys(saved.series[k]))))throw Error();

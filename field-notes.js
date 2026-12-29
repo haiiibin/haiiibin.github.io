@@ -5,7 +5,7 @@
   const dock = document.querySelector(".chat-dock");
   if (!dock || !art || !cases || !document.createElement("canvas").getContext("2d")) return;
   const base = new URL("./", document.currentScript.src);
-  const book = document.createElement("dialog");
+  const book = window.portfolioDialog();
   book.id = "field-notes";
   book.setAttribute("aria-label", "Field notes and harbour friends");
   book.innerHTML = `
@@ -657,7 +657,10 @@
   }
   // The trail, project pages and guide share one notebook and one set of portraits.
   window.harbourGuide={
-    state:()=>({...structuredClone(progress),canSave,night:night(),names:friends.map((_,id)=>displayName(id))}),
+    // A notebook contains only primitive fields and flat arrays of flags.
+    state:()=>({...progress,skills:progress.skills.slice(),shells:progress.shells.slice(),
+      friends:progress.friends.slice(),stamps:progress.stamps.slice(),evolved:progress.evolved.slice(),
+      original:progress.original.slice(),canSave,night:night(),names:friends.map((_,id)=>displayName(id))}),
     draw:drawFriend,friendship,reward,
     // One completion per habitat. Shells and career badges keep their own rules.
     train(id){

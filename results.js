@@ -35,7 +35,7 @@
     window.addEventListener("portfolio:theme",draw);
     if(/^[012]$/.test(params.get("pick")))answer(Number(params.get("pick")));
     if(params.get("adjust")==="1")cases.checks[0]=true;
-    if(Object.hasOwn(options,params.get("scope")))scope.value=params.get("scope");
+    if(Object.prototype.hasOwnProperty.call(options,params.get("scope")))scope.value=params.get("scope");
     scope.onchange=()=>{
       const [value,note]=options[scope.value];
       $("scope-value").textContent=value;
@@ -114,7 +114,7 @@
       t("Missing cells ","缺失值 ")+d.missing+t("   /   Duplicate rows ","   /   重复行 ")+d.duplicates,
       t("Stray spaces ","多余空格 ")+d.spaces+t("   /   Numeric outliers ","   /   异常数值 ")+d.outliers];
   }
-  const dialog=document.createElement("dialog");
+  const dialog=window.portfolioDialog();
   dialog.id="result-card";
   dialog.setAttribute("aria-labelledby","result-title");
   dialog.innerHTML='<header><h2 id="result-title"></h2><button type="button" class="close"></button></header><canvas width="1200" height="630" role="img"></canvas><p></p><footer><a download></a><button type="button" class="copy"></button><button type="button" class="share" hidden></button></footer><small role="status"></small>';

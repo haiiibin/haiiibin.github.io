@@ -35,3 +35,30 @@ html[lang=zh-Hans] :is(.welcome,.hero-inner,.region,.site-footer) {text-transfor
  html.professional .topbar .tb-in{width:calc(100% - 20px);column-gap:4px}
  html.professional .topbar .brand{font-size:25px}
 }
+/* Keep the original navigation until the actual labels no longer fit. */
+@media screen {
+ .topbar .tb-in .brand,.topbar .tb-in .guide-key {flex-shrink:0;white-space:nowrap}
+ .js .topbar.crowded .menu-btn {order:3;display:inline-flex;align-items:center;justify-content:center;
+   min-height:40px;min-width:34px;padding:0;gap:0;border:0;background:none;color:var(--ink);cursor:pointer;font-size:0}
+ .js .topbar.crowded .menu-btn::after {content:"☰";font:600 19px/1 system-ui}
+ .js .topbar.crowded .menu-btn[aria-expanded=true]::after {content:"×";font-size:23px}
+ .topbar.crowded .tb-in .guide-key :is(span,b),.topbar.crowded .island-link canvas {display:none}
+}
+@media screen and (max-width:660px) {
+ html .topbar.crowded .tb-in {column-gap:4px}
+ .topbar.crowded .tb-in .brand .mark {display:none}
+ .topbar.crowded .tb-in .island-link {white-space:normal;line-height:1.1;text-align:center;width:min-content}
+ html:not(.professional) .topbar.crowded .tb-in .brand {flex:1 1 0;font-size:15px}
+ .topbar.crowded .tb-in .trail-pal:not([hidden])+.brand {min-width:0;white-space:normal;line-height:1.05}
+}
+@media screen and (min-width:661px) {
+ .topbar.crowded .tb-in .brand {margin-right:auto}
+ .js .topbar.crowded .menu-btn[aria-expanded=false]+.navlinks {display:none}
+ .js .topbar.crowded .menu-btn[aria-expanded=true]+.navlinks {
+   position:absolute;inset:100% 0 auto;background:var(--plane);
+   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;padding:6px 4vw;
+   max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-y:auto;
+   overscroll-behavior:contain;box-shadow:0 4px 10px #10233420
+ }
+ .topbar.crowded .tb-in .navlinks a {min-height:44px;display:flex;align-items:center;white-space:normal}
+}

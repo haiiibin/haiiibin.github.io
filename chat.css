@@ -19,7 +19,7 @@ body:has(.chat-dock) main.wrap { padding-bottom:calc(var(--dock-space) + 26px) }
 .chat-ask kbd { margin-left:auto; border:1px solid var(--hair); color:var(--muted); font:13px system-ui; padding:0 7px 1px; border-radius:5px }
 .chat-dock .chat-mail { background:var(--plane); border:1px solid var(--hair); font-size:13px; padding:0 15px; font-weight:550 }
 .chat-dock button:hover,#conversation button:not(.primary):hover { color:var(--exp-strong) }
-#conversation { padding:0; border-radius:23px; max-width:none; max-height:min(630px,calc(100dvh - 48px - env(safe-area-inset-bottom))); overflow:hidden }
+#conversation { padding:0; border-radius:23px; max-width:none; max-height:min(630px,calc(100vh - 48px - env(safe-area-inset-bottom)));max-height:min(630px,calc(100dvh - 48px - env(safe-area-inset-bottom))); overflow:hidden }
 #conversation::backdrop { background:rgba(16,28,47,.19); backdrop-filter:blur(2px) }
 #conversation[open],#conversation .conversation-body:not([hidden]) { display:flex; flex-direction:column; min-height:0 }
 #conversation [hidden]{display:none!important}
@@ -68,7 +68,10 @@ body:has(.chat-dock) main.wrap { padding-bottom:calc(var(--dock-space) + 26px) }
   #conversation .compose { margin:2px 11px }
   #conversation .chat-note { padding:2px 15px 8px }
 }
-@media(max-height:480px){ #conversation .chat-head { padding:4px 9px } #conversation .chat-note { padding-block:1px } }
+#conversation.short .chat-head { padding:4px 6px }
+#conversation.short .chat-head button:not(.x) { padding-inline:6px; font-size:12px; line-height:1.2 }
+#conversation.short .chat-note { padding:1px 12px 3px; gap:4px }
+#conversation.short .chat-scroll { padding:8px 12px }
 @media print { .chat-dock,#conversation,body::after { display:none!important } }
 @media(max-height:490px) {
   #conversation .suggest { margin-top:8px; gap:4px }

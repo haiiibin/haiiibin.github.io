@@ -90,7 +90,7 @@ body:has(dialog[open],#panel.open,.menu-btn[aria-expanded=true]) .chat-dock :is(
 
 /* Snowcap Pass */
 html:has(#snowcap-run[open]) {overflow:hidden}
-#snowcap-run {width:min(902px,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 28px);background:var(--paper);color:var(--ink);padding:0;margin:auto;border-radius:18px;border:2px solid var(--edge);box-shadow:0 5px 0 var(--edge),0 24px 86px #0006;overscroll-behavior:contain}
+#snowcap-run {width:min(902px,calc(100% - 28px));max-width:none;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);background:var(--paper);color:var(--ink);padding:0;margin:auto;border-radius:18px;border:2px solid var(--edge);box-shadow:0 5px 0 var(--edge),0 24px 86px #0006;overscroll-behavior:contain}
 #snowcap-run::backdrop {background:#031330ae;backdrop-filter:blur(6px)}
 #snowcap-run button {font:650 15px/1.25 system-ui;cursor:pointer;padding:9px 15px;background:var(--mint);color:var(--ink);min-height:43px;min-width:43px;border:1px solid var(--axis);border-radius:9px}
 #snowcap-run button:focus-visible {outline:3px solid var(--exp-strong);outline-offset:2px}
@@ -100,7 +100,7 @@ html:has(#snowcap-run[open]) {overflow:hidden}
 #snowcap-run h2 {color:var(--ink);font:700 26px/1.12 var(--book-font);margin:4px 0 0}
 #snowcap-run .sc-close {font-size:25px;line-height:1;padding:0}
 .sc-mountain {position:relative;isolation:isolate;background:#225e93;overflow:hidden;user-select:none;-webkit-user-select:none;border-block:2px solid var(--edge)}
-.sc-slope {display:block;width:100%;height:clamp(250px,min(57dvh,52vw),482px);touch-action:none;image-rendering:pixelated}
+.sc-slope {display:block;width:100%;height:clamp(250px,min(57vh,52vw),482px);height:clamp(250px,min(57dvh,52vw),482px);touch-action:none;image-rendering:pixelated}
 #snowcap-run[data-state="running"] .sc-slope {cursor:ew-resize}
 .sc-hud {position:absolute;top:15px;left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;pointer-events:none}
 .sc-count,.sc-best,.sc-call {color:#fff7d5;font:800 15px var(--game-font);border:1px solid #f6f4c982;background:#0a253dde;box-shadow:0 2px #05183066;border-radius:8px;padding:7px 11px;white-space:nowrap}
@@ -124,11 +124,11 @@ html:has(#snowcap-run[open]) {overflow:hidden}
 #snowcap-run .sc-mode {background:transparent;border:none;color:var(--exp-strong);font-size:14px}
 #snowcap-run .sc-mode:hover {text-decoration:underline}
 @media(max-width:720px){
- #snowcap-run {width:calc(100% - 16px);max-height:calc(100dvh - 18px);border-radius:14px}
+ #snowcap-run {width:calc(100% - 16px);max-height:calc(100vh - 18px);max-height:calc(100dvh - 18px);border-radius:14px}
  .sc-header {padding:12px 13px}
  #snowcap-run h2 {font-size:22px}
  .sc-header span {font-size:9px;letter-spacing:.05em}
- .sc-slope {height:clamp(246px,min(54dvh,112vw),466px)}
+ .sc-slope {height:clamp(246px,min(54vh,112vw),466px);height:clamp(246px,min(54dvh,112vw),466px)}
  .sc-hud {inset:10px 9px auto;gap:11px}
  .sc-dots {gap:3px}
  .sc-count,.sc-best {font-size:13px;padding:7px}
@@ -142,11 +142,11 @@ html:has(#snowcap-run[open]) {overflow:hidden}
  #snowcap-run .sc-pause {padding-inline:10px}
 }
 @media(max-height:540px) and (orientation:landscape){
- #snowcap-run {width:min(830px,98%);max-height:98dvh}
+ #snowcap-run {width:min(830px,98%);max-height:98vh;max-height:98dvh}
  #snowcap-run .sc-header {position:absolute;z-index:3;right:6px;top:5px;padding:0}
  .sc-header>div:first-child,.sc-best {display:none}
  .sc-hud {right:152px;top:9px}
- .sc-slope {height:calc(98dvh - 85px);min-height:174px}
+ .sc-slope {height:calc(98vh - 85px);height:calc(98dvh - 85px);min-height:174px}
  .sc-footer {display:flex;gap:10px;min-height:68px;padding:8px 12px}
  .sc-pal {width:40px}
  .sc-say {font-size:12px}
