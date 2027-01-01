@@ -80,7 +80,7 @@ document.documentElement.classList.add("js");
 <link rel="stylesheet" href="../chat.css?v=46df79d3bc">
 <link rel="stylesheet" href="../professional.css?v=61eb2c66a6">
 <script defer src="../site.js?v=b62be9e188"></script>
-<script defer src="../chat.js?v=43079b8cff"></script>
+<script defer src="../chat.js?v=e6049c345f"></script>
 <script defer src="../portfolio.js?v=2394a17422"></script>
 <script defer src="winter.js?v=6cf400f002"></script>
 <link rel="stylesheet" href="../discovery.css?v=a62de386ac">
@@ -139,8 +139,8 @@ document.documentElement.classList.add("js");
   <div class="selected-work">
     <h2>Selected work</h2>
     <a href="../writing/optum-revenue/?view=professional">Reconciling Optum’s segment sales</a>
-    <a href="#health_service_10k" data-project="health_service_10k">5,481 filings across 358 healthcare firms</a>
-    <a href="#yvr_energy" data-project="yvr_energy">YVR energy forecast · 1.7% MAPE</a>
+    <a href="../writing/hca-competitors/?view=professional">Finding competitors for HCA Healthcare</a>
+    <a href="../writing/yvr-energy/?view=professional">YVR energy forecast · 1.7% backtest MAPE</a>
   </div>
 
   <section id="career" aria-labelledby="experience-title">
@@ -249,9 +249,10 @@ document.documentElement.classList.add("js");
         <div class="pm-y">2025</div>
         <div class="pm-items">
           <article class="proj" id="yvr_energy" data-topic="forecasting" data-date="Jan to Feb 2025">
-            <h3><b>YVR energy forecasting</b><small>1.7% forecast error (MAPE)</small></h3>
+            <h3><b>YVR energy forecasting</b><small>1.7% MAPE · 34-month backtest</small></h3>
             <div class="proj-body">
-              <p>I used 14 years of monthly energy data from Vancouver International Airport to forecast demand three years ahead. A seasonal ARIMA model achieved a mean absolute percentage error of 1.7% on held-out months.</p>
+              <p>I compared seasonal ARIMA with exponential smoothing on 34 months of energy use at Vancouver International Airport, then projected demand for the next 36 months.</p>
+              <a href="../writing/yvr-energy/?view=professional">Read the case study →</a>
               <a href="https://github.com/haiiibin/Vancouver-International-Airport-Energy-Consumption-Forecasting" target="_blank" rel="noopener">View on GitHub ↗</a>
               <a href="https://haiiibin.github.io/Vancouver-International-Airport-Energy-Consumption-Forecasting/analysis/yvr_forecasting_analysis.html" target="_blank" rel="noopener">Live analysis ↗</a>
             </div>
@@ -269,9 +270,10 @@ document.documentElement.classList.add("js");
             </div>
           </article>
           <article class="proj" id="health_service_10k" data-topic="research" data-date="Sep to Oct 2024">
-            <h3><b>Healthcare competitor mapping</b><small>5,481 SEC 10-K filings · 358 firms</small></h3>
+            <h3><b>Healthcare competitor mapping</b><small>358 healthcare companies · 1994 to 2020</small></h3>
             <div class="proj-body">
-              <p>I compared 27 years of U.S. healthcare filings to identify potential competitors for HCA Healthcare. I used TF-IDF, Word2Vec and cosine similarity to find companies describing similar services.</p>
+              <p>Quorum Health and Community Health Systems came closest to HCA in my comparison of 10-K business descriptions. I outline how to check whether the hospitals served the same patients.</p>
+              <a href="../writing/hca-competitors/?view=professional">Read the case study →</a>
               <a href="https://github.com/haiiibin/health-service-industry-analysis" target="_blank" rel="noopener">View on GitHub ↗</a>
             </div>
           </article>

@@ -7,6 +7,79 @@
     <language>zh-CN</language>
     <atom:link href="https://haiiibin.github.io/zh/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>谁在和 HCA Healthcare 竞争？</title>
+      <link>https://haiiibin.github.io/zh/writing/hca-competitors/</link>
+      <guid isPermaLink="true">https://haiiibin.github.io/zh/writing/hca-competitors/</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0800</pubDate>
+      <description>我会先查 Quorum Health 和 Community Health Systems。要判断它们是否和 HCA 争夺同一批患者，第一步是把三家公司的医院标在同一张地图上。</description>
+      <content:encoded>&lt;article&gt;
+&lt;header&gt;
+
+
+
+&lt;p&gt;我会先查 Quorum Health 和 Community Health Systems。要判断它们是否和 HCA 争夺同一批患者，第一步是把三家公司的医院标在同一张地图上。&lt;/p&gt;
+&lt;/header&gt;
+&lt;section&gt;
+&lt;h2&gt;我如何初筛竞对&lt;/h2&gt;
+&lt;p&gt;我从美国上市公司 10-K 年报第一项的业务描述入手，用 TF-IDF 查看关键词，再把每段描述的 Word2Vec 词向量相加，按与 HCA 的余弦相似度排序，并排除 HCA 自身。&lt;/p&gt;
+&lt;figure&gt;
+&lt;h3&gt;与 HCA 描述最接近的公司 · 历史年报&lt;/h3&gt;
+&lt;p&gt;Quorum Health &lt;b&gt;0.9960&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Community Health Systems &lt;b&gt;0.9946&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;LHC Group &lt;b&gt;0.9943&lt;/b&gt;&lt;/p&gt;
+&lt;small&gt;分数衡量用词的相似程度。0.9960 这个分数无法告诉我们两家公司有多少共同患者。&lt;/small&gt;
+&lt;/figure&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;患者会在这两家医院之间选择吗？&lt;/h2&gt;
+&lt;p&gt;我会先比对同一年的医院网点，再看患者的通勤时间、重合的专科和医保网络。两家医院即便服务描述完全一致，也可能分别服务于不同城市。&lt;/p&gt;
+&lt;p&gt;原始分析还汇总了九家公司的销售额，HCA 在这组数据中占 66.56%。计算时没有限定同一报告期，也没有覆盖其他服务商，因此不能用来估算市场份额。&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;数据范围&lt;/h2&gt;
+&lt;p&gt;文本库有 5,481 条跨行业的年报业务描述。医疗行业财务样本覆盖 1994 至 2020 年的 358 家公司，共 3,064 条公司年度记录。原分析仅按公司编号关联两组数据，因此这份名单只用于历史初筛。&lt;/p&gt;
+
+&lt;/section&gt;
+&lt;/article&gt;&lt;p&gt;&lt;a href="https://haiiibin.github.io/zh/writing/hca-competitors/"&gt;查看完整案例 →&lt;/a&gt;&lt;/p&gt;</content:encoded>
+    </item>
+    <item>
+      <title>如何预测温哥华国际机场的能耗？</title>
+      <link>https://haiiibin.github.io/zh/writing/yvr-energy/</link>
+      <guid isPermaLink="true">https://haiiibin.github.io/zh/writing/yvr-energy/</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0800</pubDate>
+      <description>两款模型的月均预测误差只差不到 0.003 个百分点。机场做能源预算，更值得关心的是某个月预测偏差过大会带来多大成本。</description>
+      <content:encoded>&lt;article&gt;
+&lt;header&gt;
+
+
+
+&lt;p&gt;两款模型的月均预测误差只差不到 0.003 个百分点。机场做能源预算，更值得关心的是某个月预测偏差过大会带来多大成本。&lt;/p&gt;
+&lt;/header&gt;
+&lt;section&gt;
+&lt;h2&gt;用 34 个月做回测&lt;/h2&gt;
+&lt;p&gt;我按时间拆分温哥华国际机场（YVR）14 年的月度能耗数据。前 134 个月用于训练，再用 2008 年 3 月至 2010 年 12 月这 34 个月的实际能耗检验预测。&lt;/p&gt;
+&lt;figure&gt;
+&lt;h3&gt;平均绝对百分比误差（MAPE）· 越低越好&lt;/h3&gt;
+&lt;p&gt;ETS(M,N,A) &lt;b&gt;3.577%&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;ARIMA(0,1,1)(0,1,1)₁₂ &lt;b&gt;1.681%&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;ARIMA(1,1,0)(0,1,1)₁₂ &lt;b&gt;1.679%&lt;/b&gt;&lt;/p&gt;
+&lt;small&gt;每月预测误差取绝对值，除以当月实际用量，再对 34 个月的百分比取平均。&lt;/small&gt;
+&lt;/figure&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;如果某个月偏差太大，结果会变吗？&lt;/h2&gt;
+&lt;p&gt;我选了表中最后一个模型，因为它的平均百分比误差略低。若用对大误差更敏感的均方根误差（RMSE），两款 ARIMA 模型的名次就会对调，前者为 166.39，后者为 166.86。&lt;/p&gt;
+&lt;p&gt;如果用量超出合同额度后要额外付费，我会先比较两种模型在高峰月低估需求的成本，再定采购方案。&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;1.7% 适用于哪段时间？&lt;/h2&gt;
+&lt;p&gt;模型比较和选择都使用了同一组 34 个月的数据，1.7% 是这段回测误差的四舍五入值。之后的 36 个月预测覆盖 2011 年 1 月至 2013 年 12 月，项目没有用这三年的真实账单验证预测。&lt;/p&gt;
+
+
+&lt;/section&gt;
+&lt;/article&gt;&lt;p&gt;&lt;a href="https://haiiibin.github.io/zh/writing/yvr-energy/"&gt;查看完整案例 →&lt;/a&gt;&lt;/p&gt;</content:encoded>
+    </item>
+    <item>
       <title>一笔重复订单、一个空格，销售额怎么变了？</title>
       <link>https://haiiibin.github.io/zh/writing/sales-cleanup/</link>
       <guid isPermaLink="true">https://haiiibin.github.io/zh/writing/sales-cleanup/</guid>

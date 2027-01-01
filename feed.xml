@@ -7,6 +7,79 @@
     <language>en</language>
     <atom:link href="https://haiiibin.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Who competes with HCA Healthcare?</title>
+      <link>https://haiiibin.github.io/writing/hca-competitors/</link>
+      <guid isPermaLink="true">https://haiiibin.github.io/writing/hca-competitors/</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0800</pubDate>
+      <description>Quorum Health and Community Health Systems were the first two names I would investigate. To decide whether they competed with HCA for patients, I would start with a map of their hospitals.</description>
+      <content:encoded>&lt;article&gt;
+&lt;header&gt;
+
+
+
+&lt;p&gt;Quorum Health and Community Health Systems were the first two names I would investigate. To decide whether they competed with HCA for patients, I would start with a map of their hospitals.&lt;/p&gt;
+&lt;/header&gt;
+&lt;section&gt;
+&lt;h2&gt;How I built the shortlist&lt;/h2&gt;
+&lt;p&gt;I used the business descriptions in Item 1 of SEC annual reports. TF-IDF helped me explore the vocabulary. I then summed Word2Vec vectors for each description and ranked the results by cosine similarity to HCA, excluding HCA itself.&lt;/p&gt;
+&lt;figure&gt;
+&lt;h3&gt;Closest matches to HCA · historical filings&lt;/h3&gt;
+&lt;p&gt;Quorum Health &lt;b&gt;0.9960&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Community Health Systems &lt;b&gt;0.9946&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;LHC Group &lt;b&gt;0.9943&lt;/b&gt;&lt;/p&gt;
+&lt;small&gt;These scores measure similarity in wording. A score of 0.9960 says nothing about the percentage of patients the companies share.&lt;/small&gt;
+&lt;/figure&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;Would a patient choose between the two?&lt;/h2&gt;
+&lt;p&gt;I would compare facilities in the same year, then check travel time, overlapping specialties and insurance networks. Two hospitals can describe identical services and still serve entirely different cities.&lt;/p&gt;
+&lt;p&gt;The original notebook also compared sales across nine selected firms. HCA accounted for 66.56% of that sum. The calculation has no common-year filter and leaves out other providers, so it cannot establish market share.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;What the data covers&lt;/h2&gt;
+&lt;p&gt;The text collection contains 5,481 Item 1 records across industries. The healthcare financial sample covers 358 companies and 3,064 company-year observations from 1994 to 2020. The original analysis linked the two by company identifier alone, so I treat this as a historical screen.&lt;/p&gt;
+
+&lt;/section&gt;
+&lt;/article&gt;&lt;p&gt;&lt;a href="https://haiiibin.github.io/writing/hca-competitors/"&gt;Read the case study →&lt;/a&gt;&lt;/p&gt;</content:encoded>
+    </item>
+    <item>
+      <title>Forecasting energy demand at Vancouver International Airport</title>
+      <link>https://haiiibin.github.io/writing/yvr-energy/</link>
+      <guid isPermaLink="true">https://haiiibin.github.io/writing/yvr-energy/</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0800</pubDate>
+      <description>Two models came within 0.003 percentage points of each other on monthly forecast error. For an airport planning its energy budget, the practical question is how much a large miss would cost.</description>
+      <content:encoded>&lt;article&gt;
+&lt;header&gt;
+
+
+
+&lt;p&gt;Two models came within 0.003 percentage points of each other on monthly forecast error. For an airport planning its energy budget, the practical question is how much a large miss would cost.&lt;/p&gt;
+&lt;/header&gt;
+&lt;section&gt;
+&lt;h2&gt;A 34-month backtest&lt;/h2&gt;
+&lt;p&gt;I split 14 years of monthly YVR energy use in chronological order. The first 134 months went into training. I compared each forecast with the next 34 actual observations, from March 2008 through December 2010.&lt;/p&gt;
+&lt;figure&gt;
+&lt;h3&gt;Mean absolute percentage error · lower is better&lt;/h3&gt;
+&lt;p&gt;ETS(M,N,A) &lt;b&gt;3.577%&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;ARIMA(0,1,1)(0,1,1)₁₂ &lt;b&gt;1.681%&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;ARIMA(1,1,0)(0,1,1)₁₂ &lt;b&gt;1.679%&lt;/b&gt;&lt;/p&gt;
+&lt;small&gt;I divided each absolute error by that month’s observed consumption, then averaged the 34 percentages.&lt;/small&gt;
+&lt;/figure&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;What changes if a large miss costs more?&lt;/h2&gt;
+&lt;p&gt;I chose the last model for its slightly lower percentage error. Root mean squared error gives more weight to large misses and reverses the order of the two ARIMA models. The first scored 166.39 and the second 166.86.&lt;/p&gt;
+&lt;p&gt;If the utility charges a premium for exceeding contracted demand, I would compare the cost of underestimating peak months before choosing a procurement plan.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;Where the 1.7% figure ends&lt;/h2&gt;
+&lt;p&gt;I used the same 34 months to compare and select models. The rounded 1.7% describes that backtest. The separate 36-month projection covers January 2011 through December 2013. This analysis did not check those projections against actual bills.&lt;/p&gt;
+
+
+&lt;/section&gt;
+&lt;/article&gt;&lt;p&gt;&lt;a href="https://haiiibin.github.io/writing/yvr-energy/"&gt;Read the case study →&lt;/a&gt;&lt;/p&gt;</content:encoded>
+    </item>
+    <item>
       <title>One duplicate, one space, two different sales totals</title>
       <link>https://haiiibin.github.io/writing/sales-cleanup/</link>
       <guid isPermaLink="true">https://haiiibin.github.io/writing/sales-cleanup/</guid>

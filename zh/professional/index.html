@@ -81,7 +81,7 @@ document.documentElement.classList.add("js");
 <link href="/chat.css?v=46df79d3bc" rel="stylesheet"/>
 <link href="/professional.css?v=61eb2c66a6" rel="stylesheet"/>
 <script defer="" src="../site.js?v=9a0fd8e538"></script>
-<script defer="" src="../chat.js?v=f8d3234dac"></script>
+<script defer="" src="../chat.js?v=d215a22ced"></script>
 <script defer="" src="../portfolio.js?v=ddd51bad5c"></script>
 <script defer="" src="winter.js?v=6e3286604f"></script>
 <link href="/discovery.css?v=a62de386ac" rel="stylesheet"/>
@@ -139,8 +139,8 @@ document.documentElement.classList.add("js");
 <div class="selected-work">
 <h2>代表作</h2>
 <a href="../writing/optum-revenue/?view=professional">核对 Optum 各业务部门的收入</a>
-<a data-project="health_service_10k" href="#health_service_10k">医疗行业竞争分析 · 5,481 份年报</a>
-<a data-project="yvr_energy" href="#yvr_energy">温哥华机场能耗预测 · MAPE 1.7%</a>
+<a href="../writing/hca-competitors/?view=professional">筛选 HCA Healthcare 的潜在竞对</a>
+<a href="../writing/yvr-energy/?view=professional">温哥华机场能耗预测 · 回测误差 1.7%</a>
 </div>
 <section aria-labelledby="experience-title" id="career">
 <div>
@@ -245,9 +245,10 @@ document.documentElement.classList.add("js");
 <div class="pm-y">2025</div>
 <div class="pm-items">
 <article class="proj" data-date="2025 年 1 月至 2 月" data-topic="forecasting" id="yvr_energy">
-<h3><b>温哥华国际机场能耗预测</b><small>预测误差 1.7%（MAPE）</small></h3>
+<h3><b>温哥华国际机场能耗预测</b><small>回测 34 个月 · MAPE 为 1.7%</small></h3>
 <div class="proj-body">
-<p>我用温哥华国际机场 14 年的月度能耗数据预测未来三年的需求。季节性 ARIMA 模型在留出的测试月份上，平均绝对百分比误差为 1.7%。</p>
+<p>我用温哥华国际机场 34 个月的能耗数据回测季节性 ARIMA 和指数平滑模型，再预测后续 36 个月的需求。</p>
+<a href="../writing/yvr-energy/?view=professional">阅读完整案例 →</a>
 <a href="https://github.com/haiiibin/Vancouver-International-Airport-Energy-Consumption-Forecasting" rel="noopener" target="_blank">查看 GitHub ↗</a>
 <a href="https://haiiibin.github.io/Vancouver-International-Airport-Energy-Consumption-Forecasting/analysis/yvr_forecasting_analysis.html" rel="noopener" target="_blank">查看在线分析 ↗</a>
 </div>
@@ -265,9 +266,10 @@ document.documentElement.classList.add("js");
 </div>
 </article>
 <article class="proj" data-date="2024 年 9 月至 10 月" data-topic="research" id="health_service_10k">
-<h3><b>医疗行业竞争格局</b><small>5,481 份 10-K 年报 · 358 家公司</small></h3>
+<h3><b>医疗行业竞争格局</b><small>358 家医疗企业 · 1994 至 2020 年</small></h3>
 <div class="proj-body">
-<p>我比较了美国医疗企业 27 年的公开报告，通过 TF-IDF、Word2Vec 和余弦相似度找到服务描述相近的公司，识别 HCA Healthcare 的潜在竞争对手。</p>
+<p>我比较了 10-K 年报里的业务描述，Quorum Health 和 Community Health Systems 与 HCA 最相似。案例里也介绍了如何判断它们是否服务同一批患者。</p>
+<a href="../writing/hca-competitors/?view=professional">阅读完整案例 →</a>
 <a href="https://github.com/haiiibin/health-service-industry-analysis" rel="noopener" target="_blank">查看 GitHub ↗</a>
 </div>
 </article>

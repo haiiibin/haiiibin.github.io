@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- Hand-coded static pages. No build step. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare seasonal ARIMA and exponential smoothing on 34 months of YVR energy demand. See what a 1.7% backtest error means for a three-year forecast.">
+<link rel="canonical" href="https://haiiibin.github.io/writing/yvr-energy/">
+<meta name="author" content="Allen Yu">
+<meta property="og:site_name" content="Allen Yu">
+<meta property="og:title" content="Forecasting energy demand at Vancouver International Airport | Allen Yu">
+<meta property="og:description" content="Compare seasonal ARIMA and exponential smoothing on 34 months of YVR energy demand. See what a 1.7% backtest error means for a three-year forecast.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://haiiibin.github.io/writing/yvr-energy/">
+<meta property="og:image" content="https://haiiibin.github.io/images/share-yvr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Forecasting energy demand at Vancouver International Airport">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Forecasting energy demand at Vancouver International Airport | Allen Yu">
+<meta name="twitter:description" content="Compare seasonal ARIMA and exponential smoothing on 34 months of YVR energy demand. See what a 1.7% backtest error means for a three-year forecast.">
+<meta name="twitter:image" content="https://haiiibin.github.io/images/share-yvr.png">
+<meta name="twitter:image:alt" content="Forecasting energy demand at Vancouver International Airport">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "name": "Forecasting energy demand at Vancouver International Airport | Allen Yu",
+  "url": "https://haiiibin.github.io/writing/yvr-energy/",
+  "description": "Compare seasonal ARIMA and exponential smoothing on 34 months of YVR energy demand. See what a 1.7% backtest error means for a three-year forecast.",
+  "inLanguage": "en",
+  "image": "https://haiiibin.github.io/images/share-yvr.png",
+  "author": {
+    "@type": "Person",
+    "name": "Allen Yu",
+    "alternateName": "Haibin Yu",
+    "@id": "https://haiiibin.github.io/#allen",
+    "url": "https://haiiibin.github.io/"
+  },
+  "headline": "Forecasting energy demand at Vancouver International Airport",
+  "mainEntityOfPage": "https://haiiibin.github.io/writing/yvr-energy/",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02"
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='17' height='6' rx='2' fill='%232a78d6'/%3E%3Crect x='9' y='16' width='20' height='6' rx='2' fill='%231baf7a'/%3E%3Crect x='5' y='25' width='12' height='5' rx='2' fill='%23eda100'/%3E%3C/svg%3E">
+<title>Forecasting energy demand at Vancouver International Airport | Allen Yu</title>
+<script>
+document.documentElement.classList.add("js");
+/* Paint the saved (or OS-preferred) theme before first render to avoid a flash */
+(function(){
+  try {
+    var t = localStorage.getItem("theme");
+    if(t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch(e){ document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
+<link rel="stylesheet" href="../../site.css?v=1fb83cb01d">
+<link rel="stylesheet" href="../../chat.css?v=46df79d3bc">
+<link rel="stylesheet" data-island href="../../field-notes.css?v=a3a8ca7f59">
+<link rel="stylesheet" data-island href="../../world.css?v=c2db86a5a1">
+<script src="../../reading.js?v=b5a307454b" data-profile-css="/professional.css?v=61eb2c66a6"></script>
+<script defer src="../../site.js?v=b62be9e188"></script>
+<script defer src="../../chat.js?v=e6049c345f"></script>
+<script defer src="../../coast.js?v=e5fc232fe9"></script>
+<script defer src="../../field-notes.js?v=f5d482ae35"></script>
+<script defer src="../../world.js?v=b618267730"></script>
+<link rel="stylesheet" href="../../discovery.css?v=a62de386ac">
+<script defer src="../../discovery.js?v=37ee01b97d"></script>
+<link rel="stylesheet" href="/results.css?v=d1a37ae7f5">
+<!-- languages -->
+<link rel="alternate" hreflang="en" href="https://haiiibin.github.io/writing/yvr-energy/">
+<link rel="alternate" hreflang="zh-Hans" href="https://haiiibin.github.io/zh/writing/yvr-energy/">
+<link rel="alternate" hreflang="x-default" href="https://haiiibin.github.io/writing/yvr-energy/">
+<link rel="alternate" type="application/rss+xml" title="Allen Yu · English" href="https://haiiibin.github.io/feed.xml">
+<link rel="stylesheet" href="/language.css?v=e593a10533">
+<script defer src="/language.js?v=d24e56ed2c"></script>
+<link rel="stylesheet" href="/roles.css?v=dbeeabf2ad">
+<script defer src="/roles.js?v=17288e30f8"></script>
+<!-- /languages -->
+</head>
+<body class="article-world">
+<nav class="topbar" aria-label="Main">
+  <div class="tb-in">
+    <a class="brand" href="../../index.html#top"><span class="mark" aria-hidden="true"><canvas width="40" height="36"></canvas></span>Allen Yu</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <div class="navlinks" id="navlinks">
+      <a href="../../index.html#career">Experience</a>
+      <a href="../../index.html#writing">Writing</a>
+      <a href="../../index.html#how-i-work">How I work</a>
+      <a href="../../index.html#open-source">Projects</a>
+      <a href="../../index.html#skills">Skills</a>
+    </div>
+    <button class="guide-key play" type="button" data-book="list" aria-label="Open friends and evolution guide"><i data-icon="book"></i> <span>Field guide</span> <b>0/6</b></button>
+    <a class="locale" hreflang="zh-Hans" lang="zh-Hans" href="/zh/writing/yvr-energy/" aria-label="阅读中文版">中文</a>
+    <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch to dark theme">☾</button>
+  </div>
+</nav>
+<main class="wrap reading">
+  <article>
+    <header>
+      <div class="journal-cover light">
+        <div><a href="../../index.html#top">Harbour Island</a><b>The Lighthouse</b></div>
+        <button type="button" class="wild play" data-resident="0"><canvas width="28" height="28"></canvas></button>
+      </div>
+      <p class="eyebrow">Energy forecasting · Allen Yu</p>
+      <h1>Forecasting energy demand at Vancouver International Airport</h1>
+      <p>Two models came within 0.003 percentage points of each other on monthly forecast error. For an airport planning its energy budget, the practical question is how much a large miss would cost.</p>
+    </header>
+    <section>
+      <h2>A 34-month backtest</h2>
+      <p>I split 14 years of monthly YVR energy use in chronological order. The first 134 months went into training. I compared each forecast with the next 34 actual observations, from March 2008 through December 2010.</p>
+      <figure class="ledger">
+      <figcaption>Mean absolute percentage error · lower is better</figcaption>
+        <div>ETS(M,N,A) <b>3.577%</b></div>
+        <div>ARIMA(0,1,1)(0,1,1)₁₂ <b>1.681%</b></div>
+        <div>ARIMA(1,1,0)(0,1,1)₁₂ <b>1.679%</b></div>
+      <small>I divided each absolute error by that month’s observed consumption, then averaged the 34 percentages.</small>
+      </figure>
+    </section>
+    <section>
+      <h2>What changes if a large miss costs more?</h2>
+      <p>I chose the last model for its slightly lower percentage error. Root mean squared error gives more weight to large misses and reverses the order of the two ARIMA models. The first scored 166.39 and the second 166.86.</p>
+      <p>If the utility charges a premium for exceeding contracted demand, I would compare the cost of underestimating peak months before choosing a procurement plan.</p>
+    </section>
+    <section>
+      <h2>Where the 1.7% figure ends</h2>
+      <p>I used the same 34 months to compare and select models. The rounded 1.7% describes that backtest. The separate 36-month projection covers January 2011 through December 2013. This analysis did not check those projections against actual bills.</p>
+      <a class="read" href="https://haiiibin.github.io/Vancouver-International-Airport-Energy-Consumption-Forecasting/analysis/yvr_forecasting_analysis.html">Check the model output in appendices A and B ↗</a>
+      <a class="read" href="https://github.com/haiiibin/Vancouver-International-Airport-Energy-Consumption-Forecasting">View the project on GitHub ↗</a>
+    </section>
+  </article>
+  <div class="story-nav"><button type="button" class="card-action copy-story">Copy link</button><a href="../../lab/index.html">Explore the lab →</a><small role="status"></small></div>
+  <aside class="return-path play"><i data-icon="compass"></i><a href="../../index.html#career">Back to the island trail</a><button type="button" data-book="list">View my friends</button></aside>
+  <footer class="site-footer"><a href="../../index.html#top">← Allen Yu</a><a href="../../index.html#open-source">Explore projects →</a><span class="feed-links"><a href="https://www.linkedin.com/in/haiiibin" target="_blank" rel="noopener" aria-label="Allen Yu on LinkedIn (opens in a new tab)">LinkedIn ↗</a><a href="/feed.xml" type="application/rss+xml">RSS</a></span></footer>
+</main>
+</body>
+</html>
